@@ -34,7 +34,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
   })
 
   const boxes: Box[] = []
-  const bubbles = panel.dialogues.map((d) => {
+  const bubbles = panel.dialogues.filter((d) => d.text.trim() !== '').map((d) => {
     const isCap = d.kind === 'caption'
     const m = measureBubble(d.text, d.kind, isCap ? w - 16 : w * 0.55)
     const spk = placed.find((p) => p.id === d.who)

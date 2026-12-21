@@ -22,7 +22,7 @@ export const OutfitSchema = z.object({ top: Hex, bottom: Hex, shoes: Hex })
 
 export const CharacterSchema = z.object({
   id: z.string().min(1),
-  name: z.string().min(1),
+  name: z.string(),
   skin: Hex,
   hair: z.object({ style: z.enum(HAIR_STYLES), color: Hex }),
   blush: z.boolean().default(false),
@@ -40,7 +40,7 @@ export const PanelCharacterSchema = z.object({
 
 export const DialogueSchema = z.object({
   who: z.string().optional(),
-  text: z.string().min(1),
+  text: z.string(),
   kind: z.enum(BUBBLE_KINDS).default('speech'),
 })
 
@@ -61,7 +61,7 @@ export const PageSchema = z
   })
 
 export const ProjectSchema = z.object({
-  title: z.string().min(1),
+  title: z.string(),
   characters: z.array(CharacterSchema),
   pages: z.array(PageSchema),
 })

@@ -1,4 +1,4 @@
-export const ENGINE_VERSION = '0.1.0'
+export const ENGINE_VERSION = '0.2.0'
 
 export * from './schema'
 export { tone } from './color'
@@ -9,3 +9,4 @@ export { renderPanel } from './panel'
 export { renderPage, layoutRects, PAGE_W, PAGE_H } from './page'
 export { renderCharacterSheet } from './sheet'
 export { SAMPLE_PROJECT } from './sample'
+export { createEmptyProject } from './starter'
