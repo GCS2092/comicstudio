@@ -155,6 +155,17 @@
           ]
         }
       ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [],
+          "dialogues": []
+        }
+      ]
     }
   ]
 }

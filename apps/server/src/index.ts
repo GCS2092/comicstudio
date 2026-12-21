@@ -23,7 +23,7 @@ app.get('/api/projects', async (c) => {
 
 app.post('/api/projects', async (c) => {
   const body = await c.req.json().catch(() => null)
-  const title = typeof body?.title === 'string' ? body.title.trim() : ''
+  const title = typeof (body as { title?: unknown } | null)?.title === 'string' ? (body as { title: string }).title.trim() : ''
   if (!title) return c.json({ error: 'Titre requis' }, 400)
   const slug = await uniqueSlug(title)
   await writeProject(slug, createEmptyProject(title))
