@@ -64,6 +64,7 @@ export const ProjectSchema = z.object({
   title: z.string(),
   characters: z.array(CharacterSchema),
   pages: z.array(PageSchema),
+  script: z.string().default(''),
 })
 
 export type Expression = (typeof EXPRESSIONS)[number]

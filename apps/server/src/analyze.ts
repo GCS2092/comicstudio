@@ -1,0 +1,177 @@
+import { ANALYSIS_JSON_SCHEMA, fold, quickAnalyze, splitStory } from '@comicstudio/engine'
+import type { RawAnalysis, RawPanel } from '@comicstudio/engine'
+
+const OLLAMA = 'http://127.0.0.1:11434'
+
+export type Emit = (event: Record<string, unknown>) => void
+
+export interface OllamaModel {
+  name: string
+  sizeGB: number
+}
+
+export async function listOllamaModels(): Promise<OllamaModel[]> {
+  const r = await fetch(OLLAMA + '/api/tags', { signal: AbortSignal.timeout(3000) })
+  if (!r.ok) throw new Error('Ollama indisponible')
+  const data = (await r.json()) as {
+    models?: { name?: string; model?: string; size?: number; remote_host?: string }[]
+  }
+  return (data.models ?? [])
+    .filter((m) => !m.remote_host && !(m.name ?? '').includes('cloud'))
+    .map((m) => ({ name: m.name ?? m.model ?? '', sizeGB: Math.round(((m.size ?? 0) / 1e9) * 10) / 10 }))
+    .filter((m) => m.name !== '')
+}
+
+export function buildSystemPrompt(names: string[], lastBackground: string): string {
+  return [
+    "Tu es un storyboarder de bande dessinee. Tu recois un extrait d'une histoire ecrite en francais et tu le decoupes en cases de BD.",
+    'Reponds UNIQUEMENT avec un objet JSON valide qui respecte le schema fourni, sans aucun autre texte.',
+    '',
+    'Regles :',
+    "- Produis entre 1 et 4 cases pour l'extrait. Une case = un moment visuel precis.",
+    '- Maximum 2 personnages par case (3 seulement si indispensable).',
+    "- name = le prenom exact du personnage tel qu'il est ecrit dans le texte. Reutilise les noms connus. Si le narrateur parle de lui a la premiere personne (je), utilise le premier nom connu.",
+    '- Les repliques sont reprises MOT POUR MOT depuis le texte, sans guillemets, avec kind = speech (cri : shout, pensee : thought).',
+    '- Le texte narratif devient un cartouche : kind = caption, who = chaine vide, 100 caracteres maximum, reformule si besoin.',
+    '- who = nom du personnage qui parle, ou chaine vide pour un cartouche.',
+    '- shot : wide pour presenter un lieu ou une scene, medium par defaut, close pour une emotion forte d un seul personnage.',
+    '- background : bedroom (chambre, lit, dormir), hallway (couloir, ecole, interieur), street (dehors, ville, rue, parc), plain pour tout autre lieu (avion, reve, espace...). Pour un lieu sans decor adapte, choisis plain et nomme le lieu dans un cartouche.',
+    '- expression et pose : choisis la valeur qui correspond a ce que ressent et fait le personnage.',
+    '- Ne decris jamais les couleurs, les vetements ou le style : seul le sens de la scene compte.',
+    '',
+    'Personnages deja connus : ' + (names.length > 0 ? names.join(', ') : '(aucun)'),
+    'Dernier decor utilise : ' + lastBackground + ' (garde-le si le lieu ne change pas).',
+  ].join('\n')
+}
+
+async function chatJson(
+  model: string,
+  system: string,
+  user: string,
+  signal: AbortSignal,
+  temperature: number,
+  onToken: (count: number) => void,
+): Promise<string> {
+  const build = (withThink: boolean): string =>
+    JSON.stringify({
+      model,
+      stream: true,
+      keep_alive: '30m',
+      format: ANALYSIS_JSON_SCHEMA,
+      ...(withThink ? { think: false } : {}),
+      options: { temperature, num_ctx: 4096, num_predict: 900 },
+      messages: [
+        { role: 'system', content: system },
+        { role: 'user', content: user },
+      ],
+    })
+  const post = (withThink: boolean): Promise<Response> =>
+    fetch(OLLAMA + '/api/chat', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: build(withThink),
+      signal,
+    })
+
+  let res = await post(true)
+  if (!res.ok) {
+    const msg = await res.text()
+    if (!/think/i.test(msg)) throw new Error('Ollama : ' + msg.slice(0, 300))
+    res = await post(false)
+  }
+  if (!res.ok || !res.body) throw new Error('Ollama : ' + (await res.text()).slice(0, 300))
+
+  const reader = res.body.getReader()
+  const decoder = new TextDecoder()
+  let buf = ''
+  let content = ''
+  let count = 0
+  for (;;) {
+    const { done, value } = await reader.read()
+    if (done) break
+    buf += decoder.decode(value, { stream: true })
+    let nl = buf.indexOf('\n')
+    while (nl >= 0) {
+      const line = buf.slice(0, nl).trim()
+      buf = buf.slice(nl + 1)
+      nl = buf.indexOf('\n')
+      if (!line) continue
+      const part = JSON.parse(line) as { message?: { content?: string }; error?: string }
+      if (part.error) throw new Error('Ollama : ' + part.error)
+      if (part.message?.content) {
+        content += part.message.content
+        count++
+        onToken(count)
+      }
+    }
+  }
+  return content
+}
+
+function parseRaw(content: string): RawAnalysis | null {
+  try {
+    const data = JSON.parse(content) as { panels?: unknown }
+    if (!data || !Array.isArray(data.panels) || data.panels.length === 0) return null
+    return { panels: data.panels as RawPanel[] }
+  } catch {
+    return null
+  }
+}
+
+export async function analyzeStory(opts: {
+  text: string
+  known: { id: string; name: string }[]
+  model: string
+  signal: AbortSignal
+  emit: Emit
+}): Promise<RawAnalysis> {
+  const chunks = splitStory(opts.text, 450)
+  const names = opts.known.map((k) => k.name).filter((n) => n.trim() !== '')
+  const panels: RawPanel[] = []
+  let lastBg = 'plain'
+
+  for (let i = 0; i < chunks.length; i++) {
+    if (opts.signal.aborted) throw new Error('Annule')
+    opts.emit({ type: 'chunk', index: i + 1, total: chunks.length })
+    const system = buildSystemPrompt(names, lastBg)
+    const user = 'Extrait ' + (i + 1) + '/' + chunks.length + ' :\n' + chunks[i]
+
+    let raw: RawAnalysis | null = null
+    let lastError = 'reponse JSON invalide'
+    for (let attempt = 0; attempt < 2 && raw === null; attempt++) {
+      try {
+        const content = await chatJson(
+          opts.model,
+          system,
+          attempt === 0 ? user : user + '\n\nReponds uniquement avec du JSON valide.',
+          opts.signal,
+          attempt === 0 ? 0.2 : 0,
+          (n) => {
+            if (n % 10 === 0) opts.emit({ type: 'tokens', chunk: i + 1, tokens: n })
+          },
+        )
+        raw = parseRaw(content)
+      } catch (e) {
+        if (opts.signal.aborted) throw e
+        lastError = e instanceof Error ? e.message : String(e)
+      }
+    }
+    if (raw === null) {
+      opts.emit({
+        type: 'warning',
+        message: 'Extrait ' + (i + 1) + ' : reponse IA inutilisable (' + lastError + '), mode rapide utilise pour cet extrait.',
+      })
+      raw = quickAnalyze(chunks[i], names.map((n) => ({ name: n })))
+    }
+
+    for (const p of raw.panels) {
+      panels.push(p)
+      for (const c of p.characters ?? []) {
+        const nm = c?.name
+        if (nm && !names.some((n) => fold(n) === fold(nm))) names.push(nm)
+      }
+      if (p.background) lastBg = p.background
+    }
+  }
+  return { panels }
+}

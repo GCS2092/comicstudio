@@ -1,4 +1,6 @@
+import { useState } from 'react'
 import { ENGINE_VERSION } from '@comicstudio/engine'
+import { exportProject } from '../api'
 import type { ProjectInfo } from '../api'
 import { useStore } from '../store'
 import type { SaveStatus } from '../store'
@@ -26,11 +28,29 @@ export function Toolbar({
   const canRedo = useStore((s) => s.future.length > 0)
   const status = useStore((s) => s.status)
   const mode = useStore((s) => s.mode)
+  const view = useStore((s) => s.view)
   const undo = useStore((s) => s.undo)
   const redo = useStore((s) => s.redo)
   const setMode = useStore((s) => s.setMode)
+  const setView = useStore((s) => s.setView)
   const setStatus = useStore((s) => s.setStatus)
   const commit = useStore((s) => s.commit)
+  const [exporting, setExporting] = useState(false)
+  const [exportMsg, setExportMsg] = useState('')
+
+  const doExport = async () => {
+    if (!slug) return
+    setExporting(true)
+    setExportMsg('Export en cours...')
+    try {
+      const r = await exportProject(slug, mode)
+      setExportMsg('Exporté : ' + r.files.length + ' fichiers (dossier ouvert)')
+    } catch (e) {
+      setExportMsg('Export impossible : ' + (e instanceof Error ? e.message : String(e)))
+    } finally {
+      setExporting(false)
+    }
+  }
 
   return (
     <header className="flex flex-wrap items-center gap-3 border-b bg-white px-4 py-2">
@@ -62,6 +82,14 @@ export function Toolbar({
           }
         />
       ) : null}
+      <div className="flex gap-1">
+        <button className={view === 'write' ? btnOn : btn} onClick={() => setView('write')}>
+          Écrire
+        </button>
+        <button className={view === 'edit' ? btnOn : btn} onClick={() => setView('edit')}>
+          Éditer
+        </button>
+      </div>
       <div className="ml-auto flex flex-wrap items-center gap-2">
         <button className={btn} disabled={!canUndo} onClick={undo}>
           Annuler
@@ -75,7 +103,11 @@ export function Toolbar({
         <button className={mode === 'bw' ? btnOn : btn} onClick={() => setMode('bw')}>
           Noir et blanc
         </button>
+        <button className={btn} disabled={status !== 'saved' || exporting} onClick={doExport}>
+          Exporter
+        </button>
         <span className={'text-sm ' + (status === 'error' ? 'text-red-600' : 'text-gray-600')}>{STATUS[status]}</span>
+        {exportMsg ? <span className="text-sm text-gray-600">{exportMsg}</span> : null}
         {status === 'error' ? (
           <button className={btn} onClick={() => setStatus('dirty')}>
             Réessayer

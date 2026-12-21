@@ -8,6 +8,7 @@ import { PageList } from './components/PageList'
 import { Canvas } from './components/Canvas'
 import { PanelInspector } from './components/PanelInspector'
 import { CharacterEditor } from './components/CharacterEditor'
+import { WriteView } from './components/WriteView'
 
 async function openProject(slug: string): Promise<void> {
   const p = await loadProject(slug)
@@ -24,6 +25,7 @@ export default function App() {
   const project = useStore((s) => s.project)
   const status = useStore((s) => s.status)
   const tab = useStore((s) => s.tab)
+  const view = useStore((s) => s.view)
   const setTab = useStore((s) => s.setTab)
   const [error, setError] = useState<string | null>(null)
   const [projects, setProjects] = useState<ProjectInfo[]>([])
@@ -131,6 +133,8 @@ export default function App() {
       {error ? <p className="bg-red-100 p-3 text-sm text-red-700">{error}</p> : null}
       {!project ? (
         <p className="p-4 text-gray-600">Chargement...</p>
+      ) : view === 'write' ? (
+        <WriteView />
       ) : (
         <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)_340px]">
           <aside className="overflow-y-auto border-r bg-gray-50 p-2">

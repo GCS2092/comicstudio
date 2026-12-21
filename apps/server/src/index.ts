@@ -1,6 +1,11 @@
+import { spawn } from 'node:child_process'
 import { Hono } from 'hono'
 import { serve } from '@hono/node-server'
+import { stream } from 'hono/streaming'
 import { ENGINE_VERSION, ProjectSchema, createEmptyProject } from '@comicstudio/engine'
+import type { RenderMode } from '@comicstudio/engine'
+import { analyzeStory, listOllamaModels } from './analyze'
+import { exportProject } from './export'
 import { ensureSeed, isSlug, listProjects, readProjectText, uniqueSlug, writeProject } from './storage'
 
 const app = new Hono()
@@ -14,6 +19,44 @@ app.get('/api/health', async (c) => {
     ollama = 'arrete'
   }
   return c.json({ ok: true, engine: ENGINE_VERSION, ollama })
+})
+
+app.get('/api/ollama/models', async (c) => {
+  try {
+    return c.json(await listOllamaModels())
+  } catch {
+    return c.json({ error: 'Ollama injoignable' }, 503)
+  }
+})
+
+app.post('/api/analyze', async (c) => {
+  const body = (await c.req.json().catch(() => null)) as { text?: unknown; model?: unknown; known?: unknown } | null
+  const text = typeof body?.text === 'string' ? body.text : ''
+  const model = typeof body?.model === 'string' ? body.model : ''
+  if (!text.trim() || !model) return c.json({ error: 'Texte et modele requis' }, 400)
+  const rawKnown = body?.known
+  const known: { id: string; name: string }[] = Array.isArray(rawKnown)
+    ? (rawKnown as unknown[]).flatMap((k) => {
+        const o = k as { id?: unknown; name?: unknown }
+        return typeof o?.name === 'string' && o.name !== '' ? [{ id: String(o.id ?? ''), name: o.name }] : []
+      })
+    : []
+
+  c.header('Content-Type', 'application/x-ndjson; charset=utf-8')
+  c.header('Cache-Control', 'no-store')
+  return stream(c, async (s) => {
+    const ctrl = new AbortController()
+    s.onAbort(() => ctrl.abort())
+    const emit = (e: Record<string, unknown>): void => {
+      void s.write(JSON.stringify(e) + '\n')
+    }
+    try {
+      const raw = await analyzeStory({ text, known, model, signal: ctrl.signal, emit })
+      emit({ type: 'done', raw })
+    } catch (e) {
+      if (!ctrl.signal.aborted) emit({ type: 'error', message: e instanceof Error ? e.message : String(e) })
+    }
+  })
 })
 
 app.get('/api/projects', async (c) => {
@@ -46,6 +89,26 @@ app.put('/api/projects/:slug', async (c) => {
   if (!parsed.success) return c.json({ error: 'Projet invalide', issues: parsed.error.issues }, 400)
   await writeProject(slug, parsed.data)
   return c.json({ ok: true })
+})
+
+app.post('/api/projects/:slug/export', async (c) => {
+  const slug = c.req.param('slug')
+  if (!isSlug(slug)) return c.json({ error: 'Nom invalide' }, 400)
+  const text = await readProjectText(slug)
+  if (text === null) return c.json({ error: 'Projet introuvable' }, 404)
+  const body = (await c.req.json().catch(() => null)) as { mode?: unknown } | null
+  const mode: RenderMode = body?.mode === 'bw' ? 'bw' : 'color'
+  const parsed = ProjectSchema.safeParse(JSON.parse(text))
+  if (!parsed.success) return c.json({ error: 'Projet invalide' }, 400)
+  try {
+    const result = await exportProject(slug, parsed.data, mode)
+    if (process.platform === 'win32') {
+      spawn('explorer.exe', [result.dir], { detached: true, stdio: 'ignore' }).unref()
+    }
+    return c.json(result)
+  } catch (e) {
+    return c.json({ error: e instanceof Error ? e.message : String(e) }, 500)
+  }
 })
 
 serve({ fetch: app.fetch, port: 3001, hostname: '127.0.0.1' }, (info) => {

@@ -1,8 +1,9 @@
 import { create } from 'zustand'
-import type { Project, RenderMode } from '@comicstudio/engine'
+import type { Character, Page, Project, RenderMode } from '@comicstudio/engine'
 
 export type SaveStatus = 'saved' | 'dirty' | 'saving' | 'error'
 export type Tab = 'page' | 'characters'
+export type View = 'write' | 'edit'
 
 function clampSel(p: Project, page: number, panel: number): { page: number; panel: number } {
   const pg = Math.max(0, Math.min(page, p.pages.length - 1))
@@ -22,6 +23,7 @@ interface State {
   panel: number
   mode: RenderMode
   tab: Tab
+  view: View
   load: (slug: string, project: Project) => void
   commit: (key: string, mutate: (draft: Project) => void) => void
   undo: () => void
@@ -29,11 +31,13 @@ interface State {
   select: (page: number, panel?: number) => void
   setMode: (m: RenderMode) => void
   setTab: (t: Tab) => void
+  setView: (v: View) => void
   setStatus: (s: SaveStatus) => void
   addPage: () => void
   duplicatePage: () => void
   deletePage: () => void
   movePage: (dir: -1 | 1) => void
+  applyGenerated: (newChars: Character[], pages: Page[], replace: boolean) => number
 }
 
 export const useStore = create<State>((set, get) => ({
@@ -48,6 +52,7 @@ export const useStore = create<State>((set, get) => ({
   panel: 0,
   mode: 'color',
   tab: 'page',
+  view: 'write',
 
   load: (slug, project) =>
     set({ slug, project, past: [], future: [], lastKey: '', lastTime: 0, status: 'saved', page: 0, panel: 0 }),
@@ -101,6 +106,7 @@ export const useStore = create<State>((set, get) => ({
   select: (page, panel = 0) => set({ page, panel }),
   setMode: (mode) => set({ mode }),
   setTab: (tab) => set({ tab }),
+  setView: (view) => set({ view }),
   setStatus: (status) => set({ status }),
 
   addPage: () => {
@@ -147,5 +153,18 @@ export const useStore = create<State>((set, get) => ({
       d.pages.splice(j, 0, x)
     })
     set({ page: j })
+  },
+
+  applyGenerated: (newChars, pages, replace) => {
+    const s = get()
+    if (!s.project || pages.length === 0) return 0
+    const start = replace ? 0 : s.project.pages.length
+    s.commit('', (d) => {
+      d.characters.push(...structuredClone(newChars))
+      if (replace) d.pages = structuredClone(pages)
+      else d.pages.push(...structuredClone(pages))
+    })
+    set({ page: start, panel: 0 })
+    return start
   },
 }))
