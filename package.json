@@ -1,0 +1,20 @@
+{
+  "name": "comicstudio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,studio -c blue,green \"npm run dev -w apps/server\" \"npm run dev -w apps/studio\"",
+    "dev:reader": "npm run dev -w apps/reader",
+    "test": "npm run test -w packages/engine",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}
