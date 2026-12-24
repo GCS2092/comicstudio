@@ -166,7 +166,7 @@ const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
   { expr: 'sad', re: /triste|pleur|larme|chagrin|desole|malheureu|adieu/ },
   { expr: 'tired', re: /fatigu|sommeil|dor[tm]|endormi|baille|epuise/ },
   { expr: 'thinking', re: /pense|reflechi|idee|se demande|hmm|\.\.\./ },
-  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|(bague|cadeau|fleur|bouquet)s? pour toi|\bjoie\b|joyeu|magnifique|merveill|adore/ },
+  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|enchantee?|(bague|cadeau|fleur|bouquet)s? pour toi|\bjoie\b|joyeu|magnifique|merveill|adore/ },
   { expr: 'disgusted', re: /degoût|degout|beurk|dégout|ecœuré|rebut|nauseabond/ },
   { expr: 'proud', re: /fier|fierte|orgueilleux|vainqueur|triomphe/ },
   { expr: 'confused', re: /confus|perdu|comprends pas|ne comprends pas|etonnement|bizarre/ },
@@ -213,6 +213,7 @@ const POSE_RULES: { pose: Pose; re: RegExp }[] = [
 ]
 
 const BG_RULES: { bg: Background; re: RegExp }[] = [
+  { bg: 'bathroom', re: /salle de bains?|\bdouche\b|brosse\w* (les |ses )?dents|baignoire|lavabo/ },
   { bg: 'forest_night', re: /foret.*\bnuit\b|\bnuit\b.*foret/ },
   { bg: 'street_night', re: /\brue\b.*\bnuit\b|\bnuit\b.*\brue\b/ },
   { bg: 'taxi', re: /taxi|voiture/ },
@@ -230,7 +231,7 @@ const BG_RULES: { bg: Background; re: RegExp }[] = [
   { bg: 'plane', re: /avion/ },
   { bg: 'attic', re: /grenier|combles/ },
   { bg: 'forest', re: /foret|\bbois\b|\bchene\b|\barbres?\b/ },
-  { bg: 'plain', re: /avion|reve|espace|nuage|ciel|train|bateau|fusee/ },
+  { bg: 'plain', re: /avion|\breves?\b|espace|nuage|ciel|train|bateau|fusee/ },
   { bg: 'bedroom', re: /chambre|\blit\b|reveil|dormi|dort|endormi|couette|oreiller/ },
   { bg: 'hallway', re: /couloir|ecole|classe|college|lycee|casier|bureau|maison|cuisine|salon/ },
   { bg: 'street', re: /\brue\b|dehors|ville|parc|jardin|route|trottoir|exterieur|plage/ },

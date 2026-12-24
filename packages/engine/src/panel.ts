@@ -5,6 +5,7 @@ import { renderCharacter } from './character'
 import { drawBubble, measureBubble } from './bubble'
 import { liens, coeurBaiser } from './interactions'
 import { renderSceneBack, renderSceneFront } from './scene'
+import { auLit, renderActions } from './actions'
 
 const CAM: Record<Shot, { bottomLocal: number; bf: number; tf: number }> = {
   wide: { bottomLocal: 0, bf: 0.93, tf: 0.34 },
@@ -73,7 +74,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
     `<clipPath id="${id}"><rect width="${n(w)}" height="${n(h)}"/></clipPath>` +
     `<g clip-path="url(#${id})">` +
     renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
-    placed.map((p) => p.svg).join('') + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
+    (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
     bubbles.join('') +
     '</g>'
   )

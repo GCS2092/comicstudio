@@ -3,7 +3,7 @@ import { z } from 'zod'
 export const EXPRESSIONS = ['neutral', 'joy', 'sad', 'surprise', 'anger', 'fear', 'tired', 'thinking', 'disgusted', 'proud', 'confused', 'embarrassed', 'excited', 'bored', 'suspicious', 'hopeful', 'disappointed', 'worried', 'shocked', 'impatient', 'guilty', 'relieved', 'in_love', 'jealous'] as const
 export const POSES = ['stand', 'walk', 'arms_up', 'point', 'sit', 'lie_down', 'run', 'jump', 'crouch', 'kneel', 'lean', 'wave', 'clap', 'cross_arms', 'shrug', 'facepalm', 'hands_on_hips', 'reach', 'carry', 'push', 'pull', 'punch', 'kick', 'fall', 'climb', 'swim', 'fly'] as const
 export const SHOTS = ['wide', 'medium', 'close', 'extreme_close', 'over_shoulder', 'dutch_angle', 'birds_eye', 'worms_eye', 'two_shot', 'three_shot'] as const
-export const BACKGROUNDS = ['plain', 'hallway', 'bedroom', 'street', 'forest', 'attic', 'taxi', 'kitchen', 'living', 'classroom', 'office', 'mall', 'restaurant', 'market', 'hospital', 'park', 'beach', 'bus', 'plane', 'forest_night', 'street_night'] as const
+export const BACKGROUNDS = ['plain', 'hallway', 'bedroom', 'street', 'forest', 'attic', 'taxi', 'kitchen', 'living', 'classroom', 'office', 'mall', 'restaurant', 'market', 'hospital', 'park', 'beach', 'bus', 'plane', 'forest_night', 'street_night', 'bathroom'] as const
 export const HAIR_STYLES = ['short', 'quiff', 'long', 'curly', 'wavy', 'bald', 'ponytail', 'pigtails', 'bun', 'mohawk', 'afro', 'spiky', 'braids', 'side_part', 'center_part'] as const
 export const BUBBLE_KINDS = ['speech', 'thought', 'shout', 'caption', 'whisper', 'scream', 'effect', 'radio', 'internal_monologue'] as const
 export const LAYOUTS = ['single', 'strips2', 'strips3', 'grid2x2', 'one_two_one'] as const

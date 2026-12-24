@@ -70,6 +70,7 @@ export const L_SHOT: Record<Shot, string> = {
   three_shot: 'Plan à trois',
 }
 export const L_BACKGROUND: Record<Background, string> = {
+  bathroom: 'Salle de bain',
   plain: 'Uni',
   hallway: 'Couloir',
   bedroom: 'Chambre',

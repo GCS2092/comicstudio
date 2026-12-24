@@ -41,6 +41,8 @@ export function renderExtra(id: string, w: number, h: number, mode: RenderMode):
     r(x, y, w, h, '#A67C52')
 
   switch (id) {
+    case 'bathroom':
+      return room('#D6ECF0', '#B9C9CE') + many(9, (i) => r(i / 9, 0.5, 1 / 9, 0.14, i % 2 ? '#A9D3DC' : '#C4E3E9')) + r(0.06, 0.12, 0.2, 0.34, '#E8F6FF') + r(0.07, 0.64, 0.18, 0.06, '#FFFFFF') + r(0.14, 0.7, 0.04, 0.14, '#FFFFFF') + r(0.8, 0.3, 0.12, 0.26, '#E86A4A')
     case 'taxi':
       return r(0, 0, 1, 1, '#E8B923') + r(0.05, 0.08, 0.9, 0.52, '#CFE6F5') + r(0.05, 0.44, 0.9, 0.16, '#77777F') +
         many(4, (i) => r(0.1 + i * 0.22, 0.51, 0.11, 0.02, '#FFFFFF')) + r(0, 0.66, 1, 0.34, '#4A4A55')

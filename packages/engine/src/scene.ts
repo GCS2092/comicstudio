@@ -43,7 +43,7 @@ export function detectScene(text: string): { weather?: Weather; props: Prop[]; i
   }
 }
 
-const INTERIEUR = ['hallway', 'bedroom', 'attic', 'taxi', 'kitchen', 'living', 'classroom', 'office', 'mall', 'restaurant', 'hospital', 'bus', 'plane']
+const INTERIEUR = ['hallway', 'bedroom', 'attic', 'taxi', 'kitchen', 'living', 'classroom', 'office', 'mall', 'restaurant', 'hospital', 'bus', 'plane', 'bathroom']
 
 function outils(mode: RenderMode) {
   const ink = tone(INK, mode)
