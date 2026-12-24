@@ -166,7 +166,7 @@ const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
   { expr: 'sad', re: /triste|pleur|larme|chagrin|desole|malheureu|adieu/ },
   { expr: 'tired', re: /fatigu|sommeil|dor[tm]|endormi|baille|epuise/ },
   { expr: 'thinking', re: /pense|reflechi|idee|se demande|hmm|\.\.\./ },
-  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|\bjoie\b|joyeu|magnifique|merveill|adore/ },
+  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|(bague|cadeau|fleur|bouquet)s? pour toi|\bjoie\b|joyeu|magnifique|merveill|adore/ },
   { expr: 'disgusted', re: /degoût|degout|beurk|dégout|ecœuré|rebut|nauseabond/ },
   { expr: 'proud', re: /fier|fierte|orgueilleux|vainqueur|triomphe/ },
   { expr: 'confused', re: /confus|perdu|comprends pas|ne comprends pas|etonnement|bizarre/ },
