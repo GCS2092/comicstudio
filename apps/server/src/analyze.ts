@@ -212,6 +212,9 @@ export async function analyzeStory(opts: {
     }
 
     for (const p of raw.panels) {
+      const recit = (p.dialogues ?? []).filter((d) => d.kind === 'caption').map((d) => d.text ?? '').join(' ')
+      const lieu = recit ? quickAnalyze(recit, []).panels[0]?.background : undefined
+      if (!p.background || p.background === 'plain') p.background = lieu && lieu !== 'plain' ? lieu : lastBg
       panels.push(p)
       for (const c of p.characters ?? []) {
         const nm = c?.name
