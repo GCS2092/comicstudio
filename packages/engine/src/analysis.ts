@@ -604,7 +604,7 @@ export function layoutFor(panels: Panel[]): Layout {
 
 export function paginate(panels: Panel[]): Page[] {
   if (panels.length === 0) return []
-  const count = Math.ceil(panels.length / 4)
+  const count = Math.ceil(panels.length / 3)
   const base = Math.floor(panels.length / count)
   const extra = panels.length % count
   const pages: Page[] = []

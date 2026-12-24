@@ -157,8 +157,8 @@ describe('pages', () => {
   })
 
   it('choisit le modele selon le plan d ouverture', () => {
-    expect(paginate(panels(4, 'wide'))[0].layout).toBe('one_two_one')
-    expect(paginate(panels(4))[0].layout).toBe('grid2x2')
+    expect(paginate(panels(4, 'wide'))[0].layout).toBe('strips2')
+    expect(paginate(panels(3))[0].layout).toBe('strips3')
     expect(paginate(panels(1))[0].layout).toBe('single')
   })
 })
