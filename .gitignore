@@ -4,3 +4,6 @@ dist
 .wrangler
 projects/*/backups
 projects/*/exports
+resultat.txt
+emotions.html
+posture.html
