@@ -60,13 +60,13 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     } else {
       const k = w * 0.14
       out += '<g transform="translate(' + k + ' ' + h + ') scale(1.3) translate(' + -k + ' ' + -h + ')">'
-      out += '<ellipse cx="' + k + '" cy="' + h * 0.87 + '" rx="' + h * 0.2 + '" ry="' + h * 0.06 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="10"/>'
-      out += box(k - h * 0.17, h * 0.9, h * 0.34, h * 0.2, '#2F3B4C') + rond(k - h * 0.09, h * 0.85, h * 0.025, '#E0AC82') + rond(k + h * 0.09, h * 0.85, h * 0.025, '#E0AC82')
+      out += '<ellipse cx="' + k + '" cy="' + h * 0.95 + '" rx="' + h * 0.2 + '" ry="' + h * 0.06 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="10"/>'
+      out += box(k - h * 0.17, h * 0.9, h * 0.34, h * 0.2, '#2F3B4C') + rond(k - h * 0.09, h * 0.91, h * 0.025, '#E0AC82') + rond(k + h * 0.09, h * 0.91, h * 0.025, '#E0AC82')
       out += rond(k, h * 0.83, h * 0.09, '#3B2A20') + box(k - h * 0.1, h * 0.73, h * 0.2, h * 0.06, '#22335A') + '</g>'
     }
     if (/retroviseur/.test(t)) {
       out += box(w * 0.68, h * 0.33, w * 0.27, h * 0.19, '#22222A')
-      out += '<svg x="' + w * 0.69 + '" y="' + h * 0.34 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-40 -192 80 46" preserveAspectRatio="xMidYMid slice">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
+      out += '<svg x="' + w * 0.69 + '" y="' + h * 0.34 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-45 -198 90 56" preserveAspectRatio="xMidYMid meet">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
     }
   }
   if (/musique|radio|chanson/.test(t)) {
@@ -76,9 +76,9 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
   const nu = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const absent = characters.find((p) => p.id !== ch.id && new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
   if (absent && !auLit(panel)) {
-    const r = h * 0.2
+    const r = h * 0.18
     const cx = w * 0.17
-    const cy = h * 0.44
+    const cy = h * 0.42
     out += rond(cx + r * 1.45, cy - r * 0.1, r * 0.1, '#FFFFFF') + rond(cx + r * 1.15, cy, r * 0.15, '#FFFFFF') + rond(cx, cy, r, '#FFFFFF')
     out += '<svg x="' + (cx - r * 0.75) + '" y="' + (cy - r * 0.75) + '" width="' + r * 1.5 + '" height="' + r * 1.5 + '" viewBox="-60 -230 120 120">' + renderCharacter(absent, { pose: 'stand', expression: 'joy', outfit: Object.keys(absent.outfits)[0]! }, mode) + '</svg>'
   }
