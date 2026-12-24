@@ -1,11 +1,4 @@
-Sauvegarde : sauvegardes\20261224-151723
-OK : packages\engine\src\analysis.ts -> function poseFor(texte: string): Pose {
-  const f = texte.replace(/coucher (de |du )?soleil/g, '')
-OK : packages\engine\src\analysis.ts -> |au lit|dort|
-OK : packages\engine\src\analysis.ts -> meteo = scene.props.includes('sunset') ? undefined : scene.weather ?? meteo
-OK : packages\engine\src\scene.ts -> (?<!lunettes de |coucher de |coucher du )\b(soleil
-OK : packages\engine\src\panel.ts -> const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
-  const cam = tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
+OK : nouveaux mots d'emotion
 
 === TESTS ===
 
@@ -19,53 +12,260 @@ OK : packages\engine\src\panel.ts -> const tient = panel.characters.some((pc) =>
 
  RUN  v5.1.2 D:/MySpace/comicstudio/packages/engine
 
- Ô£ô src/analysis.test.ts (17 tests) 121ms
- Ô£ô src/duo.test.ts (3 tests) 87ms
- Ô£ô src/engine.test.ts (10 tests) 270ms
- Ô£ô src/planche.test.ts (62 tests) 48ms
- Ô£ô src/scene.test.ts (3 tests) 40ms
- Ô£ô src/recit.test.ts (2 tests) 71ms
- Ô£ô src/cases.test.ts (2 tests) 35ms
- Ô£ô src/starter.test.ts (3 tests) 25ms
- Ô£ô src/coucher.test.ts (1 test) 59ms
- Ô£ô src/interpelle.test.ts (1 test) 20ms
- Ô£ô src/amour.test.ts (2 tests) 19ms
- Ô£ô src/accessories.test.ts (1 test) 19ms
- Ô£ô src/ville.test.ts (1 test) 10ms
+ Ô£ô src/duo.test.ts (3 tests) 96ms
+ Ô£ô src/analysis.test.ts (17 tests) 122ms
+ Ô£ô src/engine.test.ts (10 tests) 301ms
+ Ô£ô src/coucher.test.ts (1 test) 61ms
+ Ô£ô src/recit.test.ts (2 tests) 54ms
+ Ô£ô src/planche.test.ts (62 tests) 139ms
+ Ô£ô src/cases.test.ts (2 tests) 47ms
+ Ô£ô src/scene.test.ts (3 tests) 43ms
+ Ô£ô src/starter.test.ts (3 tests) 33ms
+ Ô£ô src/amour.test.ts (2 tests) 18ms
+ Ô£ô src/interpelle.test.ts (1 test) 23ms
+ Ô£ô src/accessories.test.ts (1 test) 38ms
+ Ô£ô src/ville.test.ts (1 test) 12ms
  Ô£ô src/index.test.ts (1 test) 7ms
 
  Test Files  14 passed (14)
       Tests  109 passed (109)
-   Start at  15:17:27
-   Duration  4.06s (import 70%, tests 15%, transform 12%, worker 4%)
+   Start at  15:32:13
+   Duration  4.84s (import 72%, tests 16%, transform 7%, worker 5%)
 
-    Isolate  14 workers spawned ┬À ~380ms startup each (spawn + environment, per file)
-             at least ~1.39s faster with isolate: false ÔÇö reuses workers across files instead of one per file
-
-
-=== TYPECHECK ===
-
-> typecheck
-> npm run typecheck --workspaces --if-present
+    Isolate  14 workers spawned ┬À ~497ms startup each (spawn + environment, per file)
+             at least ~1.82s faster with isolate: false ÔÇö reuses workers across files instead of one per file
 
 
-> @comicstudio/reader@0.0.0 typecheck
-> tsc --noEmit
+=== character.ts (lignes 1-232) ===
+import type { Character, Expression, Pose, RenderMode } from './schema'
+import { INK, tone } from './color'
 
+export interface CharacterState {
+  bras?: { armL?: number; armR?: number }
+  pose: Pose
+  expression: Expression
+  outfit: string
+}
 
-> @comicstudio/server@0.0.0 typecheck
-> tsc --noEmit
+const ANGLES: Record<Pose, { legL: number; legR: number; armL: number; armR: number }> = {
+  stand: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  walk: { legL: 16, legR: -16, armL: -20, armR: 20 },
+  arms_up: { legL: 0, legR: 0, armL: 150, armR: -150 },
+  point: { legL: 0, legR: 0, armL: 0, armR: -90 },
+  sit: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  lie_down: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  run: { legL: 30, legR: -30, armL: -40, armR: 40 },
+  jump: { legL: -20, legR: -20, armL: -120, armR: 120 },
+  crouch: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  kneel: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  lean: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  wave: { legL: 0, legR: 0, armL: 0, armR: -140 },
+  clap: { legL: 0, legR: 0, armL: -30, armR: 30 },
+  cross_arms: { legL: 0, legR: 0, armL: 20, armR: -20 },
+  shrug: { legL: 0, legR: 0, armL: 60, armR: -60 },
+  facepalm: { legL: 0, legR: 0, armL: 0, armR: -90 },
+  hands_on_hips: { legL: 0, legR: 0, armL: 35, armR: -35 },
+  reach: { legL: 0, legR: 0, armL: 0, armR: -120 },
+  carry: { legL: 0, legR: 0, armL: 30, armR: -30 },
+  push: { legL: 0, legR: 0, armL: -60, armR: 60 },
+  pull: { legL: 0, legR: 0, armL: 60, armR: -60 },
+  punch: { legL: 0, legR: 0, armL: 0, armR: -160 },
+  kick: { legL: 0, legR: 60, armL: 0, armR: 0 },
+  fall: { legL: 0, legR: 0, armL: 0, armR: 0 },
+  climb: { legL: 20, legR: 40, armL: -60, armR: 60 },
+  swim: { legL: 20, legR: -20, armL: -30, armR: 30 },
+  fly: { legL: 0, legR: 0, armL: -150, armR: 150 },
+}
 
+const BROWS: Record<Expression, [string, string]> = {
+  neutral: ['M-22 -180 Q-14 -184 -6 -181', 'M6 -181 Q14 -184 22 -180'],
+  joy: ['M-22 -182 Q-14 -187 -6 -184', 'M6 -184 Q14 -187 22 -182'],
+  sad: ['M-22 -178 L-6 -184', 'M6 -184 L22 -178'],
+  surprise: ['M-22 -188 Q-14 -194 -6 -188', 'M6 -188 Q14 -194 22 -188'],
+  anger: ['M-22 -186 L-6 -178', 'M6 -178 L22 -186'],
+  fear: ['M-22 -187 Q-14 -192 -6 -186', 'M6 -186 Q14 -192 22 -187'],
+  tired: ['M-22 -179 L-6 -179', 'M6 -179 L22 -179'],
+  thinking: ['M-22 -180 Q-14 -184 -6 -181', 'M6 -190 Q14 -194 22 -188'],
+  disgusted: ['M-22 -186 Q-14 -184 -6 -188', 'M6 -188 Q14 -184 22 -186'],
+  proud: ['M-22 -184 Q-14 -180 -6 -184', 'M6 -184 Q14 -180 22 -184'],
+  confused: ['M-22 -184 Q-14 -190 -6 -184', 'M6 -184 Q14 -190 22 -184'],
+  embarrassed: ['M-22 -182 Q-14 -186 -6 -182', 'M6 -182 Q14 -186 22 -182'],
+  excited: ['M-22 -184 Q-14 -178 -6 -184', 'M6 -184 Q14 -178 22 -184'],
+  bored: ['M-22 -180 L-6 -180', 'M6 -180 L22 -180'],
+  suspicious: ['M-22 -186 L-6 -182', 'M6 -182 L22 -186'],
+  hopeful: ['M-22 -182 Q-14 -186 -6 -182', 'M6 -182 Q14 -186 22 -182'],
+  disappointed: ['M-22 -178 Q-14 -182 -6 -178', 'M6 -178 Q14 -182 22 -178'],
+  worried: ['M-22 -187 Q-14 -184 -6 -187', 'M6 -187 Q14 -184 22 -187'],
+  shocked: ['M-22 -190 Q-14 -196 -6 -190', 'M6 -190 Q14 -196 22 -190'],
+  impatient: ['M-22 -184 L-6 -184', 'M6 -184 L22 -184'],
+  guilty: ['M-22 -182 Q-14 -186 -6 -184', 'M6 -184 Q14 -186 22 -182'],
+  in_love: ['M-22 -184 Q-14 -189 -6 -185', 'M6 -185 Q14 -189 22 -184'],
+  jealous: ['M-22 -186 L-6 -180', 'M6 -180 L22 -182'],
+  relieved: ['M-22 -180 Q-14 -178 -6 -180', 'M6 -180 Q14 -178 22 -180'],
+}
 
-> @comicstudio/studio@0.0.0 typecheck
-> tsc --noEmit
+function arm(sx: number, rot: number, fill: string, hand: string, ink: string): string {
+  return (
+    `<g transform="rotate(${rot} ${sx} -98)">` +
+    `<rect x="${sx - 8}" y="-102" width="16" height="48" rx="8" fill="${fill}" stroke="${ink}" stroke-width="3"/>` +
+    `<circle cx="${sx}" cy="-50" r="8" fill="${hand}" stroke="${ink}" stroke-width="3"/></g>`
+  )
+}
 
+function leg(hx: number, rot: number, fill: string, shoe: string, ink: string): string {
+  return (
+    `<g transform="rotate(${rot} ${hx} -44)">` +
+    `<rect x="${hx - 7.5}" y="-44" width="15" height="44" rx="6" fill="${fill}" stroke="${ink}" stroke-width="3"/>` +
+    `<ellipse cx="${hx}" cy="2" rx="13" ry="6" fill="${shoe}" stroke="${ink}" stroke-width="3"/></g>`
+  )
+}
 
-> @comicstudio/engine@0.0.0 typecheck
-> tsc --noEmit
+function jambeAssise(cote: number, fill: string, shoe: string, ink: string): string {
+  const sw = `stroke="${ink}" stroke-width="3"`
+  return (
+    `<rect x="${cote * 20 - 7.5}" y="-30" width="15" height="30" rx="6" fill="${fill}" ${sw}/>` +
+    `<rect x="${cote < 0 ? -28 : 2}" y="-40" width="26" height="17" rx="8" fill="${fill}" ${sw}/>` +
+    `<ellipse cx="${cote * 20}" cy="2" rx="13" ry="6" fill="${shoe}" ${sw}/>`
+  )
+}
 
+function mouth(e: Expression, ink: string, white: string, dark: string): string {
+  const line = (d: string) =>
+    `<path d="${d}" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`
+  switch (e) {
+    case 'joy':
+      return `<path d="M-16 -147 Q0 -128 16 -147 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    case 'sad':
+      return line('M-12 -139 Q0 -149 12 -139')
+    case 'surprise':
+      return `<ellipse cx="0" cy="-141" rx="6" ry="8" fill="${dark}" stroke="${ink}" stroke-width="3"/>`
+    case 'anger':
+      return `<path d="M-12 -144 L12 -144 L10 -136 L-10 -136 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    case 'fear':
+      return line('M-12 -142 Q-6 -148 0 -142 Q6 -136 12 -142')
+    case 'tired':
+      return line('M-8 -143 L8 -143')
+    case 'thinking':
+      return line('M-8 -143 Q4 -148 12 -141')
+    case 'disgusted':
+      return line('M-10 -142 Q0 -146 10 -142')
+    case 'proud':
+      return `<path d="M-12 -146 Q0 -138 12 -146 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    case 'confused':
+      return line('M-10 -143 Q-4 -147 0 -143 Q4 -139 10 -143')
+    case 'embarrassed':
+      return line('M-8 -145 Q0 -142 8 -145')
+    case 'excited':
+      return `<path d="M-14 -146 Q0 -124 14 -146 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    case 'bored':
+      return line('M-6 -144 L6 -144')
+    case 'suspicious':
+      return line('M-10 -144 Q0 -148 10 -144')
+    case 'hopeful':
+      return `<path d="M-10 -146 Q0 -140 10 -146 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    case 'disappointed':
+      return line('M-10 -142 Q0 -148 10 -142')
+    case 'jealous': case 'worried':
+      return line('M-10 -142 Q-4 -146 0 -142 Q4 -138 10 -142')
+    case 'shocked':
+      return `<ellipse cx="0" cy="-141" rx="8" ry="10" fill="${dark}" stroke="${ink}" stroke-width="3"/>`
+    case 'impatient':
+      return line('M-6 -145 L6 -145')
+    case 'guilty':
+      return line('M-8 -145 Q0 -142 8 -145')
+    case 'relieved':
+      return `<path d="M-10 -146 Q0 -140 10 -146 Z" fill="${white}" stroke="${ink}" stroke-width="3" stroke-linejoin="round"/>`
+    default:
+      return line('M-10 -144 L10 -144')
+  }
+}
 
-=== ACCESSOIRES PERMANENTS (projet f) ===
-Pers Ho 1 : 
-Léo : watch, boots, umbrella
-Mia : 
+function face(e: Expression, skin: string, hair: string, blush: boolean, mode: RenderMode): string {
+  const ink = tone(INK, mode)
+  const white = tone('#FFFFFF', mode)
+  const pupil = tone('#2B2B2B', mode)
+  const dark = tone('#5A2A2A', mode)
+  const eye = (cx: number, px: number, py: number, ry: number) =>
+    `<ellipse cx="${cx}" cy="-167" rx="6" ry="${ry}" fill="${white}" stroke="${ink}" stroke-width="3"/>` +
+    `<circle cx="${cx + px}" cy="${-167 + py}" r="3.5" fill="${pupil}"/>`
+  const lid = (cx: number) =>
+    `<path d="M${cx - 6} -167 A6 7 0 0 1 ${cx + 6} -167 Z" fill="${skin}" stroke="${ink}" stroke-width="3"/>`
+  let eyes: string
+  switch (e) {
+    case 'joy':
+    case 'excited':
+    case 'proud':
+    case 'hopeful':
+    case 'relieved':
+      eyes = [-14, 14]
+        .map(
+          (cx) =>
+            `<path d="M${cx - 6} -165 Q${cx} -174 ${cx + 6} -165" fill="none" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`,
+        )
+        .join('')
+      break
+    case 'surprise':
+    case 'fear':
+    case 'shocked':
+      eyes = eye(-14, 0, 0, 9) + eye(14, 0, 0, 9)
+      break
+    case 'tired':
+    case 'bored':
+      eyes = eye(-14, 0, 2, 7) + lid(-14) + eye(14, 0, 2, 7) + lid(14)
+      break
+    case 'thinking':
+    case 'confused':
+    case 'jealous': case 'worried':
+    case 'suspicious':
+      eyes = eye(-14, 2, -2, 7) + eye(14, 2, -2, 7)
+      break
+    default:
+      eyes = eye(-14, 0, 0, 7) + eye(14, 0, 0, 7)
+  }
+  const brows = BROWS[e]
+    .map((d) => `<path d="${d}" fill="none" stroke="${hair}" stroke-width="5" stroke-linecap="round"/>`)
+    .join('')
+  const nose = `<path d="M0 -162 Q-4 -154 1 -153" fill="none" stroke="${tone('#C98F64', mode)}" stroke-width="2.5" stroke-linecap="round"/>`
+  const cheeks = blush
+    ? `<circle cx="-28" cy="-152" r="6" fill="${tone('#F08A7A', mode)}" opacity="0.55"/><circle cx="28" cy="-152" r="6" fill="${tone('#F08A7A', mode)}" opacity="0.55"/>`
+    : ''
+  const goutte = (x: number, y: number) =>
+    `<path d="M${x} ${y} q-9 13 0 18 q9 -5 0 -18 Z" fill="${tone('#5BB8F0', mode)}" stroke="${ink}" stroke-width="2"/>`
+  const trait = (d: string, col: string) =>
+    `<path d="${d}" fill="none" stroke="${tone(col, mode)}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
+  const rouge = (x: number) => `<ellipse cx="${x}" cy="-151" rx="10" ry="6" fill="${tone('#E8505B', mode)}" opacity="0.6"/>`
+  const alerte = trait('M58 -228 L58 -206 M58 -194 L58 -193', '#E8901A')
+  const coeur = (x: number, y: number, k: number) =>
+    `<path d="M${x} ${y + 7 * k} C${x - 14 * k} ${y - 3 * k} ${x - 6 * k} ${y - 12 * k} ${x} ${y - 4 * k} C${x + 6 * k} ${y - 12 * k} ${x + 14 * k} ${y - 3 * k} ${x} ${y + 7 * k} Z" fill="${tone('#E5484D', mode)}" stroke="${ink}" stroke-width="2"/>`
+  const signes: Partial<Record<Expression, string>> = {
+    in_love: coeur(-14, -167, 1) + coeur(14, -167, 1) + coeur(56, -212, 1.2) + coeur(-58, -198, 0.8),
+    jealous: trait('M44 -218 q7 -12 14 0 t14 0', '#3E8E4A'),
+    disappointed: coeur(56, -212, 1.6) + `<path d="M56 -218 l-5 8 l8 5 l-4 9" fill="none" stroke="${tone('#FFFFFF', mode)}" stroke-width="3"/>`,
+    sad: goutte(-22, -158) + goutte(22, -158),
+    fear: goutte(52, -208) + goutte(-52, -200),
+    worried: goutte(52, -205),
+    embarrassed: rouge(-27) + rouge(27) + goutte(52, -200),
+    anger: trait('M44 -218 l7 8 l-7 8 M66 -218 l-7 8 l7 8', '#D62F2F'),
+    surprise: alerte,
+    shocked: alerte,
+    confused: trait('M50 -220 q3 -12 14 -8 q9 7 -5 15 l0 6 M59 -195 l0 1', '#7B61C9'),
+    tired: trait('M46 -224 h14 l-14 14 h14', '#3B7DD8'),
+  }
+  const bouche = `<g transform="translate(0 -143) scale(1.3) translate(0 143)">${mouth(e, ink, white, dark)}</g>`
+  return cheeks + brows + eyes + nose + bouche + (signes[e] ?? '')
+}
+
+export function renderCharacter(ch: Character, st: CharacterState, mode: RenderMode): string {
+  const outfit = ch.outfits[st.outfit]
+  if (!outfit) throw new Error('Tenue inconnue : ' + ch.id + '/' + st.outfit)
+  const ink = tone(INK, mode)
+  const skin = tone(ch.skin, mode)
+  const hair = tone(ch.hair.color, mode)
+  const top = tone(outfit.top, mode)
+  const bottom = tone(outfit.bottom, mode)
+  const shoes = tone(outfit.shoes, mode)
+  const a = { ...ANGLES[st.pose], ...st.bras }
+  const sw = `stroke="${ink}" stroke-width="3"`
+  const out: string[] = []
+
+  const porte = (ch.accessories ?? []) as string[]

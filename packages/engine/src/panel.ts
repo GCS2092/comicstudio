@@ -28,7 +28,7 @@ interface Box {
 
 export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
   const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
-  const cam = tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
+  const cam = panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
   const hauteur = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
   const nb = panel.characters.length
   const s = nb > 1 ? Math.min(hauteur, w / (nb * 185)) : hauteur
