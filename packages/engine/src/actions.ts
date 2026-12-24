@@ -54,17 +54,19 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     out += ici([[-80, -200, '&#9834;'], [75, -215, '&#9835;'], [95, -150, '&#9834;']].map(([nx, ny, note]) => `<text x="${nx}" y="${ny}" font-size="46" text-anchor="middle" fill="${c('#7B61C9')}">${note}</text>`).join(''))
   }
   if (enVoiture(t)) {
+    out += '<path d="M' + (x - h * 0.13) + ' ' + h * 0.74 + ' L' + (x + h * 0.12) + ' ' + h + '" stroke="' + c('#22222A') + '" stroke-width="' + h * 0.035 + '"/>'
     if (/au volant|je conduis|ma voiture/.test(t)) {
       out += '<ellipse cx="' + x + '" cy="' + h * 1.02 + '" rx="' + h * 0.42 + '" ry="' + h * 0.16 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="14"/>'
     } else {
       const k = w * 0.14
+      out += '<g transform="translate(' + k + ' ' + h + ') scale(1.3) translate(' + -k + ' ' + -h + ')">'
       out += '<ellipse cx="' + k + '" cy="' + h * 0.87 + '" rx="' + h * 0.2 + '" ry="' + h * 0.06 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="10"/>'
       out += box(k - h * 0.17, h * 0.9, h * 0.34, h * 0.2, '#2F3B4C') + rond(k - h * 0.09, h * 0.85, h * 0.025, '#E0AC82') + rond(k + h * 0.09, h * 0.85, h * 0.025, '#E0AC82')
-      out += rond(k, h * 0.83, h * 0.09, '#3B2A20') + box(k - h * 0.1, h * 0.73, h * 0.2, h * 0.06, '#22335A')
+      out += rond(k, h * 0.83, h * 0.09, '#3B2A20') + box(k - h * 0.1, h * 0.73, h * 0.2, h * 0.06, '#22335A') + '</g>'
     }
     if (/retroviseur/.test(t)) {
-      out += box(w * 0.68, h * 0.22, w * 0.27, h * 0.19, '#22222A')
-      out += '<svg x="' + w * 0.69 + '" y="' + h * 0.23 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-40 -192 80 46" preserveAspectRatio="xMidYMid slice">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
+      out += box(w * 0.68, h * 0.33, w * 0.27, h * 0.19, '#22222A')
+      out += '<svg x="' + w * 0.69 + '" y="' + h * 0.34 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-40 -192 80 46" preserveAspectRatio="xMidYMid slice">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
     }
   }
   if (/musique|radio|chanson/.test(t)) {
@@ -76,7 +78,7 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
   if (absent && !auLit(panel)) {
     const r = h * 0.2
     const cx = w * 0.17
-    const cy = h * 0.5
+    const cy = h * 0.44
     out += rond(cx + r * 1.45, cy - r * 0.1, r * 0.1, '#FFFFFF') + rond(cx + r * 1.15, cy, r * 0.15, '#FFFFFF') + rond(cx, cy, r, '#FFFFFF')
     out += '<svg x="' + (cx - r * 0.75) + '" y="' + (cy - r * 0.75) + '" width="' + r * 1.5 + '" height="' + r * 1.5 + '" viewBox="-60 -230 120 120">' + renderCharacter(absent, { pose: 'stand', expression: 'joy', outfit: Object.keys(absent.outfits)[0]! }, mode) + '</svg>'
   }
@@ -92,13 +94,14 @@ export function planAction(p: Panel) {
 }
 
 export function brasAction(p: Panel) {
+  if (/au volant|je conduis/.test(texte(p))) return { armL: -28, armR: 28 }
   if (reveil(p)) return { armL: 140, armR: -140 }
   return brosse(texte(p)) ? { armR: -130 } : undefined
 }
 
 export function renderFond(p: Panel, w: number, h: number, mode: RenderMode): string {
   const c = (col: string) => tone(col, mode)
-  if (enVoiture(texte(p))) return '<rect width="' + w + '" height="' + h + '" fill="' + c('#55607A') + '"/><rect x="' + w * 0.03 + '" y="' + h * 0.06 + '" width="' + w * 0.94 + '" height="' + h * 0.62 + '" rx="30" fill="' + c('#BFD8F0') + '" stroke="' + c(INK) + '" stroke-width="4"/>'
+  if (enVoiture(texte(p))) return '<rect width="' + w + '" height="' + h + '" fill="' + c('#55607A') + '"/><rect x="' + w * 0.03 + '" y="' + h * 0.06 + '" width="' + w * 0.94 + '" height="' + h * 0.62 + '" rx="30" fill="' + c('#BFD8F0') + '" stroke="' + c(INK) + '" stroke-width="4"/>' + paysage(w, h, c)
   if (reveil(p)) return '<circle cx="' + w * 0.43 + '" cy="' + h * 0.3 + '" r="' + h * 0.08 + '" fill="' + c('#FFD23F') + '"/>'
   if (!/\bdouche\b/.test(texte(p))) return ''
   let s = '<rect width="' + w + '" height="' + h + '" fill="' + c('#C4E3E9') + '"/>'
@@ -107,3 +110,12 @@ export function renderFond(p: Panel, w: number, h: number, mode: RenderMode): st
 }
 
 const enVoiture = (t: string) => /retroviseur|au volant|chauffeur|m.emmen|je conduis|dans (la|ma|sa) voiture/.test(t)
+
+function paysage(w: number, h: number, c: (col: string) => string) {
+  const r = (x: number, y: number, ww: number, hh: number, col: string, rx = 0) =>
+    '<rect x="' + w * x + '" y="' + h * y + '" width="' + w * ww + '" height="' + h * hh + '" rx="' + rx + '" fill="' + c(col) + '"/>'
+  let s = r(0.035, 0.48, 0.93, 0.19, '#8FBF6B') + r(0.035, 0.59, 0.93, 0.08, '#8C8C94')
+  for (let i = 0; i < 6; i++) s += r(0.07 + i * 0.16, 0.625, 0.07, 0.012, '#FFFFFF')
+  for (const x of [0.09, 0.29, 0.73, 0.9]) s += r(x - 0.008, 0.45, 0.016, 0.11, '#8A5A3B') + '<circle cx="' + w * x + '" cy="' + h * 0.43 + '" r="' + h * 0.065 + '" fill="' + c('#4F8A4B') + '"/>'
+  return s + r(0.36, 0.56, 0.28, 0.44, '#3A4157', 30)
+}

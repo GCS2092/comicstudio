@@ -282,7 +282,7 @@ function expressionFor(f: string): Expression {
   return EXPR_RULES.find((r) => r.re.test(f))?.expr ?? 'neutral'
 }
 function poseFor(texte: string): Pose {
-  const f = texte.replace(/coucher (de |du )?soleil/g, '')
+  const f = texte.replace(/coucher (de |du )?soleil/g, '').replace(/\bvolant\b/g, '')
   return POSE_RULES.find((r) => new RegExp('\\b(?:' + r.re.source + ')(?:s|e|es|nt|ent|r|ait|ant)?\\b').test(f))?.pose ?? 'stand'
 }
 function detectBackground(f: string): Background | null {
