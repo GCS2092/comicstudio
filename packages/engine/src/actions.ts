@@ -24,10 +24,14 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     const k = h / 360
     const hx = w * 0.24
     const hy = h * 0.74
+    out += box(0, 0, w, h, '#C9BFD8') + box(0, h * 0.82, w, h * 0.18, '#8A6A48')
+    out += box(w * 0.4, h * 0.22, w * 0.2, h * 0.32, '#1F2A4A') + rond(w * 0.53, h * 0.32, h * 0.05, '#F5EFC0')
     out += box(hx - 75 * k, hy - 85 * k, 22 * k, 150 * k, '#8B5A3C') + box(hx - 55 * k, hy + 20 * k, 270 * k, 45 * k, '#A67C52')
     out += box(hx - 52 * k, hy - 40 * k, 75 * k, 75 * k, '#FFFFFF')
     out += `<g transform="translate(${hx + 166 * k} ${hy}) rotate(-90) scale(${k})">${renderCharacter(ch, { pose: 'stand', expression: 'relieved', outfit: premier.outfit }, mode)}</g>`
     out += box(hx + 45 * k, hy - 48 * k, 175 * k, 95 * k, '#7FB2E5')
+    out += '<rect width="' + w + '" height="' + h + '" fill="' + c('#1F2A4A') + '" opacity="0.22"/>'
+    out += ['z', 'z', 'Z'].map((z, i) => '<text x="' + (hx + (30 + i * 28) * k) + '" y="' + (hy - (50 + i * 24) * k) + '" font-size="' + (22 + i * 8) * k + '" fill="' + c('#FFFFFF') + '">' + z + '</text>').join('')
     const reve = characters.filter((x) => x.id !== ch.id).at(-1)
     if (reve && /revoi|reve|pense a/.test(t)) {
       const cx = w * 0.77
@@ -37,17 +41,39 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
       out += `<svg x="${cx - r * 0.75}" y="${cy - r * 0.75}" width="${r * 1.5}" height="${r * 1.5}" viewBox="-60 -230 120 120">${renderCharacter(reve, { pose: 'stand', expression: 'joy', outfit: Object.keys(reve.outfits)[0]! }, mode)}</svg>`
     }
   }
-  if (/brosse\w* (les |ses )?dents/.test(t)) {
-    out += ici(box(2, -147, 62, 8, '#3B7DD8') + box(-4, -153, 20, 7, '#FFFFFF') + rond(-10, -140, 6, '#FFFFFF') + rond(-2, -134, 4, '#FFFFFF'))
+  if (brosse(t)) {
+    out += ici('<path d="M2 -142 L80 -127" stroke="' + c('#3B7DD8') + '" stroke-width="7" stroke-linecap="round"/>' + box(-6, -150, 18, 7, '#FFFFFF') + rond(-9, -138, 6, '#FFFFFF') + rond(-1, -133, 4, '#FFFFFF') + rond(73, -129, 9, ch.skin))
   }
   if (/\bdouche\b/.test(t)) {
     let eau = ''
-    for (let i = -4; i <= 4; i++) eau += `<path d="M${i * 9} -262 l${i * 4} ${28 + (Math.abs(i) % 2) * 14}" stroke="${c('#3B7DD8')}" stroke-width="4" stroke-linecap="round"/>`
-    out += ici(box(-6, -300, 12, 30, '#8C8C94') + box(-42, -275, 84, 12, '#8C8C94') + eau)
-    out += ici(`<rect x="-95" y="-112" width="190" height="160" rx="8" fill="${c('#BFE3F5')}" ${sw}/>` + box(-100, -118, 200, 10, '#8C8C94'))
+    for (let i = 0; i < 6; i++) eau += '<path d="M' + (-72 + i * 6) + ' -238 l' + (6 + i * 9) + ' ' + (55 - i * 3) + '" stroke="' + c('#3B7DD8') + '" stroke-width="4" stroke-dasharray="10 7" stroke-linecap="round"/>'
+    out += ici(box(-122, -262, 10, 160, '#8C8C94') + box(-122, -262, 52, 10, '#8C8C94') + box(-84, -258, 34, 18, '#8C8C94') + eau)
+    out += ici(box(-95, -112, 190, 160, '#BFE3F5') + box(-102, -120, 204, 11, '#8C8C94'))
   }
   if (/\bchant(e|es|ent)\b|la la/.test(t)) {
     out += ici([[-80, -200, '&#9834;'], [75, -215, '&#9835;'], [95, -150, '&#9834;']].map(([nx, ny, note]) => `<text x="${nx}" y="${ny}" font-size="46" text-anchor="middle" fill="${c('#7B61C9')}">${note}</text>`).join(''))
   }
   return out
+}
+
+const brosse = (t: string) => /brosse\w* (les |ses )?dents/.test(t)
+const reveil = (p: Panel) => p.background === 'bedroom' && !auLit(p) && /reveil|se leve\b/.test(texte(p))
+
+export function planAction(p: Panel) {
+  if (/\bdouche\b/.test(texte(p)) || reveil(p)) return 'wide' as const
+  return brosse(texte(p)) ? ('medium' as const) : undefined
+}
+
+export function brasAction(p: Panel) {
+  if (reveil(p)) return { armL: 140, armR: -140 }
+  return brosse(texte(p)) ? { armR: -130 } : undefined
+}
+
+export function renderFond(p: Panel, w: number, h: number, mode: RenderMode): string {
+  const c = (col: string) => tone(col, mode)
+  if (reveil(p)) return '<circle cx="' + w * 0.43 + '" cy="' + h * 0.3 + '" r="' + h * 0.08 + '" fill="' + c('#FFD23F') + '"/>'
+  if (!/\bdouche\b/.test(texte(p))) return ''
+  let s = '<rect width="' + w + '" height="' + h + '" fill="' + c('#C4E3E9') + '"/>'
+  for (let i = 1; i < 10; i++) s += '<path d="M' + (w * i) / 10 + ' 0 V' + h + ' M0 ' + (h * i) / 7 + ' H' + w + '" stroke="' + c('#FFFFFF') + '" stroke-width="2"/>'
+  return s
 }

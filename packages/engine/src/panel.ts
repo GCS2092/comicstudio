@@ -5,7 +5,7 @@ import { renderCharacter } from './character'
 import { drawBubble, measureBubble } from './bubble'
 import { liens, coeurBaiser } from './interactions'
 import { renderSceneBack, renderSceneFront } from './scene'
-import { auLit, renderActions } from './actions'
+import { auLit, brasAction, planAction, renderActions, renderFond } from './actions'
 
 const CAM: Record<Shot, { bottomLocal: number; bf: number; tf: number }> = {
   wide: { bottomLocal: 0, bf: 0.93, tf: 0.34 },
@@ -29,7 +29,7 @@ interface Box {
 
 export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
   const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
-  const cam = panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
+  const cam = panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[planAction(panel) ?? panel.shot]
   const hauteur = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
   const nb = panel.characters.length
   const s = nb > 1 ? Math.min(hauteur, w / (nb * 185)) : hauteur
@@ -45,7 +45,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
       const rotation = lien?.rotation ?? pc.rotation ?? 0
       const svg =
         `<g transform="translate(${n(cx)} ${n(feetY)}) rotate(${rotation}) scale(${r3(!lien && pc.flip ? -scale : scale)} ${r3(scale)})">` +
-        renderCharacter({ ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(pc.accessories ?? [])])] }, { pose: pc.pose, expression: lien?.expression ?? pc.expression, outfit: pc.outfit, bras: lien?.bras }, mode) +
+        renderCharacter({ ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(pc.accessories ?? [])])] }, { pose: pc.pose, expression: lien?.expression ?? pc.expression, outfit: pc.outfit, bras: lien?.bras ?? brasAction(panel) }, mode) +
         '</g>'
       return { id: pc.id, cx, svg, zIndex: pc.zIndex ?? 0 }
     })
@@ -74,7 +74,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
     `<clipPath id="${id}"><rect width="${n(w)}" height="${n(h)}"/></clipPath>` +
     `<g clip-path="url(#${id})">` +
     renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
-    (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
+    renderFond(panel, w, h, mode) + (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
     bubbles.join('') +
     '</g>'
   )
