@@ -37,5 +37,18 @@ export function retouche(e: Expression, c: Couleurs): Retouche {
     yeux: oeil(-14, 3, 3.5) + paupiere(-14, -1) + oeil(14, 3, 3.5) + paupiere(14, 1),
     bouche: trait('M-11 -139 Q0 -147 11 -139'),
   }
-  return {}
+  const demi = oeil(-14, 2, 3.5) + paupiere(-14, 0) + oeil(14, 2, 3.5) + paupiere(14, 0)
+  const cote = [-14, 14].map((x) => oeil(x, 0, 3.5).replace(`cx="${x}" cy="-167" r=`, `cx="${x + 3}" cy="-167" r=`)).join('')
+  const autres: Partial<Record<Expression, Retouche>> = {
+    tired: { yeux: demi, bouche: `<ellipse cx="0" cy="-139" rx="7" ry="9" fill="${c.pupil}" stroke="${c.ink}" stroke-width="3"/>` },
+    bored: { yeux: demi, bouche: trait('M-12 -141 L12 -144') },
+    disgusted: { yeux: demi, bouche: trait('M-13 -138 Q-7 -150 0 -144 Q7 -140 13 -146') },
+    suspicious: { yeux: oeil(-14, 0, 3.5) + paupiere(-14, 0) + oeil(14, 0, 3.5), bouche: trait('M-8 -141 L13 -146') },
+    jealous: { yeux: cote, bouche: trait('M-12 -138 Q0 -148 12 -143') },
+    worried: { sourcils: sourcils('M-23 -181 L-5 -190', 'M5 -190 L23 -181') },
+    guilty: { joues, sourcils: sourcils('M-23 -180 L-5 -188', 'M5 -188 L23 -180'), yeux: cote },
+    impatient: { sourcils: sourcils('M-23 -188 L-5 -180', 'M5 -180 L23 -188'), bouche: trait('M-12 -143 L-6 -146 L0 -142 L6 -146 L12 -143') },
+    relieved: { joues, bouche: trait('M-13 -146 Q0 -134 13 -146') },
+  }
+  return autres[e] ?? {}
 }

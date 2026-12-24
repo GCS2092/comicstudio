@@ -3,14 +3,16 @@
   "characters": [
     {
       "id": "perso-1",
-      "name": "Pers Ho 1",
+      "name": "P \"ers Ho 1",
       "skin": "#F2C39B",
       "hair": {
         "style": "short",
         "color": "#3B2A20"
       },
       "blush": false,
-      "accessories": [],
+      "accessories": [
+        "glasses"
+      ],
       "outfits": {
         "default": {
           "top": "#3B7DD8",
@@ -61,25 +63,35 @@
   ],
   "pages": [
     {
-      "layout": "single",
+      "layout": "strips3",
       "panels": [
         {
-          "shot": "medium",
-          "background": "plain",
+          "shot": "three_shot",
+          "background": "street_night",
           "characters": [
             {
               "id": "perso-1",
-              "pose": "stand",
-              "expression": "neutral",
+              "pose": "reach",
+              "expression": "sad",
               "outfit": "default",
-              "x": 0.5,
+              "x": 0.44,
               "flip": false,
-              "scale": 1,
+              "scale": 1.3,
               "rotation": 0,
-              "zIndex": 0
+              "zIndex": 0,
+              "accessories": [
+                "suitcase"
+              ]
             }
           ],
-          "dialogues": []
+          "dialogues": [],
+          "weather": "rain",
+          "interaction": "hands",
+          "props": [
+            "bench",
+            "streetlight",
+            "traffic_light"
+          ]
         }
       ]
     },
@@ -1997,6 +2009,520 @@
               "scale": 1,
               "rotation": 0,
               "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia s'embrassent sur le quai de la gare.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Bonjour, je crois que c'est le coup de foudre.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Moi aussi, je suis amoureuse !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "J'ai une bague pour toi.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Elle est magnifique !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Je suis triste.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Il pleut dans la rue.",
+              "kind": "caption"
+            },
+            {
+              "who": "mia",
+              "text": "Adieu, Léo.",
+              "kind": "speech"
+            }
+          ],
+          "weather": "rain",
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "bus",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia se tiennent la main au coucher de soleil.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "sunset"
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "street",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia s'embrassent sur le quai de la gare.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Bonjour, je crois que c'est le coup de foudre.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Moi aussi, je suis amoureuse !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "J'ai une bague pour toi.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Elle est magnifique !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Je suis triste.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Il pleut dans la rue.",
+              "kind": "caption"
+            },
+            {
+              "who": "mia",
+              "text": "Adieu, Léo.",
+              "kind": "speech"
+            }
+          ],
+          "weather": "rain",
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "street",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia se tiennent la main au coucher de soleil.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "hands",
+          "props": [
+            "sunset"
+          ]
+        },
+        {
+          "shot": "close",
+          "background": "street_night",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.31,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": []
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": []
             }
           ],
           "dialogues": [
