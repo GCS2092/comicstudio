@@ -178,7 +178,7 @@ const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
   { expr: 'disappointed', re: /deception|deçu|triste|echec|raté|n'a pas marché/ },
   { expr: 'worried', re: /inquiet|inquiétude|angoisse|preoccupe|stresse|nerveux/ },
   { expr: 'shocked', re: /choque|choqué|sidere|bouleverse|stupéfait|incroyable/ },
-  { expr: 'impatient', re: /impatient|pressé|attendre pas|vite|dépeche|dépêche/ },
+  { expr: 'impatient', re: /impatient|\bpressee?s?\b|attendre pas|vite|dépeche|dépêche/ },
   { expr: 'guilty', re: /coupable|culpabilite|remord|mauvaise conscience|desole|pardon/ },
   { expr: 'relieved', re: /soulage|soulagé|ouf|heureux que c'est fini|calme/ },
 ]
