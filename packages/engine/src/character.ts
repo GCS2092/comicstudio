@@ -230,6 +230,8 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   const a = { ...ANGLES[st.pose], ...st.bras }
   const sw = `stroke="${ink}" stroke-width="3"`
   const out: string[] = []
+  const [bas, angle] = ({ sad: [9, 9], disappointed: [7, -8], fear: [6, 0], joy: [0, 5], in_love: [2, 11] } as Partial<Record<Expression, number[]>>)[st.expression] ?? [0, 0]
+  const penche = 'translate(0 ' + bas + ') rotate(' + angle + ' 0 -125)'
 
   const porte = (ch.accessories ?? []) as string[]
   const caches = [
@@ -255,7 +257,7 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   }
 
   // Hair
-  out.push(`<g transform="translate(0 ${dy})">`)
+  out.push(`<g transform="translate(0 ${dy}) ${penche}">`)
   if (ch.hair.style === 'long') {
     out.push(`<path d="M-48 -168 Q-56 -110 -34 -90 L34 -90 Q56 -110 48 -168 Z" fill="${hair}" ${sw} stroke-linejoin="round"/>`)
   } else if (ch.hair.style === 'curly') {
@@ -302,7 +304,7 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   out.push(`<rect x="-28" y="${bodyY}" width="56" height="${dy ? 56 : 70}" rx="14" fill="${top}" ${sw}/>`)
   out.push(`<rect x="-8" y="${bodyY - 12}" width="16" height="16" fill="${skin}" ${sw}/>`)
 
-  out.push(`<g transform="translate(0 ${dy})">`)
+  out.push(`<g transform="translate(0 ${dy}) ${penche}">`)
   // Head
   const headY = -172
   out.push(`<circle cx="-44" cy="${headY + 8}" r="8" fill="${skin}" ${sw}/><circle cx="44" cy="${headY + 8}" r="8" fill="${skin}" ${sw}/>`)
@@ -324,7 +326,7 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   out.push('</g>')
 
   if (has('backpack')) out.push(box(-24, -108 + dy, 7, 46, '#C9463D'), box(17, -108 + dy, 7, 46, '#C9463D'))
-  out.push(`<g transform="translate(0 ${dy})">`)
+  out.push(`<g transform="translate(0 ${dy}) ${penche}">`)
   if (has('glasses') || has('sunglasses')) {
     const fill = has('sunglasses') ? tone('#22222A', mode) : 'none'
     out.push([-14, 14].map((x) => `<circle cx="${x}" cy="-167" r="11" fill="${fill}" ${sw}/>`).join(''))
@@ -336,12 +338,12 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   out.push(`<g transform="translate(0 ${dy})">`); if (has('umbrella')) out.push(`<path d="M36 -50 L36 -250" ${sw}/><path d="M-20 -232 Q36 -290 92 -232 Z" fill="${tone('#D9577A', mode)}" ${sw}/>`)
   if (has('scarf')) out.push(box(-20, -119, 40, 14, '#E5484D'), box(5, -108, 12, 34, '#E5484D'))
   if (has('handbag')) out.push(turn(a.armL, -36, -98, `<path d="M-50 -38 Q-36 -62 -28 -38" fill="none" ${sw}/>` + box(-56, -40, 32, 24, '#8B5A3C')))
-  if (has('earrings')) out.push(dot(-44, -150, 5, '#E8C34A'), dot(44, -150, 5, '#E8C34A'))
+  if (has('earrings')) out.push('<g transform="' + penche + '">', dot(-44, -150, 5, '#E8C34A'), dot(44, -150, 5, '#E8C34A'), '</g>')
   const forme = (d: string, col: string) => `<path d="${d}" fill="${tone(col, mode)}" ${sw} stroke-linejoin="round"/>`
-  if (has('crown')) out.push(forme('M-30 -214 L-30 -246 L-15 -230 L0 -250 L15 -230 L30 -246 L30 -214 Z', '#E8C34A'))
-  if (has('beanie')) out.push(forme('M-46 -188 Q-46 -236 0 -236 Q46 -236 46 -188 Z', '#7B61C9'), box(-48, -196, 96, 12, '#5B46A0'), dot(0, -240, 9, '#FFFFFF'))
-  if (has('hairclip')) out.push(forme('M30 -212 L14 -224 L14 -200 Z M30 -212 L46 -224 L46 -200 Z', '#E86AA0'), dot(30, -212, 5, '#E86AA0'))
-  if (has('mask')) out.push(`<path d="M-22 -150 L-43 -166 M22 -150 L43 -166" ${sw}/>`, box(-22, -156, 44, 30, '#BFE3F5'))
+  if (has('crown')) out.push('<g transform="' + penche + '">', forme('M-30 -214 L-30 -246 L-15 -230 L0 -250 L15 -230 L30 -246 L30 -214 Z', '#E8C34A'), '</g>')
+  if (has('beanie')) out.push('<g transform="' + penche + '">', forme('M-46 -188 Q-46 -236 0 -236 Q46 -236 46 -188 Z', '#7B61C9'), box(-48, -196, 96, 12, '#5B46A0'), dot(0, -240, 9, '#FFFFFF'), '</g>')
+  if (has('hairclip')) out.push('<g transform="' + penche + '">', forme('M30 -212 L14 -224 L14 -200 Z M30 -212 L46 -224 L46 -200 Z', '#E86AA0'), dot(30, -212, 5, '#E86AA0'), '</g>')
+  if (has('mask')) out.push('<g transform="' + penche + '">', `<path d="M-22 -150 L-43 -166 M22 -150 L43 -166" ${sw}/>`, box(-22, -156, 44, 30, '#BFE3F5'), '</g>')
   if (has('necklace')) out.push(`<path d="M-15 -108 Q0 -82 15 -108" fill="none" stroke="${tone('#E8C34A', mode)}" stroke-width="4"/>`, dot(0, -95, 5, '#E8C34A'))
   if (has('tie')) out.push(forme('M-5 -108 L5 -108 L9 -64 L0 -52 L-9 -64 Z', '#C9302C'))
   if (has('bowtie')) out.push(forme('M0 -104 L-16 -114 L-16 -94 Z M0 -104 L16 -114 L16 -94 Z', '#C9302C'))
