@@ -45,7 +45,7 @@ export function CharacterEditor() {
         name: 'Perso ' + n,
         skin: '#F2C39B',
         hair: { style: 'short', color: '#3B2A20' },
-        blush: false,
+        blush: false, accessories: [],
         outfits: { default: { top: '#3B7DD8', bottom: '#35455E', shoes: '#FFFFFF' } },
       })
     })
@@ -185,6 +185,27 @@ export function CharacterEditor() {
             />
             Joues roses
           </label>
+        </div>
+      </Section>
+
+      <Section title="Accessoires">
+        <div className="grid grid-cols-2 gap-1">
+          {([['glasses', 'Lunettes'], ['sunglasses', 'Lunettes de soleil'], ['cap', 'Casquette'], ['headphones', 'Casque audio'], ['watch', 'Montre'], ['backpack', 'Sac à dos'], ['skates', 'Rollers'], ['skateboard', 'Skateboard'], ['phone', 'Téléphone'], ['book', 'Livre'], ['ball', 'Ballon'], ['umbrella', 'Parapluie'], ['scarf', 'Écharpe'], ['handbag', 'Sac à main'], ['earrings', 'Boucles d’oreilles'], ['crown', 'Couronne'], ['beanie', 'Bonnet'], ['hairclip', 'Barrette'], ['mask', 'Masque'], ['necklace', 'Collier'], ['tie', 'Cravate'], ['bowtie', 'Nœud papillon'], ['gloves', 'Gants'], ['boots', 'Bottes'], ['guitar', 'Guitare'], ['cup', 'Tasse'], ['flower', 'Fleur'], ['suitcase', 'Valise'], ['camera', 'Appareil photo'], ['ring', 'Bague'], ['letter', 'Lettre'], ['gift', 'Cadeau'], ['tissue', 'Mouchoir'], ['photo', 'Photo'], ['torn_photo', 'Photo déchirée']] as const).map(([key, label]) => (
+            <label key={key} className="flex items-center gap-2 text-sm">
+              <input
+                type="checkbox"
+                checked={ch.accessories?.includes(key) ?? false}
+                onChange={(e) => {
+                  const on = e.target.checked
+                  edit('', (c) => {
+                    const others = (c.accessories ?? []).filter((x) => x !== key)
+                    c.accessories = on ? [...others, key] : others
+                  })
+                }}
+              />
+              {label}
+            </label>
+          ))}
         </div>
       </Section>
 

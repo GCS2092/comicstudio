@@ -2,7 +2,7 @@ import { LAYOUTS, LAYOUT_CAPACITY } from '@comicstudio/engine'
 import type { Character, Panel } from '@comicstudio/engine'
 import { useStore } from '../store'
 import { btn, Field, input, Section, Select } from '../ui'
-import { L_BACKGROUND, L_BUBBLE, L_EXPRESSION, L_LAYOUT, L_POSE, L_SHOT, opts } from '../labels'
+import { L_BACKGROUND, L_BUBBLE, L_EXPRESSION, L_LAYOUT, L_POSE, L_SHOT, L_WEATHER, L_PROP, L_OBJET, L_INTER, opts } from '../labels'
 
 const firstOutfit = (c: Character): string =>
   'default' in c.outfits ? 'default' : (Object.keys(c.outfits)[0] ?? 'default')
@@ -102,6 +102,28 @@ export function PanelInspector() {
         <>
           <Section title={'Case ' + (panelIdx + 1)}>
             <div className="grid grid-cols-2 gap-2">
+              <Field label="Geste à deux">
+                <Select
+                  value={panel.interaction ?? ''}
+                  options={opts(L_INTER)}
+                  onChange={(v) =>
+                    editPanel('', (p) => {
+                      p.interaction = v === '' ? undefined : v
+                    })
+                  }
+                />
+              </Field>
+              <Field label="Météo">
+                <Select
+                  value={panel.weather ?? ''}
+                  options={opts(L_WEATHER)}
+                  onChange={(v) =>
+                    editPanel('', (p) => {
+                      p.weather = v === '' ? undefined : v
+                    })
+                  }
+                />
+              </Field>
               <Field label="Plan">
                 <Select
                   value={panel.shot}
@@ -124,6 +146,27 @@ export function PanelInspector() {
                   }
                 />
               </Field>
+            </div>
+          </Section>
+
+          <Section title="Objets du décor">
+            <div className="grid grid-cols-2 gap-1">
+              {opts(L_PROP).map((o) => (
+                <label key={o.value} className="flex items-center gap-2 text-sm">
+                  <input
+                    type="checkbox"
+                    checked={panel.props?.includes(o.value) ?? false}
+                    onChange={(e) => {
+                      const on = e.target.checked
+                      editPanel('', (p) => {
+                        const autres = (p.props ?? []).filter((x) => x !== o.value)
+                        p.props = on ? [...autres, o.value] : autres
+                      })
+                    }}
+                  />
+                  {o.label}
+                </label>
+              ))}
             </div>
           </Section>
 
@@ -193,6 +236,76 @@ export function PanelInspector() {
                       Miroir
                     </label>
                   </div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <Field label="Taille">
+                      <input
+                        type="range"
+                        min={0.5}
+                        max={2}
+                        step={0.1}
+                        value={pc.scale ?? 1}
+                        className="w-full"
+                        onChange={(e) =>
+                          editPanel('scale-' + pageIdx + '-' + panelIdx + '-' + i, (p) => {
+                            p.characters[i].scale = Number(e.target.value)
+                          })
+                        }
+                      />
+                    </Field>
+                    <Field label="Rotation">
+                      <input
+                        type="range"
+                        min={-45}
+                        max={45}
+                        step={5}
+                        value={pc.rotation ?? 0}
+                        className="w-full"
+                        onChange={(e) =>
+                          editPanel('rot-' + pageIdx + '-' + panelIdx + '-' + i, (p) => {
+                            p.characters[i].rotation = Number(e.target.value)
+                          })
+                        }
+                      />
+                    </Field>
+                    <Field label="Profondeur">
+                      <input
+                        type="range"
+                        min={0}
+                        max={10}
+                        step={1}
+                        value={pc.zIndex ?? 0}
+                        className="w-full"
+                        onChange={(e) =>
+                          editPanel('z-' + pageIdx + '-' + panelIdx + '-' + i, (p) => {
+                            p.characters[i].zIndex = Number(e.target.value)
+                          })
+                        }
+                      />
+                    </Field>
+                  </div>
+                  <div>
+                    <p className="text-sm font-medium">Objets dans cette case</p>
+                    <div className="grid grid-cols-2 gap-1">
+                      {opts(L_OBJET).map((o) => (
+                        <label key={o.value} className="flex items-center gap-2 text-sm">
+                          <input
+                            type="checkbox"
+                            checked={pc.accessories?.includes(o.value) ?? false}
+                            onChange={(e) => {
+                              const on = e.target.checked
+                              editPanel('', (p) => {
+                                const c = p.characters[i]
+                                if (!c) return
+                                const autres = (c.accessories ?? []).filter((x) => x !== o.value)
+                                c.accessories = on ? [...autres, o.value] : autres
+                              })
+                            }}
+                          />
+                          {o.label}
+                        </label>
+                      ))}
+                    </div>
+                  </div>
                   <Field label="Position horizontale">
                     <input
                       type="range"
@@ -225,6 +338,9 @@ export function PanelInspector() {
                         outfit: firstOutfit(c),
                         x: 0.5,
                         flip: false,
+                        scale: 1,
+                        rotation: 0,
+                        zIndex: 0,
                       })
                     })
                   }

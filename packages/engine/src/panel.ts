@@ -3,11 +3,20 @@ import { clamp, n, r3 } from './color'
 import { renderBackground } from './background'
 import { renderCharacter } from './character'
 import { drawBubble, measureBubble } from './bubble'
+import { liens, coeurBaiser } from './interactions'
+import { renderSceneBack, renderSceneFront } from './scene'
 
 const CAM: Record<Shot, { bottomLocal: number; bf: number; tf: number }> = {
   wide: { bottomLocal: 0, bf: 0.93, tf: 0.34 },
   medium: { bottomLocal: -60, bf: 1, tf: 0.26 },
-  close: { bottomLocal: -108, bf: 1, tf: 0.22 },
+  close: { bottomLocal: -108, bf: 1, tf: 0.4 },
+  extreme_close: { bottomLocal: -150, bf: 1.2, tf: 0.5 },
+  over_shoulder: { bottomLocal: -80, bf: 1, tf: 0.35 },
+  dutch_angle: { bottomLocal: -60, bf: 1, tf: 0.26 },
+  birds_eye: { bottomLocal: 30, bf: 0.9, tf: 0.2 },
+  worms_eye: { bottomLocal: -120, bf: 1.1, tf: 0.45 },
+  two_shot: { bottomLocal: -40, bf: 0.95, tf: 0.28 },
+  three_shot: { bottomLocal: -30, bf: 0.92, tf: 0.25 },
 }
 
 interface Box {
@@ -18,20 +27,28 @@ interface Box {
 }
 
 export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
-  const cam = CAM[panel.shot]
-  const s = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
-  const feetY = cam.bf * h - cam.bottomLocal * s
+  const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
+  const cam = tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
+  const hauteur = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
+  const nb = panel.characters.length
+  const s = nb > 1 ? Math.min(hauteur, w / (nb * 185)) : hauteur
+  const feetY = s < hauteur ? h * 0.93 : cam.bf * h - cam.bottomLocal * s
 
-  const placed = panel.characters.map((pc) => {
-    const ch = characters.find((c) => c.id === pc.id)
-    if (!ch) throw new Error('Personnage inconnu : ' + pc.id)
-    const cx = pc.x * w
-    const svg =
-      `<g transform="translate(${n(cx)} ${n(feetY)}) scale(${r3(pc.flip ? -s : s)} ${r3(s)})">` +
-      renderCharacter(ch, { pose: pc.pose, expression: pc.expression, outfit: pc.outfit }, mode) +
-      '</g>'
-    return { id: pc.id, cx, svg }
-  })
+  const placed = panel.characters
+    .map((pc) => {
+      const ch = characters.find((c) => c.id === pc.id)
+      if (!ch) throw new Error('Personnage inconnu : ' + pc.id)
+      const lien = liens(panel, pc.id, w, s)
+      const cx = lien?.cx ?? pc.x * w
+      const scale = (pc.scale ?? 1) * s
+      const rotation = lien?.rotation ?? pc.rotation ?? 0
+      const svg =
+        `<g transform="translate(${n(cx)} ${n(feetY)}) rotate(${rotation}) scale(${r3(!lien && pc.flip ? -scale : scale)} ${r3(scale)})">` +
+        renderCharacter({ ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(pc.accessories ?? [])])] }, { pose: pc.pose, expression: lien?.expression ?? pc.expression, outfit: pc.outfit, bras: lien?.bras }, mode) +
+        '</g>'
+      return { id: pc.id, cx, svg, zIndex: pc.zIndex ?? 0 }
+    })
+    .sort((a, b) => a.zIndex - b.zIndex)
 
   const boxes: Box[] = []
   const bubbles = panel.dialogues.filter((d) => d.text.trim() !== '').map((d) => {
@@ -55,8 +72,8 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
   return (
     `<clipPath id="${id}"><rect width="${n(w)}" height="${n(h)}"/></clipPath>` +
     `<g clip-path="url(#${id})">` +
-    renderBackground(panel.background, w, h, mode) +
-    placed.map((p) => p.svg).join('') +
+    renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
+    placed.map((p) => p.svg).join('') + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
     bubbles.join('') +
     '</g>'
   )

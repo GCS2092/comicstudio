@@ -1,0 +1,505 @@
+{
+  "title": "test",
+  "characters": [
+    {
+      "id": "perso-1",
+      "name": "Perso 1",
+      "skin": "#F2C39B",
+      "hair": {
+        "style": "short",
+        "color": "#3B2A20"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Léo",
+      "skin": "#E0AC82",
+      "hair": {
+        "style": "quiff",
+        "color": "#8A3B2E"
+      },
+      "blush": true,
+      "outfits": {
+        "default": {
+          "top": "#E86A4A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "mia",
+      "name": "Mia",
+      "skin": "#C68863",
+      "hair": {
+        "style": "long",
+        "color": "#2E2A3A"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#7B61C9",
+          "bottom": "#5B4A3F",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "awa",
+      "name": "Awa",
+      "skin": "#8D5A3C",
+      "hair": {
+        "style": "short",
+        "color": "#C9A227"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#E0B22E",
+          "bottom": "#2F3B4C",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "moussa",
+      "name": "Moussa",
+      "skin": "#F7D7BE",
+      "hair": {
+        "style": "quiff",
+        "color": "#6B4226"
+      },
+      "blush": true,
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#4A6FB5",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "sam-pense",
+      "name": "Sam pense",
+      "skin": "#F2C39B",
+      "hair": {
+        "style": "long",
+        "color": "#1F1F1F"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#D9577A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": []
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "attic",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans le grenier. Léo trouve une vieille carte, surpris.)",
+              "kind": "caption"
+            },
+            {
+              "who": "leo",
+              "text": "Regarde, un trésor !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "attic",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans le grenier. Mia sourit.)",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "attic",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Allons-y avant la nuit.",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "forest",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "walk",
+              "expression": "fear",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans la forêt. Léo et Mia marchent entre les arbres.)",
+              "kind": "caption"
+            },
+            {
+              "who": "leo",
+              "text": "J'ai un peu peur.",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "forest",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "point",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans la forêt. Mia montre un coffre sous un chêne.)",
+              "kind": "caption"
+            },
+            {
+              "who": "mia",
+              "text": "On a réussi !",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "attic",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Regarde, un trésor !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "attic",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Allons-y avant la nuit.",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "forest",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "walk",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "J'ai un peu peur.",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "close",
+          "background": "forest",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "point",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "On a réussi !",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "awa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans un taxi. Sam est assis avec ses amis Awa et Moussa, en route vers le centre commercial.)",
+              "kind": "caption"
+            },
+            {
+              "who": "awa",
+              "text": "On commence par quelle boutique ?",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "street",
+          "characters": [
+            {
+              "id": "moussa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "awa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "moussa",
+              "text": "Celle que tu veux !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "street",
+          "characters": [
+            {
+              "id": "moussa",
+              "pose": "stand",
+              "expression": "thinking",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "awa",
+              "pose": "stand",
+              "expression": "thinking",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "(Dans le taxi. Sam ne les écoute pas, il réfléchit.)",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "street",
+          "characters": [
+            {
+              "id": "sam-pense",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "moussa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "sam-pense",
+              "text": "Comment faire pour avoir une nouvelle montre ?",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": "(Dans un taxi. Sam est assis avec ses amis Awa et Moussa, en route vers le centre commercial.)\nAwa : On commence par quelle boutique ?\nMoussa : Celle que tu veux !\n\n(Dans le taxi. Sam ne les écoute pas, il réfléchit.)\nSam pense : Comment faire pour avoir une nouvelle montre ?"
+}

@@ -1,0 +1,493 @@
+=== FICHIERS (nombre de lignes) ===
+expressions.ts (9)
+mains.ts (9)
+package.json (20)
+planche.ts (41)
+start.ps1 (43)
+verif.ts (5)
+apps\reader\package.json (26)
+apps\reader\tsconfig.json (14)
+apps\reader\vite.config.ts (7)
+apps\reader\src\App.tsx (10)
+apps\reader\src\main.tsx (10)
+apps\server\package.json (24)
+apps\server\tsconfig.json (13)
+apps\server\src\analyze.ts (195)
+apps\server\src\export.ts (51)
+apps\server\src\index.ts (127)
+apps\server\src\render-sample.ts (38)
+apps\server\src\storage.ts (92)
+apps\studio\package.json (32)
+apps\studio\tsconfig.json (14)
+apps\studio\vite.config.ts (8)
+apps\studio\src\api.ts (98)
+apps\studio\src\App.tsx (161)
+apps\studio\src\labels.ts (117)
+apps\studio\src\main.tsx (10)
+apps\studio\src\store.ts (170)
+apps\studio\src\ui.tsx (44)
+apps\studio\src\components\Canvas.tsx (57)
+apps\studio\src\components\CharacterEditor.tsx (259)
+apps\studio\src\components\PageList.tsx (85)
+apps\studio\src\components\PanelInspector.tsx (434)
+apps\studio\src\components\Toolbar.tsx (119)
+apps\studio\src\components\WriteView.tsx (275)
+corbeille\test-suppression-1797856211428\project.json (45)
+packages\engine\package.json (18)
+packages\engine\tsconfig.json (13)
+packages\engine\src\accessories.test.ts (8)
+packages\engine\src\amour.test.ts (12)
+packages\engine\src\analysis.test.ts (187)
+packages\engine\src\analysis.ts (614)
+packages\engine\src\background-extra.ts (139)
+packages\engine\src\background.ts (65)
+packages\engine\src\bubble.ts (86)
+packages\engine\src\cases.test.ts (15)
+packages\engine\src\character.ts (374)
+packages\engine\src\color.ts (35)
+packages\engine\src\duo.test.ts (21)
+packages\engine\src\engine.test.ts (100)
+packages\engine\src\index.test.ts (8)
+packages\engine\src\index.ts (23)
+packages\engine\src\interactions.ts (23)
+packages\engine\src\interpelle.test.ts (7)
+packages\engine\src\page.ts (72)
+packages\engine\src\panel.ts (79)
+packages\engine\src\planche.test.ts (29)
+packages\engine\src\recit.test.ts (14)
+packages\engine\src\sample.ts (68)
+packages\engine\src\scene.test.ts (18)
+packages\engine\src\scene.ts (164)
+packages\engine\src\schema.ts (98)
+packages\engine\src\sheet.ts (30)
+packages\engine\src\starter.test.ts (26)
+packages\engine\src\starter.ts (23)
+packages\engine\src\ville.test.ts (6)
+projects\exemple\project.json (1617)
+projects\exemple\backups\1797841438780.json (160)
+projects\exemple\backups\1797857925169.json (171)
+projects\exemple\backups\1797858788634.json (471)
+projects\exemple\backups\1797859402332.json (704)
+projects\exemple\backups\1797859709237.json (198)
+projects\exemple\backups\1797860045377.json (198)
+projects\exemple\backups\1797860356752.json (199)
+projects\exemple\backups\1797860661778.json (275)
+projects\exemple\backups\1797862957841.json (360)
+projects\exemple\backups\1797883790535.json (594)
+projects\exemple\backups\1797884458810.json (772)
+projects\exemple\backups\1797885206325.json (984)
+projects\exemple\backups\1797887205393.json (1110)
+projects\exemple\backups\1797887768766.json (1264)
+projects\exemple\backups\1797888232008.json (1337)
+projects\exemple\backups\1797888588521.json (1477)
+projects\f\project.json (1506)
+projects\f\backups\1797888680655.json (49)
+projects\f\backups\1797889516285.json (313)
+projects\f\backups\1797890595837.json (577)
+projects\f\backups\1797891155142.json (1046)
+projects\f\backups\1797891457272.json (1237)
+projects\f\backups\1797891773373.json (1244)
+projects\f\backups\1798121270148.json (1248)
+projects\test\project.json (505)
+projects\test\backups\1797857378369.json (45)
+projects\test\backups\1797857880614.json (330)
+projects\xy4\project.json (594)
+projects\xy4\backups\1797842496029.json (45)
+projects\xy4\backups\1797842990832.json (126)
+projects\xy4\backups\1797856584840.json (101)
+projects\xy4\backups\1797856985874.json (101)
+
+=== PACKAGE.JSON ===
+--- package.json
+{
+  "name": "comicstudio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,studio -c blue,green \"npm run dev -w apps/server\" \"npm run dev -w apps/studio\"",
+    "dev:reader": "npm run dev -w apps/reader",
+    "test": "npm run test -w packages/engine",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}
+
+--- apps\reader\package.json
+{
+  "name": "@comicstudio/reader",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
+
+--- apps\server\package.json
+{
+  "name": "@comicstudio/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@hono/node-server": "^2.1.13",
+    "@resvg/resvg-js": "^2.6.2",
+    "hono": "^5.0.3",
+    "ollama": "^0.6.4",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "wrangler": "^4.176.0"
+  }
+}
+
+--- apps\studio\package.json
+{
+  "name": "@comicstudio/studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7",
+    "zundo": "^2.3.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
+
+--- packages\engine\package.json
+{
+  "name": "@comicstudio/engine",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
+
+
+=== ROUTES ET TODO ===
+apps\server\src\index.ts:14: app.get('/api/health', async (c) => {
+apps\server\src\index.ts:25: app.get('/api/ollama/models', async (c) => {
+apps\server\src\index.ts:33: app.post('/api/analyze', async (c) => {
+apps\server\src\index.ts:63: app.get('/api/projects', async (c) => {
+apps\server\src\index.ts:68: app.post('/api/projects', async (c) => {
+apps\server\src\index.ts:77: app.get('/api/projects/:slug', async (c) => {
+apps\server\src\index.ts:85: app.put('/api/projects/:slug', async (c) => {
+apps\server\src\index.ts:95: app.post('/api/projects/:slug/export', async (c) => {
+apps\server\src\index.ts:115: app.delete('/api/projects/:slug', async (c) => {
+
+=== SCENES, DECORS, ACCESSOIRES ===
+mains.ts:6: const essais: [any, string[]][] = [['stand', ['ring', 'flower']], ['stand', ['photo', 'gift']], ['stand', ['umbrella', 'suitcase']], ['sit', []], ['si
+mains.ts:9: writeFileSync('mains.html', `<meta charset="utf-8"><body style="display:flex;flex-wrap:wrap">${cases.join('')}`)
+planche.ts:11: function cell(title: string, ch: any, pose: any = 'stand') {
+apps\reader\src\App.tsx:5: <main className="p-8">
+apps\reader\src\App.tsx:8: </main>
+apps\server\src\analyze.ts:6: export type Emit = (event: Record<string, unknown>) => void
+apps\server\src\analyze.ts:9: name: string
+apps\server\src\analyze.ts:17: models?: { name?: string; model?: string; size?: number; remote_host?: string }[]
+apps\server\src\analyze.ts:25: export function buildSystemPrompt(names: string[], lastBackground: string): string {
+apps\server\src\analyze.ts:43: '- accessories : seulement les accessoires que le texte donne a ce personnage (ring = bague, letter = lettre, gift = cadeau, tissue = mouchoir, torn_p
+apps\server\src\analyze.ts:51: model: string,
+apps\server\src\analyze.ts:52: system: string,
+apps\server\src\analyze.ts:53: user: string,
+apps\server\src\analyze.ts:57: ): Promise<string> {
+apps\server\src\analyze.ts:58: const build = (withThink: boolean): string =>
+apps\server\src\analyze.ts:102: const part = JSON.parse(line) as { message?: { content?: string }; error?: string }
+apps\server\src\analyze.ts:114: function parseRaw(content: string): RawAnalysis | null {
+apps\server\src\analyze.ts:124: export function repliquesManquantes(extrait: string, raw: RawAnalysis): string[] {
+apps\server\src\analyze.ts:125: const nu = (s: string) => fold(s).replace(/[^\p{L}\p{N}]/gu, '')
+apps\server\src\analyze.ts:134: text: string
+apps\server\src\analyze.ts:135: known: { id: string; name: string }[]
+apps\server\src\analyze.ts:136: model: string
+apps\server\src\analyze.ts:169: lastError = e instanceof Error ? e.message : String(e)
+apps\server\src\export.ts:15: dir: string
+apps\server\src\export.ts:16: files: string[]
+apps\server\src\export.ts:19: export async function exportProject(slug: string, project: Project, mode: RenderMode): Promise<ExportResult> {
+apps\server\src\export.ts:27: const files: string[] = []
+apps\server\src\export.ts:38: const name = 'page-' + String(i + 1).padStart(2, '0')
+apps\server\src\index.ts:35: const text = typeof body?.text === 'string' ? body.text : ''
+apps\server\src\index.ts:36: const model = typeof body?.model === 'string' ? body.model : ''
+apps\server\src\index.ts:39: const known: { id: string; name: string }[] = Array.isArray(rawKnown)
+apps\server\src\index.ts:42: return typeof o?.name === 'string' && o.name !== '' ? [{ id: String(o.id ?? ''), name: o.name }] : []
+apps\server\src\index.ts:51: const emit = (e: Record<string, unknown>): void => {
+apps\server\src\index.ts:58: if (!ctrl.signal.aborted) emit({ type: 'error', message: e instanceof Error ? e.message : String(e) })
+apps\server\src\index.ts:70: const title = typeof (body as { title?: unknown } | null)?.title === 'string' ? (body as { title: string }).title.trim() : ''
+apps\server\src\index.ts:111: return c.json({ error: e instanceof Error ? e.message : String(e) }, 500)
+apps\server\src\render-sample.ts:12: async function main() {
+apps\server\src\render-sample.ts:35: main().catch((e) => {
+apps\server\src\storage.ts:11: export const isSlug = (s: string): boolean => SLUG.test(s)
+apps\server\src\storage.ts:12: const projectFile = (slug: string): string => join(projectsDir, slug, 'project.json')
+apps\server\src\storage.ts:15: slug: string
+apps\server\src\storage.ts:16: title: string
+apps\server\src\storage.ts:27: out.push({ slug: e.name, title: String(data.title || e.name) })
+apps\server\src\storage.ts:35: export async function readProjectText(slug: string): Promise<string | null> {
+apps\server\src\storage.ts:43: async function backup(dir: string, target: string): Promise<void> {
+apps\server\src\storage.ts:56: export async function writeProject(slug: string, project: Project): Promise<void> {
+apps\server\src\storage.ts:73: export async function uniqueSlug(title: string): Promise<string> {
+apps\studio\src\api.ts:5: slug: string
+apps\studio\src\api.ts:6: title: string
+apps\studio\src\api.ts:10: name: string
+apps\studio\src\api.ts:15: dir: string
+apps\studio\src\api.ts:16: files: string[]
+apps\studio\src\api.ts:22: | { type: 'warning'; message: string }
+apps\studio\src\api.ts:24: | { type: 'error'; message: string }
+apps\studio\src\api.ts:35: export async function loadProject(slug: string): Promise<Project> {
+apps\studio\src\api.ts:40: export async function saveProject(slug: string, project: Project): Promise<void> {
+apps\studio\src\api.ts:49: export async function createProject(title: string): Promise<ProjectInfo> {
+apps\studio\src\api.ts:62: export async function exportProject(slug: string, mode: RenderMode): Promise<ExportResult> {
+apps\studio\src\api.ts:72: body: { text: string; model: string; known: { id: string; name: string }[] },
+apps\studio\src\App.tsx:13: async function openProject(slug: string): Promise<void> {
+apps\studio\src\App.tsx:30: const [error, setError] = useState<string | null>(null)
+apps\studio\src\App.tsx:40: let last: string | null = null
+apps\studio\src\App.tsx:51: 'Impossible de joindre le serveur local (lance npm run dev). ' + (e instanceof Error ? e.message : String(e)),
+apps\studio\src\App.tsx:108: const onOpen = async (next: string) => {
+apps\studio\src\App.tsx:113: setError(e instanceof Error ? e.message : String(e))
+apps\studio\src\App.tsx:126: setError(e instanceof Error ? e.message : String(e))
+apps\studio\src\App.tsx:143: <main className="overflow-y-auto bg-gray-100 p-4">
+apps\studio\src\App.tsx:145: </main>
+apps\studio\src\labels.ts:3: export function opts<T extends string>(labels: Record<T, string>): { value: T; label: string }[] {
+apps\studio\src\labels.ts:7: export const L_EXPRESSION: Record<Expression, string> = {
+apps\studio\src\labels.ts:31: export const L_POSE: Record<Pose, string> = {
+apps\studio\src\labels.ts:48: hands_on_hips: 'Mains sur les hanches',
+apps\studio\src\labels.ts:49: reach: 'Tend la main',
+apps\studio\src\labels.ts:60: export const L_SHOT: Record<Shot, string> = {
+apps\studio\src\labels.ts:72: export const L_BACKGROUND: Record<Background, string> = {
+apps\studio\src\labels.ts:78: export const L_BUBBLE: Record<BubbleKind, string> = {
+apps\studio\src\labels.ts:89: export const L_LAYOUT: Record<Layout, string> = {
+apps\studio\src\labels.ts:96: export const L_HAIR: Record<Character['hair']['style'], string> = {
+apps\studio\src\labels.ts:114: export const L_WEATHER = { '': 'Aucune', sunny: 'Soleil', hot: 'Chaleur', cold: 'Froid', rain: 'Pluie', snow: 'Neige', storm: 'Orage', wind: 'Vent' } 
+apps\studio\src\labels.ts:115: export const L_PROP = { buildings: 'Immeubles', houses: 'Maisons', traffic_light: 'Feu tricolore', taxi: 'Taxi', car: 'Voiture', streetlight: 'Lampada
+apps\studio\src\labels.ts:116: export const L_OBJET = { ring: 'Bague', letter: 'Lettre', gift: 'Cadeau', tissue: 'Mouchoir', photo: 'Photo', torn_photo: 'Photo déchirée', flower: 'F
+apps\studio\src\labels.ts:117: export const L_INTER = { '': 'Aucun', hands: 'Se tenir la main', hug: 'S\'enlacer', kiss: 'S\'embrasser' } as const
+apps\studio\src\store.ts:15: slug: string | null
+apps\studio\src\store.ts:19: lastKey: string
+apps\studio\src\store.ts:27: load: (slug: string, project: Project) => void
+apps\studio\src\store.ts:28: commit: (key: string, mutate: (draft: Project) => void) => void
+apps\studio\src\ui.tsx:8: export function Field({ label, children }: { label: string; children: ReactNode }) {
+apps\studio\src\ui.tsx:17: export function Section({ title, children }: { title: string; children: ReactNode }) {
+apps\studio\src\ui.tsx:26: export function Select<T extends string>({
+apps\studio\src\ui.tsx:32: options: { value: T; label: string; disabled?: boolean }[]
+apps\studio\src\components\Canvas.tsx:14: const view = useMemo((): { svg: string; error: string | null } => {
+apps\studio\src\components\Canvas.tsx:17: return { svg: renderPage(page, characters, { mode, id: 'main' }), error: null }
+apps\studio\src\components\Canvas.tsx:19: return { svg: '', error: e instanceof Error ? e.message : String(e) }
+apps\studio\src\components\Canvas.tsx:38: ? 'absolute ring-4 ring-inset ring-blue-500'
+apps\studio\src\components\Canvas.tsx:39: : 'absolute ring-inset hover:ring-2 hover:ring-blue-300'
+apps\studio\src\components\CharacterEditor.tsx:32: const edit = (key: string, fn: (c: Character) => void) =>
+apps\studio\src\components\CharacterEditor.tsx:82: const removeOutfit = (k: string) => {
+apps\studio\src\components\CharacterEditor.tsx:193: {([['glasses', 'Lunettes'], ['sunglasses', 'Lunettes de soleil'], ['cap', 'Casquette'], ['headphones', 'Casque audio'], ['watch', 'Montre'], ['backpac
+apps\studio\src\components\PageList.tsx:16: id: string
+apps\studio\src\components\PanelInspector.tsx:7: const firstOutfit = (c: Character): string =>
+apps\studio\src\components\PanelInspector.tsx:22: const editPanel = (key: string, fn: (p: Panel) => void) =>
+apps\studio\src\components\Toolbar.tsx:9: const STATUS: Record<SaveStatus, string> = {
+apps\studio\src\components\Toolbar.tsx:22: onOpen: (slug: string) => void
+apps\studio\src\components\Toolbar.tsx:49: setExportMsg('Export impossible : ' + (e instanceof Error ? e.message : String(e)))
+apps\studio\src\components\WriteView.tsx:37: function Progression({ step, tokens }: { step: string; tokens: number }) {
+apps\studio\src\components\WriteView.tsx:73: const [warnings, setWarnings] = useState<string[]>([])
+apps\studio\src\components\WriteView.tsx:150: else setError(e instanceof Error ? e.message : String(e))
+apps\studio\src\components\WriteView.tsx:164: <main className="flex min-h-0 flex-col p-4">
+apps\studio\src\components\WriteView.tsx:177: </main>
+packages\engine\src\amour.test.ts:4: const expression = (texte: string) => quickAnalyze(texte, []).panels[0]?.characters?.[0]?.expression
+packages\engine\src\analysis.test.ts:174: 'Le lendemain, dans la rue, Mia sourit.',
+packages\engine\src\analysis.ts:8: shot?: string
+packages\engine\src\analysis.ts:9: background?: string
+packages\engine\src\analysis.ts:10: characters?: { name?: string; pose?: string; expression?: string; accessories?: string[] }[]
+packages\engine\src\analysis.ts:11: dialogues?: { who?: string | null; text?: string; kind?: string }[]
+packages\engine\src\analysis.ts:21: warnings: string[]
+packages\engine\src\analysis.ts:34: shot: { type: 'string', enum: [...SHOTS] },
+packages\engine\src\analysis.ts:35: background: { type: 'string', enum: [...BACKGROUNDS] },
+packages\engine\src\analysis.ts:42: name: { type: 'string' },
+packages\engine\src\analysis.ts:43: pose: { type: 'string', enum: [...POSES] },
+packages\engine\src\analysis.ts:44: expression: { type: 'string', enum: [...EXPRESSIONS] },
+packages\engine\src\analysis.ts:45: accessories: { type: 'array', items: { type: 'string', enum: [...ACCESSORIES] } },
+packages\engine\src\analysis.ts:56: who: { type: 'string' },
+packages\engine\src\analysis.ts:57: text: { type: 'string' },
+packages\engine\src\analysis.ts:58: kind: { type: 'string', enum: [...BUBBLE_KINDS] },
+packages\engine\src\analysis.ts:71: export function fold(s: string): string {
+packages\engine\src\analysis.ts:80: function slugify(name: string): string {
+packages\engine\src\analysis.ts:89: function escapeRe(s: string): string {
+packages\engine\src\analysis.ts:93: function pick<T extends string>(v: unknown, list: readonly T[], fallback: T): T {
+packages\engine\src\analysis.ts:94: if (typeof v !== 'string') return fallback
+packages\engine\src\analysis.ts:106: export function splitText(text: string, max = 110): string[] {
+packages\engine\src\analysis.ts:110: const out: string[] = []
+packages\engine\src\analysis.ts:132: export function splitStory(text: string, max = 450): string[] {
+packages\engine\src\analysis.ts:138: const pieces: string[] = []
+packages\engine\src\analysis.ts:143: const chunks: string[] = []
+packages\engine\src\analysis.ts:166: { expr: 'sad', re: /triste|pleur|larme|chagrin|desole|malheureu/ },
+packages\engine\src\analysis.ts:202: { pose: 'hands_on_hips', re: /mains sur les hanches|attitude|confiant/ },
+packages\engine\src\analysis.ts:203: { pose: 'reach', re: /tend la main|atteint|tend|étendre/ },
+packages\engine\src\analysis.ts:233: { bg: 'plain', re: /avion|reve|espace|nuage|ciel|train|bateau|fusee/ },
+packages\engine\src\analysis.ts:253: { acc: 'umbrella', re: /\bparapluies?\b/ },
+packages\engine\src\analysis.ts:255: { acc: 'handbag', re: /\bsacs? a main\b/ },
+packages\engine\src\analysis.ts:270: { acc: 'camera', re: /\bappareil photo\b/ },
+packages\engine\src\analysis.ts:271: { acc: 'ring', re: /\b(bagues?|alliances?)\b/ },
+packages\engine\src\analysis.ts:275: { acc: 'photo', re: /(?<!appareil )\bphotos?\b(?! dechiree)/ },
+packages\engine\src\analysis.ts:276: { acc: 'torn_photo', re: /\bphotos? dechiree/ },
+packages\engine\src\analysis.ts:279: function expressionFor(f: string): Expression {
+packages\engine\src\analysis.ts:282: function poseFor(f: string): Pose {
+packages\engine\src\analysis.ts:285: function detectBackground(f: string): Background | null {
+packages\engine\src\analysis.ts:289: export function detectAccessories(f: string): Accessory[] {
+packages\engine\src\analysis.ts:300: function dialogueKind(t: string): { text: string; kind: BubbleKind } {
+packages\engine\src\analysis.ts:314: shot: string
+packages\engine\src\analysis.ts:315: background: string
+packages\engine\src\analysis.ts:316: characters: { name: string; pose: string; expression: string; accessories?: string[] }[]
+packages\engine\src\analysis.ts:317: dialogues: { who: string; text: string; kind: string }[]
+packages\engine\src\analysis.ts:320: export function quickAnalyze(text: string, known: { name: string }[]): RawAnalysis {
+packages\engine\src\analysis.ts:321: const seen: string[] = known.map((k) => k.name).filter((n) => n.trim() !== '' && !/ pense$/i.test(n))
+packages\engine\src\analysis.ts:324: let lastChars: string[] = seen.slice(0, 1)
+packages\engine\src\analysis.ts:327: const sameName = (a: string, b: string): boolean => fold(a) === fold(b)
+packages\engine\src\analysis.ts:328: const addSeen = (name: string): void => {
+packages\engine\src\analysis.ts:331: const mentioned = (f: string): string[] =>
+packages\engine\src\analysis.ts:336: const start = (chars: string[], expr: string, pose: string, newBg: string): QPanel => {
+packages\engine\src\analysis.ts:408: function seulNomme(texte: string, chars: Character[]): string | undefined {
+packages\engine\src\analysis.ts:414: const TEMPORAIRES: readonly string[] = ['ring', 'letter', 'gift', 'tissue', 'photo', 'torn_photo', 'flower', 'cup', 'suitcase', 'umbrella', 'phone', '
+packages\engine\src\analysis.ts:416: function makeCharacter(id: string, name: string, index: number): Character {
+packages\engine\src\analysis.ts:431: const warnings: string[] = []
+packages\engine\src\analysis.ts:435: const resolve = (name: string): string | null => {
+packages\engine\src\analysis.ts:455: const outfitOf = (id: string): string => {
+packages\engine\src\analysis.ts:461: type D = { who?: string; text: string; kind: BubbleKind }
+packages\engine\src\analysis.ts:463: const panelAccessories: Map<string, Accessory[]> = new Map()
+packages\engine\src\analysis.ts:467: const ids: { id: string; pose: Pose; expression: Expression }[] = []
+packages\engine\src\analysis.ts:469: const id = resolve(String(rc?.name ?? ''))
+packages\engine\src\analysis.ts:473: const accs = (rc.accessories ?? []).filter((a): a is Accessory => (ACCESSORIES as readonly string[]).includes(a))
+packages\engine\src\analysis.ts:490: const brut = String(rd?.text ?? '').trim()
+packages\engine\src\analysis.ts:492: const noms = [...all.map((x) => x.name), ...(rp.characters ?? []).map((x) => String(x?.name ?? ''))]
+packages\engine\src\analysis.ts:497: let who: string | undefined
+packages\engine\src\analysis.ts:499: const id = resolve(String(prefixe ? prefixe[1] : rd.who))
+packages\engine\src\analysis.ts:563: const tenus = (qui: string, bulles: D[]) => {
+packages\engine\src\analysis.ts:565: ...(rp.characters ?? []).filter((rc) => resolve(String(rc?.name ?? '')) === qui).flatMap((rc) => rc.accessories ?? []),
+packages\engine\src\background-extra.ts:4: export function renderExtra(id: string, w: number, h: number, mode: RenderMode): string | null {
+packages\engine\src\background-extra.ts:5: const t = (col: string) => tone(col, mode)
+packages\engine\src\background-extra.ts:7: const r = (x: number, y: number, ww: number, hh: number, col: string) =>
+packages\engine\src\background-extra.ts:9: const o = (x: number, y: number, rad: number, col: string) =>
+packages\engine\src\background-extra.ts:11: const room = (wall: string, floor: string) => r(0, 0, 1, 1, wall) + r(0, 0.78, 1, 0.22, floor)
+packages\engine\src\background-extra.ts:12: const many = (count: number, draw: (i: number) => string) => Array.from({ length: count }, (_, i) => draw(i)).join('')
+packages\engine\src\background-extra.ts:13: const windows = (sky: string) => many(4, (i) => r(0.06 + i * 0.235, 0.1, 0.18, 0.35, sky))
+packages\engine\src\background.ts:5: export function renderBackground(id: Background, w: number, h: number, mode: RenderMode): string {
+packages\engine\src\background.ts:8: const t = (c: string) => tone(c, mode)
+packages\engine\src\background.ts:10: const rect = (x: number, y: number, ww: number, hh: number, fill: string, extra = '') =>
+packages\engine\src\bubble.ts:9: lines: string[]
+packages\engine\src\bubble.ts:14: export function wrapText(text: string, maxChars: number): string[] {
+packages\engine\src\bubble.ts:16: const lines: string[] = []
+packages\engine\src\bubble.ts:30: export function measureBubble(text: string, kind: BubbleKind, maxW: number): Measured {
+packages\engine\src\bubble.ts:45: ): string {
+packages\engine\src\bubble.ts:50: let shape: string
+packages\engine\src\cases.test.ts:4: const analyser = (texte: string, connus: any[] = []) => normalizeAnalysis(quickAnalyze(texte, connus), connus)
+packages\engine\src\cases.test.ts:6: test('la bague reste dans la case, les lunettes sur le personnage', () => {
+packages\engine\src\cases.test.ts:7: const r = analyser("L\u00e9o : J'ai une bague et des lunettes.")
+packages\engine\src\cases.test.ts:9: expect(r.panels[0]?.characters[0]?.accessories).toEqual(['ring'])
+packages\engine\src\cases.test.ts:12: test('la case suivante ne garde pas la bague', () => {
+packages\engine\src\cases.test.ts:13: const leo = analyser("L\u00e9o : J'ai une bague.").newCharacters
+packages\engine\src\character.ts:8: outfit: string
+packages\engine\src\character.ts:28: hands_on_hips: { legL: 0, legR: 0, armL: 35, armR: -35 },
+packages\engine\src\character.ts:41: const BROWS: Record<Expression, [string, string]> = {
+packages\engine\src\character.ts:68: function arm(sx: number, rot: number, fill: string, hand: string, ink: string): string {
+packages\engine\src\character.ts:72: `<circle cx="${sx}" cy="-50" r="8" fill="${hand}" stroke="${ink}" stroke-width="3"/></g>`
+packages\engine\src\character.ts:76: function leg(hx: number, rot: number, fill: string, shoe: string, ink: string): string {
+packages\engine\src\character.ts:84: function jambeAssise(cote: number, fill: string, shoe: string, ink: string): string {
+packages\engine\src\character.ts:93: function mouth(e: Expression, ink: string, white: string, dark: string): string {
+packages\engine\src\character.ts:94: const line = (d: string) =>
+packages\engine\src\character.ts:144: function face(e: Expression, skin: string, hair: string, blush: boolean, mode: RenderMode): string {
+packages\engine\src\character.ts:154: let eyes: string
+packages\engine\src\character.ts:195: const trait = (d: string, col: string) =>
+packages\engine\src\character.ts:201: const signes: Partial<Record<Expression, string>> = {
+packages\engine\src\character.ts:219: export function renderCharacter(ch: Character, st: CharacterState, mode: RenderMode): string {
+packages\engine\src\character.ts:230: const out: string[] = []
+packages\engine\src\character.ts:232: const porte = (ch.accessories ?? []) as string[]
+packages\engine\src\character.ts:234: ['ring', 'torn_photo', 'photo', 'tissue', 'umbrella', 'cup', 'phone'],
+packages\engine\src\character.ts:235: ['letter', 'gift', 'flower', 'suitcase', 'handbag', 'book'],
+packages\engine\src\character.ts:236: ].flatMap((main) => main.filter((x) => porte.includes(x)).slice(1))
+packages\engine\src\character.ts:237: const has = (x: string) => porte.includes(x) && !caches.includes(x)
+packages\engine\src\character.ts:238: const box = (x: number, y: number, w: number, h: number, col: string) =>
+packages\engine\src\character.ts:240: const dot = (x: number, y: number, rad: number, col: string) =>
+packages\engine\src\character.ts:242: const turn = (deg: number, x: number, y: number, svg: string) => `<g transform="rotate(${deg} ${x} ${y})">${svg}</g>`
+packages\engine\src\character.ts:334: out.push(`<g transform="translate(0 ${dy})">`); if (has('umbrella')) out.push(`<path d="M36 -50 L36 -250" ${sw}/><path d="M-20 -232 Q36 -290 92 -232 Z
+packages\engine\src\character.ts:336: if (has('handbag')) out.push(turn(a.armL, -36, -98, `<path d="M-50 -38 Q-36 -62 -28 -38" fill="none" ${sw}/>` + box(-56, -40, 32, 24, '#8B5A3C')))
+packages\engine\src\character.ts:338: const forme = (d: string, col: string) => `<path d="${d}" fill="${tone(col, mode)}" ${sw} stroke-linejoin="round"/>`
+packages\engine\src\character.ts:352: if (has('ring')) out.push(turn(a.armR, 36, -98, box(26, -66, 22, 14, '#8B1E3F') + `<circle cx="37" cy="-71" r="6" fill="none" stroke="${tone('#E8C34A'
+packages\engine\src\character.ts:356: if (has('photo') || has('torn_photo')) out.push(turn(a.armR, 36, -98, box(24, -82, 30, 34, '#FFFFFF') + box(28, -78, 22, 22, '#BFE3F5') + dot(39, -67,
+packages\engine\src\character.ts:362: if (['ring', 'torn_photo', 'photo', 'tissue', 'umbrella', 'cup', 'phone'].some(has)) out.push(doigts(36, a.armR))
+packages\engine\src\character.ts:363: if (['letter', 'gift', 'flower', 'suitcase', 'handbag', 'book'].some(has)) out.push(doigts(-36, a.armL))
+packages\engine\src\color.ts:6: export function tone(hex: string, mode: RenderMode): string {
+packages\engine\src\color.ts:12: const h = l.toString(16).padStart(2, '0')
+packages\engine\src\color.ts:16: export function esc(s: string): string {
+packages\engine\src\duo.test.ts:5: const analyser = (t: string) => normalizeAnalysis(quickAnalyze(t, []), [])
+packages\engine\src\duo.test.ts:7: test('baiser a la gare', () => {
+packages\engine\src\duo.test.ts:8: const r = analyser('L\u00e9o : Salut.\nMia : Salut.\nL\u00e9o et Mia s\u2019embrassent sur le quai de la gare.')
+packages\engine\src\duo.test.ts:9: const p = r.panels.find((x) => x.interaction === 'kiss')
+packages\engine\src\interactions.ts:4: export function liens(panel: Panel, id: string, w: number, s: number) {
+packages\engine\src\interactions.ts:9: const ecart = { hands: 120, hug: 80, kiss: 120 }[panel.interaction]
+packages\engine\src\interactions.ts:10: const angle = { hands: 30, hug: 90, kiss: 30 }[panel.interaction]
+packages\engine\src\interactions.ts:11: const expression: Expression | undefined = panel.interaction === 'kiss' ? 'joy' : undefined
+packages\engine\src\interactions.ts:14: rotation: panel.interaction === 'kiss' ? -cote * 7 : 0,
+packages\engine\src\interactions.ts:20: export function coeurBaiser(panel: Panel, w: number, feetY: number, s: number, mode: RenderMode): string {
+packages\engine\src\interactions.ts:21: if (panel.interaction !== 'kiss' || panel.characters.length < 2) return ''
+packages\engine\src\page.ts:53: export function renderPage(page: Page, characters: Character[], opts: { mode?: RenderMode; id?: string } = {}): string {
+packages\engine\src\panel.ts:29: export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
+packages\engine\src\planche.test.ts:6: const phrases: Record<string, string> = {
+packages\engine\src\planche.test.ts:10: book: 'un livre', ball: 'un ballon', crown: 'une couronne', beanie: 'un bonnet', hairclip: 'une barrette', mask: 'un masque', necklace: 'un collier', 
+packages\engine\src\planche.test.ts:19: const dessin = (accessories: string[], pose: any = 'stand') =>
+packages\engine\src\scene.ts:8: ['rain', /\b(pluie|pleut|pleuvait|averse)\b/],

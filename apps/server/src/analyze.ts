@@ -35,9 +35,12 @@ export function buildSystemPrompt(names: string[], lastBackground: string): stri
     '- Le texte narratif devient un cartouche : kind = caption, who = chaine vide, 100 caracteres maximum, reformule si besoin.',
     '- who = nom du personnage qui parle, ou chaine vide pour un cartouche.',
     '- shot : wide pour presenter un lieu ou une scene, medium par defaut, close pour une emotion forte d un seul personnage.',
-    '- background : bedroom (chambre, lit, dormir), hallway (couloir, ecole, interieur), street (dehors, ville, rue, parc), plain pour tout autre lieu (avion, reve, espace...). Pour un lieu sans decor adapte, choisis plain et nomme le lieu dans un cartouche.',
+    '- background : choisis le lieu le plus proche parmi les valeurs du schema (salon = living, cuisine = kitchen, plage = beach, parc = park). plain si aucun ne convient.',
+    '- Garde TOUTES les repliques, meme tres courtes. S il y en a plus de 4, ajoute une case.',
+    '- expression : in_love (amour, je t aime), jealous (jalousie), disappointed (deception, rupture).',
     '- expression et pose : choisis la valeur qui correspond a ce que ressent et fait le personnage.',
     '- Ne decris jamais les couleurs, les vetements ou le style : seul le sens de la scene compte.',
+    '- accessories : seulement les accessoires que le texte donne a ce personnage (ring = bague, letter = lettre, gift = cadeau, tissue = mouchoir, torn_photo = photo dechiree, flower = fleur).',
     '',
     'Personnages deja connus : ' + (names.length > 0 ? names.join(', ') : '(aucun)'),
     'Dernier decor utilise : ' + lastBackground + ' (garde-le si le lieu ne change pas).',
@@ -118,6 +121,15 @@ function parseRaw(content: string): RawAnalysis | null {
   }
 }
 
+export function repliquesManquantes(extrait: string, raw: RawAnalysis): string[] {
+  const nu = (s: string) => fold(s).replace(/[^\p{L}\p{N}]/gu, '')
+  const rendu = nu(raw.panels.flatMap((p) => (p.dialogues ?? []).map((d) => d.text ?? '')).join(' '))
+  return extrait
+    .split(/\r?\n/)
+    .map((l) => /^\p{Lu}[\p{L}'-]*(?: pense)?\s*:\s*(.+)$/u.exec(l.trim())?.[1] ?? '')
+    .filter((t) => nu(t) !== '' && !rendu.includes(nu(t)))
+}
+
 export async function analyzeStory(opts: {
   text: string
   known: { id: string; name: string }[]
@@ -125,7 +137,8 @@ export async function analyzeStory(opts: {
   signal: AbortSignal
   emit: Emit
 }): Promise<RawAnalysis> {
-  const chunks = splitStory(opts.text, 450)
+  const blocs = opts.text.split(/\r?\n(?=\s*\()/).map((b) => b.trim()).filter(Boolean)
+  const chunks = /^\s*\(/m.test(opts.text) ? blocs : splitStory(opts.text, 450)
   const names = opts.known.map((k) => k.name).filter((n) => n.trim() !== '')
   const panels: RawPanel[] = []
   let lastBg = 'plain'
@@ -155,6 +168,11 @@ export async function analyzeStory(opts: {
         if (opts.signal.aborted) throw e
         lastError = e instanceof Error ? e.message : String(e)
       }
+    }
+    const oubliees = raw ? repliquesManquantes(chunks[i] ?? '', raw) : []
+    if (oubliees.length > 0) {
+      lastError = 'replique oubliee : ' + oubliees[0]
+      raw = null
     }
     if (raw === null) {
       opts.emit({

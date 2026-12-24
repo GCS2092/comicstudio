@@ -3,33 +3,118 @@
   "characters": [
     {
       "id": "mia",
-      "name": "Mia",
-      "skin": "#F2C39B",
+      "name": "Mia . J .|",
+      "skin": "#d9a06d",
       "hair": {
         "style": "long",
-        "color": "#8A3B2E"
+        "color": "#000000"
       },
       "blush": true,
+      "accessories": [
+        "skates",
+        "glasses",
+        "photo"
+      ],
       "outfits": {
         "default": {
           "top": "#3FA796",
           "bottom": "#4A6FB5",
-          "shoes": "#FFFFFF"
+          "shoes": "#000000"
         }
       }
     },
     {
       "id": "leo",
       "name": "Leo",
-      "skin": "#F2C39B",
+      "skin": "#c49368",
       "hair": {
-        "style": "quiff",
+        "style": "short",
         "color": "#3B2A20"
       },
       "blush": false,
+      "accessories": [
+        "glasses",
+        "backpack",
+        "skateboard",
+        "phone",
+        "cap",
+        "ring"
+      ],
       "outfits": {
         "default": {
           "top": "#E86A4A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "awa",
+      "name": "Awa",
+      "skin": "#C68863",
+      "hair": {
+        "style": "long",
+        "color": "#2E2A3A"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#7B61C9",
+          "bottom": "#5B4A3F",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "moussa",
+      "name": "Moussa",
+      "skin": "#8D5A3C",
+      "hair": {
+        "style": "short",
+        "color": "#C9A227"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#E0B22E",
+          "bottom": "#2F3B4C",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "sam-pense",
+      "name": "Sam pense",
+      "skin": "#F7D7BE",
+      "hair": {
+        "style": "quiff",
+        "color": "#6B4226"
+      },
+      "blush": true,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#4A6FB5",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "skin": "#F2C39B",
+      "hair": {
+        "style": "long",
+        "color": "#1F1F1F"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#D9577A",
           "bottom": "#35455E",
           "shoes": "#FFFFFF"
         }
@@ -38,119 +123,568 @@
   ],
   "pages": [
     {
-      "layout": "one_two_one",
+      "layout": "strips3",
       "panels": [
         {
-          "shot": "wide",
-          "background": "hallway",
+          "shot": "medium",
+          "background": "living",
           "characters": [
+            {
+              "id": "leo",
+              "pose": "point",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.09,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Tu aimes mes lunettes ?",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "park",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Waouh, elles te vont bien !",
+              "kind": "shout"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "park",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "arms_up",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
             {
               "id": "mia",
               "pose": "walk",
               "expression": "joy",
               "outfit": "default",
-              "x": 0.27,
-              "flip": false
-            },
-            {
-              "id": "leo",
-              "pose": "stand",
-              "expression": "joy",
-              "outfit": "default",
-              "x": 0.73,
-              "flip": true
+              "x": 0.95,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
             }
           ],
           "dialogues": [
             {
               "who": "mia",
-              "text": "Salut Léo !",
+              "text": "Moi, je prends mes rollers !",
               "kind": "speech"
             },
             {
               "who": "leo",
-              "text": "Salut Mia !",
+              "text": "On fait un tour en skate ?",
               "kind": "speech"
             }
           ]
-        },
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
         {
-          "shot": "close",
+          "shot": "medium",
           "background": "plain",
+          "characters": [],
+          "dialogues": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "taxi",
           "characters": [
             {
-              "id": "mia",
+              "id": "awa",
               "pose": "stand",
-              "expression": "thinking",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.2,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "moussa",
+              "pose": "stand",
+              "expression": "neutral",
               "outfit": "default",
               "x": 0.5,
-              "flip": false
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "sam",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.8,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
             }
           ],
           "dialogues": [
             {
-              "who": "mia",
-              "text": "J'ai une idée...",
-              "kind": "thought"
-            }
-          ]
-        },
-        {
-          "shot": "close",
-          "background": "plain",
-          "characters": [
+              "text": "On commence par quelle boutique ?",
+              "kind": "speech"
+            },
             {
-              "id": "leo",
-              "pose": "stand",
-              "expression": "surprise",
-              "outfit": "default",
-              "x": 0.5,
-              "flip": false
-            }
-          ],
-          "dialogues": [
-            {
-              "who": "leo",
-              "text": "Je t'écoute !",
+              "text": "Celle que tu veux !",
               "kind": "speech"
             }
           ]
         },
         {
           "shot": "medium",
-          "background": "street",
+          "background": "taxi",
           "characters": [
             {
-              "id": "mia",
-              "pose": "arms_up",
-              "expression": "joy",
+              "id": "sam",
+              "pose": "stand",
+              "expression": "thinking",
               "outfit": "default",
-              "x": 0.3,
-              "flip": false
-            },
-            {
-              "id": "leo",
-              "pose": "point",
-              "expression": "joy",
-              "outfit": "default",
-              "x": 0.7,
-              "flip": false
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
             }
           ],
           "dialogues": [
             {
-              "text": "Quelques minutes plus tard...",
+              "text": "Comment faire pour avoir une nouvelle montre ?",
+              "kind": "thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
               "kind": "caption"
-            },
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
             {
-              "who": "mia",
-              "text": "Faisons une BD !",
-              "kind": "speech"
-            },
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
             {
-              "who": "leo",
-              "text": "Oui !",
-              "kind": "shout"
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
             }
           ]
         }
@@ -160,12 +694,924 @@
       "layout": "single",
       "panels": [
         {
-          "shot": "medium",
+          "shot": "wide",
           "background": "plain",
-          "characters": [],
-          "dialogues": []
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "J'ai oublié mon cartable et mon téléphone !",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "J'ai oublié mon cartable et mon téléphone !",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Salut !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "sam",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo met sa casquette.",
+              "kind": "caption"
+            },
+            {
+              "who": "sam",
+              "text": "Je suis en retard.",
+              "kind": "thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "wave",
+              "expression": "guilty",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Salut !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "sam",
+              "pose": "walk",
+              "expression": "anger",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "sam",
+              "text": "Je suis en retard.",
+              "kind": "thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Salut !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "sam",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo met sa casquette.",
+              "kind": "caption"
+            },
+            {
+              "who": "sam",
+              "text": "Je suis en retard.",
+              "kind": "thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo attend au feu rouge, en ville.",
+              "kind": "caption"
+            },
+            {
+              "who": "leo",
+              "text": "Il fait trop chaud !",
+              "kind": "speech"
+            }
+          ],
+          "weather": "hot",
+          "props": [
+            "buildings",
+            "traffic_light"
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "walk",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Mia arrive sous la pluie.",
+              "kind": "caption"
+            }
+          ],
+          "weather": "rain",
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "sit",
+              "expression": "suspicious",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo attend au feu rouge, en ville.",
+              "kind": "caption"
+            },
+            {
+              "who": "leo",
+              "text": "Il fait trop chaud!",
+              "kind": "speech"
+            }
+          ],
+          "weather": "hot",
+          "props": [
+            "buildings",
+            "traffic_light"
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "worried",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Mia arrive sous la pluie.",
+              "kind": "caption"
+            }
+          ],
+          "weather": "rain",
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "in_love",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, je t'aime ! J'ai une bague pour toi.",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "jealous",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Je suis jaloux.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "hands_on_hips",
+              "expression": "confused",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "hands_on_hips",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, je t'aime ! J'ai une bague pour toi.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "facepalm",
+              "expression": "thinking",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Je suis jaloux.",
+              "kind": "caption"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "jealous",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "jealous",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Je suis jaloux.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "crouch",
+              "expression": "jealous",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Je suis jaloux.",
+              "kind": "internal_monologue"
+            }
+          ],
+          "props": [
+            "chair",
+            "bed"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, j'ai une bague pour toi !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Attends !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "hands_on_hips",
+              "expression": "confused",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "hands_on_hips",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, j'ai une bague pour toi !",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "hands_on_hips",
+              "expression": "confused",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "hands_on_hips",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, j'ai une bague pour toi !",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "ring"
+              ]
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Mia, j'ai une bague pour toi !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0,
+              "accessories": [
+                "photo"
+              ]
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Je suis déçue, j'ai vu la photo.",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Attends !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
         }
       ]
     }
-  ]
+  ],
+  "script": "Léo : Mia, j'ai une bague pour toi !\nMia : Je suis déçue, j'ai vu la photo.\nLéo : Attends !"
 }

@@ -126,7 +126,7 @@ describe('normalisation', () => {
     expect([p.shot, p.background, p.characters[0].pose, p.characters[0].expression]).toEqual([
       'medium',
       'plain',
-      'stand',
+      'fly',
       'neutral',
     ])
   })

@@ -136,7 +136,7 @@ export default function App() {
       ) : view === 'write' ? (
         <WriteView />
       ) : (
-        <div className="grid min-h-0 flex-1 grid-cols-[180px_minmax(0,1fr)_340px]">
+        <div className="min-h-0 flex-1 overflow-y-auto md:grid md:grid-cols-[180px_minmax(0,1fr)_340px] md:overflow-hidden">
           <aside className="overflow-y-auto border-r bg-gray-50 p-2">
             <PageList />
           </aside>

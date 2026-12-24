@@ -1,0 +1,594 @@
+{
+  "title": "XY4",
+  "characters": [
+    {
+      "id": "perso-1",
+      "name": "Perso 1",
+      "skin": "#F2C39B",
+      "hair": {
+        "style": "short",
+        "color": "#3B2A20"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "marie",
+      "name": "Marie",
+      "skin": "#E0AC82",
+      "hair": {
+        "style": "quiff",
+        "color": "#8A3B2E"
+      },
+      "blush": true,
+      "outfits": {
+        "default": {
+          "top": "#E86A4A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "paul",
+      "name": "Paul",
+      "skin": "#C68863",
+      "hair": {
+        "style": "long",
+        "color": "#2E2A3A"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#7B61C9",
+          "bottom": "#5B4A3F",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Léo",
+      "skin": "#8D5A3C",
+      "hair": {
+        "style": "short",
+        "color": "#C9A227"
+      },
+      "blush": false,
+      "outfits": {
+        "default": {
+          "top": "#E0B22E",
+          "bottom": "#2F3B4C",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "mia",
+      "name": "Mia",
+      "skin": "#F7D7BE",
+      "hair": {
+        "style": "quiff",
+        "color": "#6B4226"
+      },
+      "blush": true,
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#4A6FB5",
+          "shoes": "#FFFFFF"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.46,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "perso-1",
+              "text": "OH LALA",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "tired",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "PENDANT QUE JE DORMAIS J'ai fait un rêve",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "tired",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "PENDANT QUE JE DORMAIS J'ai fait un rêve",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie mangeait du pain tranquillement à la cuisine.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "anger",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "paul",
+              "text": "Soudain, quelqu'un a frappé violemment à la porte.",
+              "kind": "speech"
+            },
+            {
+              "who": "marie",
+              "text": "Elle s'est levée précipitamment.",
+              "kind": "speech"
+            },
+            {
+              "who": "paul",
+              "text": "Il se tenait devant elle, tout essoufflé.",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "anger",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "paul",
+              "text": "Il avait l'air terrifié.",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "close",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "fear",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "paul",
+              "text": "Il lui a raconté avoir vu une créature voler dans le ciel.",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "anger",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "marie",
+              "text": "Marie ne l'a pas cru au début.",
+              "kind": "speech"
+            },
+            {
+              "who": "paul",
+              "text": "Mais quand Paul lui a montré une photo, elle a compris.",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "hallway",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie mangeait du pain tranquillement à la cuisine.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "hallway",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Soudain, quelqu'un a frappé violemment à la porte.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "hallway",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Elle s'est levée précipitamment.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "hallway",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Paul se tenait devant elle, tout essoufflé.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "grid2x2",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "hallway",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "fear",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Il avait l'air terrifié.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Il lui a raconté avoir vu une créature voler dans le ciel.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "marie",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie ne l'a pas cru au début.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "paul",
+              "pose": "point",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Mais quand Paul lui a montré une photo, elle a compris.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "perso-1",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Regarde, un trésor !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Allons-y avant la nuit.",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "walk",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false
+            },
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Regarde, un trésor !",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Allons-y avant la nuit.",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": "Léo : Regarde, un trésor !\nMia : Allons-y avant la nuit."
+}

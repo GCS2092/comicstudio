@@ -7,7 +7,7 @@ import { useStore } from '../store'
 import { btn, btnOn, Field, input, Select } from '../ui'
 
 const PLACEHOLDER =
-  "Écris ton histoire librement.\n\nExemple :\nPendant que je dormais, j'ai fait un rêve dans lequel je me trouvais dans un avion. Soudain, l'avion a commencé à perdre de l'altitude.\n\nPour des dialogues précis, une réplique par ligne :\nMia : Salut Léo !\nLéo : Salut Mia !"
+  "Écris ton histoire (mode IA).\n\n(Lieu. Qui fait quoi, avec quelle émotion.)\nPrénom : ce qu'il dit\nPrénom pense : ce qu'il pense"
 
 function Generated({ start, count, onOpen }: { start: number; count: number; onOpen: (pageIndex: number) => void }) {
   const project = useStore((s) => s.project)
@@ -30,6 +30,27 @@ function Generated({ start, count, onOpen }: { start: number; count: number; onO
           <div className="bg-gray-100 px-1 text-center text-xs">Page {start + i + 1}</div>
         </button>
       ))}
+    </div>
+  )
+}
+
+function Progression({ step, tokens }: { step: string; tokens: number }) {
+  const [secondes, setSecondes] = useState(0)
+  useEffect(() => {
+    const debut = Date.now()
+    const t = setInterval(() => setSecondes(Math.floor((Date.now() - debut) / 1000)), 1000)
+    return () => clearInterval(t)
+  }, [])
+  const [, i, total] = /(\d+) \/ (\d+)/.exec(step) ?? ['', '1', '1']
+  const part = Math.min(tokens / 150, 0.95)
+  const pct = step ? Math.round(((Number(i) - 1 + part) / Number(total)) * 100) : 0
+  return (
+    <div className="space-y-1 text-sm text-gray-700">
+      <div className="h-3 overflow-hidden rounded-full bg-gray-200">
+        <div className="h-full animate-pulse bg-indigo-600 transition-all" style={{ width: Math.max(pct, 3) + '%' }} />
+      </div>
+      <p>{step || 'Chargement du modèle...'} - environ {pct} %</p>
+      <p>Temps écoulé : {Math.floor(secondes / 60)} min {secondes % 60} s</p>
     </div>
   )
 }
@@ -215,12 +236,7 @@ export function WriteView() {
               </button>
             ) : null}
           </div>
-          {running && engine === 'ai' ? (
-            <p className="text-sm text-gray-700">
-              {step || 'Chargement du modèle...'}
-              {tokens > 0 ? ' - ' + tokens + ' jetons' : ''}
-            </p>
-          ) : null}
+          {running && engine === 'ai' ? <Progression step={step} tokens={tokens} /> : null}
           {error ? <p className="rounded bg-red-100 p-2 text-sm text-red-700">{error}</p> : null}
           {warnings.length > 0 ? (
             <ul className="list-disc space-y-1 pl-4 text-xs text-amber-700">
@@ -249,7 +265,7 @@ export function WriteView() {
             <li>Une phrase = un moment visuel. Des phrases courtes se découpent mieux.</li>
             <li>Renomme d'abord « Perso 1 » (onglet Personnages de l'éditeur) avec le nom de ton héros.</li>
             <li>Les nouveaux noms créent automatiquement de nouveaux personnages.</li>
-            <li>Décors disponibles : chambre, couloir, rue, uni. Un autre lieu (avion, rêve...) donne un fond uni et un cartouche.</li>
+            <li>Décors : précisez le lieu entre parenthèses (taxi, cuisine, plage, forêt la nuit...).</li>
             <li>Tout se corrige ensuite dans l'éditeur. Annuler ramène l'état d'avant la génération.</li>
           </ul>
         </section>

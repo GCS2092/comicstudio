@@ -1,0 +1,251 @@
+=== FICHIERS ===
+\apps\reader\src\App.tsx
+\apps\reader\src\index.css
+\apps\reader\src\main.tsx
+\apps\reader\index.html
+\apps\reader\package.json
+\apps\reader\tsconfig.json
+\apps\reader\vite.config.ts
+\apps\server\src\analyze.ts
+\apps\server\src\export.ts
+\apps\server\src\index.ts
+\apps\server\src\index.ts.bak
+\apps\server\src\render-sample.ts
+\apps\server\src\storage.ts
+\apps\server\package.json
+\apps\server\tsconfig.json
+\apps\studio\public\fonts\ComicNeue-Bold.ttf
+\apps\studio\public\fonts\ComicNeue-Regular.ttf
+\apps\studio\src\components\Canvas.tsx
+\apps\studio\src\components\CharacterEditor.tsx
+\apps\studio\src\components\PageList.tsx
+\apps\studio\src\components\PanelInspector.tsx
+\apps\studio\src\components\Toolbar.tsx
+\apps\studio\src\components\WriteView.tsx
+\apps\studio\src\api.ts
+\apps\studio\src\App.tsx
+\apps\studio\src\index.css
+\apps\studio\src\labels.ts
+\apps\studio\src\main.tsx
+\apps\studio\src\store.ts
+\apps\studio\src\ui.tsx
+\apps\studio\index.html
+\apps\studio\package.json
+\apps\studio\tsconfig.json
+\apps\studio\vite.config.ts
+\assets\fonts\Bangers-Regular.ttf
+\assets\fonts\ComicNeue-Bold.ttf
+\assets\fonts\ComicNeue-Regular.ttf
+\corbeille\test-suppression-1797856211428\project.json
+\packages\engine\src\analysis.test.ts
+\packages\engine\src\analysis.ts
+\packages\engine\src\background.ts
+\packages\engine\src\bubble.ts
+\packages\engine\src\character.ts
+\packages\engine\src\color.ts
+\packages\engine\src\engine.test.ts
+\packages\engine\src\index.test.ts
+\packages\engine\src\index.ts
+\packages\engine\src\page.ts
+\packages\engine\src\panel.ts
+\packages\engine\src\sample.ts
+\packages\engine\src\schema.ts
+\packages\engine\src\sheet.ts
+\packages\engine\src\starter.test.ts
+\packages\engine\src\starter.ts
+\packages\engine\package.json
+\packages\engine\tsconfig.json
+\projects\exemple\backups\1797841438780.json
+\projects\exemple\exports\exemple.pdf
+\projects\exemple\exports\fiche-leo.png
+\projects\exemple\exports\fiche-leo.svg
+\projects\exemple\exports\fiche-leo.webp
+\projects\exemple\exports\fiche-mia.png
+\projects\exemple\exports\fiche-mia.svg
+\projects\exemple\exports\fiche-mia.webp
+\projects\exemple\exports\page-01.png
+\projects\exemple\exports\page-01.webp
+\projects\exemple\exports\page-02.png
+\projects\exemple\exports\page-02.webp
+\projects\exemple\exports\page-1-couleur.png
+\projects\exemple\exports\page-1-couleur.svg
+\projects\exemple\exports\page-1-couleur.webp
+\projects\exemple\exports\page-1-nb.png
+\projects\exemple\exports\page-1-nb.svg
+\projects\exemple\exports\page-1-nb.webp
+\projects\exemple\project.json
+\projects\xy4\backups\1797842496029.json
+\projects\xy4\backups\1797842990832.json
+\projects\xy4\project.json
+\.env
+\.gitignore
+\package-lock.json
+\package.json
+\start.ps1
+=== PACKAGE.JSON ===
+--- D:\MySpace\comicstudio\apps\reader\package.json
+{
+  "name": "@comicstudio/reader",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
+
+--- D:\MySpace\comicstudio\apps\server\package.json
+{
+  "name": "@comicstudio/server",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@hono/node-server": "^2.1.13",
+    "@resvg/resvg-js": "^2.6.2",
+    "hono": "^5.0.3",
+    "ollama": "^0.6.4",
+    "pdf-lib": "^1.17.1",
+    "sharp": "^0.35.6",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "tsx": "^4.23.16",
+    "wrangler": "^4.176.0"
+  }
+}
+
+--- D:\MySpace\comicstudio\apps\studio\package.json
+{
+  "name": "@comicstudio/studio",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5173 --host 127.0.0.1 --strictPort",
+    "build": "vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@comicstudio/engine": "*",
+    "@dnd-kit/core": "^6.3.1",
+    "@dnd-kit/sortable": "^10.0.0",
+    "@dnd-kit/utilities": "^3.2.2",
+    "@tailwindcss/vite": "^4.3.5",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router-dom": "^7.18.8",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7",
+    "zundo": "^2.3.0",
+    "zustand": "^5.1.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.4"
+  }
+}
+
+--- D:\MySpace\comicstudio\packages\engine\package.json
+{
+  "name": "@comicstudio/engine",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "main": "src/index.ts",
+  "types": "src/index.ts",
+  "scripts": {
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "vitest": "^5.1.2"
+  }
+}
+
+--- D:\MySpace\comicstudio\package.json
+{
+  "name": "comicstudio",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,studio -c blue,green \"npm run dev -w apps/server\" \"npm run dev -w apps/studio\"",
+    "dev:reader": "npm run dev -w apps/reader",
+    "test": "npm run test -w packages/engine",
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "typescript": "^7.1.2"
+  }
+}
+
+=== POINTS MANQUANTS ===
+=== ROUTES BACKEND ===
+\apps\server\src\index.ts:14: app.get('/api/health', async (c) => {
+\apps\server\src\index.ts:25: app.get('/api/ollama/models', async (c) => {
+\apps\server\src\index.ts:33: app.post('/api/analyze', async (c) => {
+\apps\server\src\index.ts:63: app.get('/api/projects', async (c) => {
+\apps\server\src\index.ts:68: app.post('/api/projects', async (c) => {
+\apps\server\src\index.ts:77: app.get('/api/projects/:slug', async (c) => {
+\apps\server\src\index.ts:85: app.put('/api/projects/:slug', async (c) => {
+\apps\server\src\index.ts:95: app.post('/api/projects/:slug/export', async (c) => {
+\apps\server\src\index.ts:115: app.delete('/api/projects/:slug', async (c) => {
+=== APPELS API ===
+\apps\server\src\analyze.ts:14: const r = await fetch(OLLAMA + '/api/tags', { signal: AbortSignal.timeout(3000) })
+\apps\server\src\analyze.ts:69: fetch(OLLAMA + '/api/chat', {
+\apps\server\src\index.ts:14: app.get('/api/health', async (c) => {
+\apps\server\src\index.ts:17: const r = await fetch('http://localhost:11434', { signal: AbortSignal.timeout(1500) })
+\apps\server\src\index.ts:25: app.get('/api/ollama/models', async (c) => {
+\apps\server\src\index.ts:33: app.post('/api/analyze', async (c) => {
+\apps\server\src\index.ts:63: app.get('/api/projects', async (c) => {
+\apps\server\src\index.ts:68: app.post('/api/projects', async (c) => {
+\apps\server\src\index.ts:77: app.get('/api/projects/:slug', async (c) => {
+\apps\server\src\index.ts:85: app.put('/api/projects/:slug', async (c) => {
+\apps\server\src\index.ts:95: app.post('/api/projects/:slug/export', async (c) => {
+\apps\server\src\index.ts:115: app.delete('/api/projects/:slug', async (c) => {
+\apps\studio\src\api.ts:32: return json<ProjectInfo[]>(await fetch('/api/projects'))
+\apps\studio\src\api.ts:36: const data = await json<unknown>(await fetch('/api/projects/' + slug))
+\apps\studio\src\api.ts:41: const r = await fetch('/api/projects/' + slug, {
+\apps\studio\src\api.ts:50: const r = await fetch('/api/projects', {
+\apps\studio\src\api.ts:59: return json<OllamaModel[]>(await fetch('/api/ollama/models'))
+\apps\studio\src\api.ts:63: const r = await fetch('/api/projects/' + slug + '/export', {
+\apps\studio\src\api.ts:76: const r = await fetch('/api/analyze', {
+=== TODO ===
+=== TEST HTTP ===
+http://127.0.0.1:5173 -> 200
+http://127.0.0.1:3001 -> Le code d’état de réponse n’a pas abouti : 404 (Not Found).
+

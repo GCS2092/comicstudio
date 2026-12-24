@@ -1,3 +1,4 @@
+import { mkdir, rename } from 'node:fs/promises'
 import { spawn } from 'node:child_process'
 import { Hono } from 'hono'
 import { serve } from '@hono/node-server'
@@ -109,6 +110,16 @@ app.post('/api/projects/:slug/export', async (c) => {
   } catch (e) {
     return c.json({ error: e instanceof Error ? e.message : String(e) }, 500)
   }
+})
+
+app.delete('/api/projects/:slug', async (c) => {
+  const slug = c.req.param('slug')
+  if (!isSlug(slug)) return c.json({ error: 'Nom invalide' }, 400)
+  if ((await readProjectText(slug)) === null) return c.json({ error: 'Projet introuvable' }, 404)
+  const trash = new URL('../../../corbeille/', import.meta.url)
+  await mkdir(trash, { recursive: true })
+  await rename(new URL('../../../projects/' + slug, import.meta.url), new URL(slug + '-' + Date.now(), trash))
+  return c.json({ ok: true })
 })
 
 serve({ fetch: app.fetch, port: 3001, hostname: '127.0.0.1' }, (info) => {

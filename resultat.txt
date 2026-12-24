@@ -1,0 +1,71 @@
+Sauvegarde : sauvegardes\20261224-151723
+OK : packages\engine\src\analysis.ts -> function poseFor(texte: string): Pose {
+  const f = texte.replace(/coucher (de |du )?soleil/g, '')
+OK : packages\engine\src\analysis.ts -> |au lit|dort|
+OK : packages\engine\src\analysis.ts -> meteo = scene.props.includes('sunset') ? undefined : scene.weather ?? meteo
+OK : packages\engine\src\scene.ts -> (?<!lunettes de |coucher de |coucher du )\b(soleil
+OK : packages\engine\src\panel.ts -> const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
+  const cam = tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[panel.shot]
+
+=== TESTS ===
+
+> test
+> npm run test -w packages/engine
+
+
+> @comicstudio/engine@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.2 D:/MySpace/comicstudio/packages/engine
+
+ Ô£ô src/analysis.test.ts (17 tests) 121ms
+ Ô£ô src/duo.test.ts (3 tests) 87ms
+ Ô£ô src/engine.test.ts (10 tests) 270ms
+ Ô£ô src/planche.test.ts (62 tests) 48ms
+ Ô£ô src/scene.test.ts (3 tests) 40ms
+ Ô£ô src/recit.test.ts (2 tests) 71ms
+ Ô£ô src/cases.test.ts (2 tests) 35ms
+ Ô£ô src/starter.test.ts (3 tests) 25ms
+ Ô£ô src/coucher.test.ts (1 test) 59ms
+ Ô£ô src/interpelle.test.ts (1 test) 20ms
+ Ô£ô src/amour.test.ts (2 tests) 19ms
+ Ô£ô src/accessories.test.ts (1 test) 19ms
+ Ô£ô src/ville.test.ts (1 test) 10ms
+ Ô£ô src/index.test.ts (1 test) 7ms
+
+ Test Files  14 passed (14)
+      Tests  109 passed (109)
+   Start at  15:17:27
+   Duration  4.06s (import 70%, tests 15%, transform 12%, worker 4%)
+
+    Isolate  14 workers spawned ┬À ~380ms startup each (spawn + environment, per file)
+             at least ~1.39s faster with isolate: false ÔÇö reuses workers across files instead of one per file
+
+
+=== TYPECHECK ===
+
+> typecheck
+> npm run typecheck --workspaces --if-present
+
+
+> @comicstudio/reader@0.0.0 typecheck
+> tsc --noEmit
+
+
+> @comicstudio/server@0.0.0 typecheck
+> tsc --noEmit
+
+
+> @comicstudio/studio@0.0.0 typecheck
+> tsc --noEmit
+
+
+> @comicstudio/engine@0.0.0 typecheck
+> tsc --noEmit
+
+
+=== ACCESSOIRES PERMANENTS (projet f) ===
+Pers Ho 1 : 
+Léo : watch, boots, umbrella
+Mia : 

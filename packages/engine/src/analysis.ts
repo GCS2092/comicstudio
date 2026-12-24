@@ -1,10 +1,13 @@
-import { BACKGROUNDS, BUBBLE_KINDS, EXPRESSIONS, HAIR_STYLES, POSES, SHOTS } from './schema'
+import { ACCESSORIES, BACKGROUNDS, BUBBLE_KINDS, EXPRESSIONS, HAIR_STYLES, POSES, SHOTS } from './schema'
 import type { Background, BubbleKind, Character, Expression, Layout, Page, Panel, Pose, Shot } from './schema'
+
+import { detectScene } from './scene'
+import type { Weather } from './schema'
 
 export interface RawPanel {
   shot?: string
   background?: string
-  characters?: { name?: string; pose?: string; expression?: string }[]
+  characters?: { name?: string; pose?: string; expression?: string; accessories?: string[] }[]
   dialogues?: { who?: string | null; text?: string; kind?: string }[]
 }
 
@@ -39,6 +42,7 @@ export const ANALYSIS_JSON_SCHEMA = {
                 name: { type: 'string' },
                 pose: { type: 'string', enum: [...POSES] },
                 expression: { type: 'string', enum: [...EXPRESSIONS] },
+                accessories: { type: 'array', items: { type: 'string', enum: [...ACCESSORIES] } },
               },
               required: ['name', 'pose', 'expression'],
             },
@@ -153,6 +157,9 @@ export function splitStory(text: string, max = 450): string[] {
 // ---------- mode rapide (sans IA) ----------
 
 const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
+  { expr: 'in_love', re: /amoureu|je t'aime|coup de foudre/ },
+  { expr: 'jealous', re: /jalou/ },
+  { expr: 'disappointed', re: /\bdecue?s?\b|c(oe|\u0153)ur brise|trahi|rupture|je te quitte/ },
   { expr: 'surprise', re: /soudain|tout a coup|surpris|incroyable|stupefait|\?!|!\?/ },
   { expr: 'fear', re: /peur|effray|terrifi|panique|danger|perd(?:s|it|re)? de l'altitude|s'ecrase/ },
   { expr: 'anger', re: /colere|furieu|enerv|fache|\brage\b/ },
@@ -160,29 +167,135 @@ const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
   { expr: 'tired', re: /fatigu|sommeil|dor[tm]|endormi|baille|epuise/ },
   { expr: 'thinking', re: /pense|reflechi|idee|se demande|hmm|\.\.\./ },
   { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra/ },
+  { expr: 'disgusted', re: /degoût|degout|beurk|dégout|ecœuré|rebut|nauseabond/ },
+  { expr: 'proud', re: /fier|fierte|orgueilleux|vainqueur|triomphe/ },
+  { expr: 'confused', re: /confus|perdu|comprends pas|ne comprends pas|etonnement|bizarre/ },
+  { expr: 'embarrassed', re: /gene|gêne|rougit|honte|mal a l'aise|confortable/ },
+  { expr: 'excited', re: /excite|euphorique|enthousiasme|impatient|vibrant/ },
+  { expr: 'bored', re: /ennui|ennuye|s'ennuie|lasser|fatigu|rien a faire/ },
+  { expr: 'suspicious', re: /soupcon|mefiant|doute|suspect|curieux|espion/ },
+  { expr: 'hopeful', re: /espoir|confiant|optimiste|crois|c'est possible/ },
+  { expr: 'disappointed', re: /deception|deçu|triste|echec|raté|n'a pas marché/ },
+  { expr: 'worried', re: /inquiet|inquiétude|angoisse|preoccupe|stresse|nerveux/ },
+  { expr: 'shocked', re: /choque|choqué|sidere|bouleverse|stupéfait|incroyable/ },
+  { expr: 'impatient', re: /impatient|pressé|attendre pas|vite|dépeche|dépêche/ },
+  { expr: 'guilty', re: /coupable|culpabilite|remord|mauvaise conscience|desole|pardon/ },
+  { expr: 'relieved', re: /soulage|soulagé|ouf|heureux que c'est fini|calme/ },
 ]
 
 const POSE_RULES: { pose: Pose; re: RegExp }[] = [
   { pose: 'arms_up', re: /saute|victoire|leve les bras|bras en l'air|hourra/ },
   { pose: 'walk', re: /marche|court|avance|se promene|se dirige|entre dans|arrive/ },
   { pose: 'point', re: /montre|pointe|designe/ },
+  { pose: 'sit', re: /assis|s'assoit|s'asseoir|assis sur|chaise|canape|banc/ },
+  { pose: 'lie_down', re: /allonge|allongé|couche|couché|au lit|dort|endormi|sommeil/ },
+  { pose: 'run', re: /court|course|s'enfuit|fuit|rapidement|vite/ },
+  { pose: 'jump', re: /saute|saut|bond|plonge|saute en l'air/ },
+  { pose: 'crouch', re: /accroupi|s'accroupit|se cache|caché|se baisse/ },
+  { pose: 'kneel', re: /genoux|à genoux|prie|s'agenouille/ },
+  { pose: 'lean', re: /penche|s'appuie|se penche|s'appuyer|contre/ },
+  { pose: 'wave', re: /fait signe|salue|au revoir|bonjour|bye|adieu/ },
+  { pose: 'clap', re: /applaudit|applaudir|bravo|ovation/ },
+  { pose: 'cross_arms', re: /bras croises|croise les bras|boude|bouder/ },
+  { pose: 'shrug', re: /hausse les épaules|je ne sais pas|inconnu|bof/ },
+  { pose: 'facepalm', re: /facepalm|se frappe le front|desespere|désespéré/ },
+  { pose: 'hands_on_hips', re: /mains sur les hanches|attitude|confiant/ },
+  { pose: 'reach', re: /tend la main|atteint|tend|étendre/ },
+  { pose: 'carry', re: /porte|transporte|tient|souleve|charge/ },
+  { pose: 'push', re: /pousse|pousser|bouscule|bousculer/ },
+  { pose: 'pull', re: /tire|tirer|attrape|attraper/ },
+  { pose: 'punch', re: /coup de poing|frappe|tape|tape|assomme/ },
+  { pose: 'kick', re: /coup de pied|botte|donne un coup de pied/ },
+  { pose: 'fall', re: /tombe|tombé|chute|chuter|perd l'équilibre/ },
+  { pose: 'climb', re: /grimpe|escalade|monte|monter|échelle/ },
+  { pose: 'swim', re: /nage|nager|eau|piscine|mer/ },
+  { pose: 'fly', re: /vole|vol|aile|ciel|plane/ },
 ]
 
 const BG_RULES: { bg: Background; re: RegExp }[] = [
+  { bg: 'forest_night', re: /foret.*\bnuit\b|\bnuit\b.*foret/ },
+  { bg: 'street_night', re: /\brue\b.*\bnuit\b|\bnuit\b.*\brue\b/ },
+  { bg: 'taxi', re: /taxi|voiture/ },
+  { bg: 'mall', re: /centre commercial|boutique|magasin/ },
+  { bg: 'kitchen', re: /cuisine/ },
+  { bg: 'living', re: /salon|canape/ },
+  { bg: 'classroom', re: /classe|salle de cours/ },
+  { bg: 'office', re: /bureau/ },
+  { bg: 'restaurant', re: /restaurant|\bcafe\b/ },
+  { bg: 'market', re: /marche (central|aux)|au marche/ },
+  { bg: 'hospital', re: /hopital|clinique/ },
+  { bg: 'park', re: /\bparc\b|jardin/ },
+  { bg: 'beach', re: /plage|\bmer\b/ },
+  { bg: 'bus', re: /\bbus\b/ },
+  { bg: 'plane', re: /avion/ },
+  { bg: 'attic', re: /grenier|combles/ },
+  { bg: 'forest', re: /foret|\bbois\b|\bchene\b|\barbres?\b/ },
   { bg: 'plain', re: /avion|reve|espace|nuage|ciel|train|bateau|fusee/ },
   { bg: 'bedroom', re: /chambre|\blit\b|reveil|dormi|dort|endormi|couette|oreiller/ },
   { bg: 'hallway', re: /couloir|ecole|classe|college|lycee|casier|bureau|maison|cuisine|salon/ },
-  { bg: 'street', re: /\brue\b|dehors|ville|parc|jardin|route|trottoir|exterieur|plage|foret/ },
+  { bg: 'street', re: /\brue\b|dehors|ville|parc|jardin|route|trottoir|exterieur|plage/ },
+]
+
+type Accessory = (typeof ACCESSORIES)[number]
+
+const ACCESSORY_RULES: { acc: Accessory; re: RegExp }[] = [
+  { acc: 'glasses', re: /\blunettes\b(?! de soleil| noires)|\bmyope\b/ },
+  { acc: 'sunglasses', re: /\blunettes (de soleil|noires)\b/ },
+  { acc: 'cap', re: /\b(casquette|beret|chapeau)s?\b/ },
+  { acc: 'headphones', re: /\b(casque audio|ecouteurs|mp3|podcast)\b|\becoute (de la |sa )?musique\b/ },
+  { acc: 'watch', re: /\b(sa|ma|ta|une) montre\b/ },
+  { acc: 'backpack', re: /\b(sacs? a dos|cartable)\b/ },
+  { acc: 'skates', re: /\b(rollers?|patins?)\b/ },
+  { acc: 'skateboard', re: /\b(skate|skateboard|planche a roulettes)\b/ },
+  { acc: 'phone', re: /\b(telephone|smartphone)\b|(?<!ordinateur )\bportable\b/ },
+  { acc: 'book', re: /\b(livres?|romans?|bd|magazine|journal|bande dessinee)\b/ },
+  { acc: 'ball', re: /\b(ballons?|balles?)\b/ },
+  { acc: 'umbrella', re: /\bparapluies?\b/ },
+  { acc: 'scarf', re: /\becharpes?\b/ },
+  { acc: 'handbag', re: /\bsacs? a main\b/ },
+  { acc: 'earrings', re: /\bboucles? d.oreilles?\b/ },
+  { acc: 'crown', re: /\bcouronnes?\b/ },
+  { acc: 'beanie', re: /\bbonnets?\b/ },
+  { acc: 'hairclip', re: /\b(barrettes?|serre-tete)\b/ },
+  { acc: 'mask', re: /\bmasques?\b/ },
+  { acc: 'necklace', re: /\bcolliers?\b/ },
+  { acc: 'tie', re: /\bcravates?\b/ },
+  { acc: 'bowtie', re: /\bn(oe|\u0153)ud papillon\b/ },
+  { acc: 'gloves', re: /\bgants?\b/ },
+  { acc: 'boots', re: /\bbottes?\b/ },
+  { acc: 'guitar', re: /\bguitares?\b/ },
+  { acc: 'cup', re: /\b(tasses?|mug|gobelet)\b/ },
+  { acc: 'flower', re: /\b(fleurs?|bouquet)\b/ },
+  { acc: 'suitcase', re: /\bvalises?\b/ },
+  { acc: 'camera', re: /\bappareil photo\b/ },
+  { acc: 'ring', re: /\b(bagues?|alliances?)\b/ },
+  { acc: 'letter', re: /\b(une|la|sa|ma|ta) lettre\b/ },
+  { acc: 'gift', re: /\bcadeau(x)?\b/ },
+  { acc: 'tissue', re: /\bmouchoirs?\b/ },
+  { acc: 'photo', re: /(?<!appareil )\bphotos?\b(?! dechiree)/ },
+  { acc: 'torn_photo', re: /\bphotos? dechiree/ },
 ]
 
 function expressionFor(f: string): Expression {
   return EXPR_RULES.find((r) => r.re.test(f))?.expr ?? 'neutral'
 }
-function poseFor(f: string): Pose {
-  return POSE_RULES.find((r) => r.re.test(f))?.pose ?? 'stand'
+function poseFor(texte: string): Pose {
+  const f = texte.replace(/coucher (de |du )?soleil/g, '')
+  return POSE_RULES.find((r) => new RegExp('\\b(?:' + r.re.source + ')(?:s|e|es|nt|ent|r|ait|ant)?\\b').test(f))?.pose ?? 'stand'
 }
 function detectBackground(f: string): Background | null {
   return BG_RULES.find((r) => r.re.test(f))?.bg ?? null
+}
+
+export function detectAccessories(f: string): Accessory[] {
+  const found: Accessory[] = []
+  const t = f.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  for (const rule of ACCESSORY_RULES) {
+    if (rule.re.test(t) && !found.includes(rule.acc)) {
+      found.push(rule.acc)
+    }
+  }
+  return found
 }
 
 function dialogueKind(t: string): { text: string; kind: BubbleKind } {
@@ -201,12 +314,12 @@ const PRONOUN = /^(il|elle|on|je|tu|nous|vous|ils|elles|le|la|les|un|une)(\s|$)/
 interface QPanel {
   shot: string
   background: string
-  characters: { name: string; pose: string; expression: string }[]
+  characters: { name: string; pose: string; expression: string; accessories?: string[] }[]
   dialogues: { who: string; text: string; kind: string }[]
 }
 
 export function quickAnalyze(text: string, known: { name: string }[]): RawAnalysis {
-  const seen: string[] = known.map((k) => k.name).filter((n) => n.trim() !== '')
+  const seen: string[] = known.map((k) => k.name).filter((n) => n.trim() !== '' && !/ pense$/i.test(n))
   const panels: QPanel[] = []
   let bg = 'plain'
   let lastChars: string[] = seen.slice(0, 1)
@@ -241,22 +354,35 @@ export function quickAnalyze(text: string, known: { name: string }[]): RawAnalys
     .map((l) => l.trim())
     .filter(Boolean)
 
+  const voix = [...new Set(lines.map((l) => LABEL.exec(l)).map((m) => (m?.[1] ?? '').replace(/ pense$/i, '').trim()).filter((n) => n !== '' && !PRONOUN.test(n)))]
+  if (voix.length > 1) lastChars = voix.slice(0, 2)
+
   for (const line of lines) {
     const m = LABEL.exec(line)
     if (m && !PRONOUN.test(m[1])) {
-      const who = m[1].trim()
+      const who = m[1].replace(/ pense$/i, '').trim()
       addSeen(who)
       const d = dialogueKind(m[2])
+      if (/ pense$/i.test(m[1])) d.kind = 'thought'
       const expr = expressionFor(fold(m[2]))
       const present = cur !== null && cur.characters.some((c) => sameName(c.name, who))
       if (cur === null || cur.dialogues.length >= 2 || (!present && cur.characters.length >= 2)) {
-        cur = start([who, ...lastChars.filter((n) => !sameName(n, who))], expr, 'stand', bg)
+        const dit = fold(m[2])
+        const appele = mentioned(dit).filter((n) => !sameName(n, who) && new RegExp('(^|,\\s*)' + escapeRe(fold(n)) + '\\s*([,!?.]|$)').test(dit))
+        cur = start([who, ...appele, ...lastChars.filter((n) => !sameName(n, who))], 'neutral', 'stand', bg)
       } else if (!present) {
         cur.characters.push({ name: who, pose: 'stand', expression: expr })
       }
       const me = cur.characters.find((c) => sameName(c.name, who))
       if (me && expr !== 'neutral') me.expression = expr
-      for (const piece of splitText(d.text, 110)) cur.dialogues.push({ who, text: piece, kind: d.kind })
+      for (const piece of splitText(d.text, 110)) {
+        cur.dialogues.push({ who, text: piece, kind: d.kind })
+        // Detect accessories from dialogue
+        const accs = detectAccessories(fold(piece))
+        if (accs.length > 0 && me) {
+          me.accessories = [...(me.accessories ?? []), ...accs.filter((a) => !(me.accessories ?? []).includes(a))]
+        }
+      }
       lastChars = [who, ...cur.characters.map((c) => c.name).filter((n) => !sameName(n, who))]
       continue
     }
@@ -280,6 +406,14 @@ const TOPS = ['#3FA796', '#E86A4A', '#7B61C9', '#E0B22E', '#3B7DD8', '#D9577A']
 const BOTTOMS = ['#4A6FB5', '#35455E', '#5B4A3F', '#2F3B4C']
 const NAME_STOP = /^(narrateur|narratrice|voix|personne|inconnu|inconnue|il|elle|on|je|tu|nous|vous|ils|elles|moi|lui)$/
 
+function seulNomme(texte: string, chars: Character[]): string | undefined {
+  const t = fold(texte)
+  const trouves = chars.filter((c) => fold(c.name) !== '' && new RegExp('\\b' + escapeRe(fold(c.name)) + '\\b').test(t))
+  return trouves.length === 1 ? trouves[0].id : undefined
+}
+
+const TEMPORAIRES: readonly string[] = ['ring', 'letter', 'gift', 'tissue', 'photo', 'torn_photo', 'flower', 'cup', 'suitcase', 'umbrella', 'phone', 'book', 'ball', 'camera', 'guitar', 'skateboard']
+
 function makeCharacter(id: string, name: string, index: number): Character {
   return {
     id,
@@ -287,6 +421,7 @@ function makeCharacter(id: string, name: string, index: number): Character {
     skin: SKINS[index % SKINS.length],
     hair: { style: HAIR_STYLES[index % HAIR_STYLES.length], color: HAIRS[index % HAIRS.length] },
     blush: index % 3 === 1,
+    accessories: [],
     outfits: {
       default: { top: TOPS[index % TOPS.length], bottom: BOTTOMS[index % BOTTOMS.length], shoes: '#FFFFFF' },
     },
@@ -326,26 +461,58 @@ export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): Normali
 
   type D = { who?: string; text: string; kind: BubbleKind }
   const panels: Panel[] = []
+  const panelAccessories: Map<string, Accessory[]> = new Map()
 
+  let meteo: Weather | undefined
   for (const rp of raw.panels ?? []) {
     const ids: { id: string; pose: Pose; expression: Expression }[] = []
     for (const rc of rp.characters ?? []) {
       const id = resolve(String(rc?.name ?? ''))
       if (!id || ids.some((x) => x.id === id)) continue
       ids.push({ id, pose: pick(rc.pose, POSES, 'stand'), expression: pick(rc.expression, EXPRESSIONS, 'neutral') })
+      // Apply accessories from AI analysis
+      const accs = (rc.accessories ?? []).filter((a): a is Accessory => (ACCESSORIES as readonly string[]).includes(a))
+      if (accs.length > 0) {
+        const character = all.find((ch) => ch.id === id)
+        if (character) {
+          const current = character.accessories ?? []
+          for (const acc of accs) {
+            if (!current.includes(acc) && !TEMPORAIRES.includes(acc)) {
+              current.push(acc)
+            }
+          }
+          character.accessories = current
+        }
+      }
     }
 
     const dialogues: D[] = []
     for (const rd of rp.dialogues ?? []) {
-      const text = String(rd?.text ?? '').trim()
+      const brut = String(rd?.text ?? '').trim()
+      const m = /^(\p{Lu}[\p{L}'-]*)( pense)?\s*:\s*(.+)$/u.exec(brut)
+      const noms = [...all.map((x) => x.name), ...(rp.characters ?? []).map((x) => String(x?.name ?? ''))]
+      const prefixe = m && noms.some((x) => fold(x) === fold(m[1])) ? m : null
+      const text = prefixe ? prefixe[3] : brut
       if (!text) continue
-      const kind = pick(rd.kind, BUBBLE_KINDS, 'speech')
+      const kind = prefixe ? (prefixe[2] ? 'thought' : 'speech') : pick(rd.kind, BUBBLE_KINDS, 'speech')
       let who: string | undefined
-      if (kind !== 'caption' && rd.who) {
-        const id = resolve(String(rd.who))
+      if (kind !== 'caption' && (prefixe || rd.who)) {
+        const id = resolve(String(prefixe ? prefixe[1] : rd.who))
         if (id) who = id
       }
-      for (const piece of splitText(text, 110)) dialogues.push({ who, text: piece, kind })
+      for (const piece of splitText(text, 110)) {
+        dialogues.push({ who, text: piece, kind })
+        // Detect accessories from dialogue text
+        const cible = who ?? (kind === 'caption' ? seulNomme(piece, all) : undefined)
+        if (cible) {
+          const accs = detectAccessories(fold(piece))
+          const existing = panelAccessories.get(cible) ?? []
+          for (const acc of accs) {
+            if (!existing.includes(acc)) existing.push(acc)
+          }
+          panelAccessories.set(cible, existing)
+        }
+      }
     }
 
     for (const d of dialogues) {
@@ -369,20 +536,50 @@ export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): Normali
       ids.push({ id: all[0].id, pose: 'stand', expression: 'neutral' })
     }
     if (shot === 'close' && ids.length > 1) shot = 'medium'
+    if (ids.some((c) => c.pose === 'walk' || all.find((x) => x.id === c.id)?.accessories?.some((a) => a === 'skates' || a === 'skateboard'))) shot = 'wide'
 
     const xs = ids.length <= 1 ? [0.5] : ids.length === 2 ? [0.3, 0.7] : [0.2, 0.5, 0.8]
     const characters = ids.map((c, i) => {
       const x = xs[i] ?? 0.5
-      return { id: c.id, pose: c.pose, expression: c.expression, outfit: outfitOf(c.id), x, flip: x > 0.55 }
+      const char = { id: c.id, pose: c.pose, expression: c.expression, outfit: outfitOf(c.id), x, flip: x > 0.55, scale: 1, rotation: 0, zIndex: 0 }
+      // Apply detected accessories to character
+      const detectedAccs = panelAccessories.get(c.id) ?? []
+      if (detectedAccs.length > 0) {
+        const character = all.find((ch) => ch.id === c.id)
+        if (character) {
+          const current = character.accessories ?? []
+          for (const acc of detectedAccs) {
+            if (!current.includes(acc) && !TEMPORAIRES.includes(acc)) {
+              current.push(acc)
+            }
+          }
+          character.accessories = current
+        }
+      }
+      return char
     })
 
+    const scene = detectScene(dialogues.map((d) => d.text).join(' '))
+    meteo = scene.props.includes('sunset') ? undefined : scene.weather ?? meteo
+    const tenus = (qui: string, bulles: D[]) => {
+      const liste = [...new Set([
+        ...(rp.characters ?? []).filter((rc) => resolve(String(rc?.name ?? '')) === qui).flatMap((rc) => rc.accessories ?? []),
+        ...bulles
+          .filter((d) => (d.who ?? (d.kind === 'caption' ? seulNomme(d.text, all) : undefined)) === qui)
+          .flatMap((d) => detectAccessories(d.text)),
+      ])].filter((a): a is Accessory => TEMPORAIRES.includes(a))
+      return liste.length > 0 ? liste : undefined
+    }
     const groups: D[][] = dialogues.length > 0 ? chunkArray(dialogues, 3) : [[]]
     groups.forEach((g, gi) => {
       panels.push({
         shot: gi === 0 ? shot : 'medium',
         background,
-        characters: characters.map((c) => ({ ...c })),
+        characters: characters.map((c) => ({ ...c, accessories: tenus(c.id, g) })),
         dialogues: g,
+        weather: meteo,
+        props: scene.props,
+        interaction: scene.interaction,
       })
     })
   }

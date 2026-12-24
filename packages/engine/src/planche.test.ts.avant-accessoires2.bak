@@ -1,0 +1,29 @@
+import { expect, test } from 'vitest'
+import { detectAccessories } from './analysis'
+import { renderCharacter } from './character'
+import { ACCESSORIES, POSES } from './schema'
+
+const phrases: Record<string, string> = {
+  glasses: 'ses lunettes', sunglasses: 'des lunettes noires', cap: 'une casquette',
+  headphones: 'un casque audio', watch: 'une montre', backpack: 'un sac a dos',
+  skates: 'des rollers', skateboard: 'un skateboard', phone: 'un telephone',
+  book: 'un livre', ball: 'un ballon', umbrella: 'un parapluie', scarf: 'une echarpe', handbag: 'un sac a main', earrings: "des boucles d'oreilles",
+}
+
+const perso: any = {
+  id: 't', name: 'Test', skin: '#D9A06B', blush: false,
+  hair: { style: 'short', color: '#3B2A20' },
+  outfits: { default: { top: '#3FA796', bottom: '#34495E', shoes: '#FFFFFF' } },
+}
+
+const dessin = (accessories: string[], pose: any = 'stand') =>
+  renderCharacter({ ...perso, accessories }, { pose, expression: 'neutral', outfit: 'default' }, 'color' as any)
+
+test.each([...ACCESSORIES])('%s : detecte et dessine', (acc) => {
+  expect(detectAccessories(phrases[acc] ?? '')).toEqual([acc])
+  expect(dessin([acc]).length).toBeGreaterThan(dessin([]).length)
+})
+
+test.each([...POSES])('pose %s : dessin valide', (pose) => {
+  expect(dessin([...ACCESSORIES], pose)).not.toMatch(/undefined|NaN/)
+})

@@ -1,0 +1,732 @@
+{
+  "title": "Exemple",
+  "characters": [
+    {
+      "id": "mia",
+      "name": "Mia . J .|",
+      "skin": "#d9a06d",
+      "hair": {
+        "style": "long",
+        "color": "#000000"
+      },
+      "blush": true,
+      "accessories": [
+        "skates",
+        "glasses"
+      ],
+      "outfits": {
+        "default": {
+          "top": "#3FA796",
+          "bottom": "#4A6FB5",
+          "shoes": "#000000"
+        }
+      }
+    },
+    {
+      "id": "leo",
+      "name": "Leo",
+      "skin": "#c49368",
+      "hair": {
+        "style": "short",
+        "color": "#3B2A20"
+      },
+      "blush": false,
+      "accessories": [
+        "glasses",
+        "backpack",
+        "skateboard",
+        "phone"
+      ],
+      "outfits": {
+        "default": {
+          "top": "#E86A4A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "awa",
+      "name": "Awa",
+      "skin": "#C68863",
+      "hair": {
+        "style": "long",
+        "color": "#2E2A3A"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#7B61C9",
+          "bottom": "#5B4A3F",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "moussa",
+      "name": "Moussa",
+      "skin": "#8D5A3C",
+      "hair": {
+        "style": "short",
+        "color": "#C9A227"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#E0B22E",
+          "bottom": "#2F3B4C",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "sam-pense",
+      "name": "Sam pense",
+      "skin": "#F7D7BE",
+      "hair": {
+        "style": "quiff",
+        "color": "#6B4226"
+      },
+      "blush": true,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#3B7DD8",
+          "bottom": "#4A6FB5",
+          "shoes": "#FFFFFF"
+        }
+      }
+    },
+    {
+      "id": "sam",
+      "name": "Sam",
+      "skin": "#F2C39B",
+      "hair": {
+        "style": "long",
+        "color": "#1F1F1F"
+      },
+      "blush": false,
+      "accessories": [],
+      "outfits": {
+        "default": {
+          "top": "#D9577A",
+          "bottom": "#35455E",
+          "shoes": "#FFFFFF"
+        }
+      }
+    }
+  ],
+  "pages": [
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "living",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "point",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.09,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Tu aimes mes lunettes ?",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "park",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "surprise",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Waouh, elles te vont bien !",
+              "kind": "shout"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "park",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "arms_up",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "walk",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.95,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "mia",
+              "text": "Moi, je prends mes rollers !",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "On fait un tour en skate ?",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [],
+          "dialogues": []
+        }
+      ]
+    },
+    {
+      "layout": "strips2",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "awa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.2,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "moussa",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "sam",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.8,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "On commence par quelle boutique ?",
+              "kind": "speech"
+            },
+            {
+              "text": "Celle que tu veux !",
+              "kind": "speech"
+            }
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "sam",
+              "pose": "stand",
+              "expression": "thinking",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Comment faire pour avoir une nouvelle montre ?",
+              "kind": "thought"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "one_two_one",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "street",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "reach",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie attendait sur le trottoir.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Une voiture s'est arrêtée devant elle.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "C'était un taxi jaune.",
+              "kind": "caption"
+            }
+          ]
+        },
+        {
+          "shot": "wide",
+          "background": "taxi",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "climb",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Marie est montée à l'intérieur.",
+              "kind": "caption"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "single",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "J'ai oublié mon cartable et mon téléphone !",
+              "kind": "speech"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "script": "Léo : J'ai oublié mon cartable et mon téléphone !"
+}
