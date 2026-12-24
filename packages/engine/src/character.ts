@@ -1,5 +1,6 @@
 import type { Character, Expression, Pose, RenderMode } from './schema'
 import { INK, tone } from './color'
+import { retouche } from './emotions'
 
 export interface CharacterState {
   bras?: { armL?: number; armR?: number }
@@ -213,7 +214,8 @@ function face(e: Expression, skin: string, hair: string, blush: boolean, mode: R
     tired: trait('M46 -224 h14 l-14 14 h14', '#3B7DD8'),
   }
   const bouche = `<g transform="translate(0 -143) scale(1.3) translate(0 143)">${mouth(e, ink, white, dark)}</g>`
-  return cheeks + brows + eyes + nose + bouche + (signes[e] ?? '')
+  const r = retouche(e, { ink, skin, white, pupil, hair, rose: tone('#F08A7A', mode), rouge: tone('#E5484D', mode) })
+  return (r.joues ?? cheeks) + (r.sourcils ?? brows) + (r.yeux ?? eyes) + nose + (r.bouche ?? bouche) + (r.signe ?? signes[e] ?? '')
 }
 
 export function renderCharacter(ch: Character, st: CharacterState, mode: RenderMode): string {
