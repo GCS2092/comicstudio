@@ -152,6 +152,37 @@ export function completerRepliques(extrait: string, raw: RawAnalysis): number {
   return ajoutees
 }
 
+function separerRepliques(raw: RawAnalysis | null): RawAnalysis | null {
+  for (const p of raw?.panels ?? []) {
+    p.dialogues = (p.dialogues ?? []).flatMap((d) =>
+      (d.text ?? '').split(/\s+(?=\p{Lu}[\p{L}'-]*(?: pense)?\s*:)/u).map((part) => {
+        const m = /^(\p{Lu}[\p{L}'-]*)( pense)?\s*:\s*(.+)$/u.exec(part)
+        return m ? { who: m[1], text: m[3], kind: m[2] ? 'thought' : 'speech' } : { ...d, text: part }
+      }),
+    )
+  }
+  return raw
+}
+
+function completerRecit(extrait: string, raw: RawAnalysis, names: string[]): void {
+  let dernier = -1
+  for (const ligne of extrait.split(/\r?\n/).map((l) => l.trim()).filter(Boolean)) {
+    const replique = /^\p{Lu}[\p{L}'-]*(?: pense)?\s*:\s*(.+)$/u.exec(ligne)?.[1]
+    const mots = fold(replique ?? ligne).split(/[^\p{L}]+/u).filter((m) => m.length >= 4)
+    if (mots.length === 0) continue
+    const k = raw.panels.findIndex((p) => {
+      const rendu = fold((p.dialogues ?? []).map((d) => d.text ?? '').join(' '))
+      return mots.filter((m) => rendu.includes(m)).length >= mots.length / 2
+    })
+    if (k >= 0) dernier = k
+    else if (!replique) {
+      const ajout = quickAnalyze(ligne, names.map((n) => ({ name: n }))).panels
+      raw.panels.splice(dernier + 1, 0, ...ajout)
+      dernier += ajout.length
+    }
+  }
+}
+
 export async function analyzeStory(opts: {
   text: string
   known: { id: string; name: string }[]
@@ -185,7 +216,7 @@ export async function analyzeStory(opts: {
             if (n % 10 === 0) opts.emit({ type: 'tokens', chunk: i + 1, tokens: n })
           },
         )
-        raw = parseRaw(content)
+        raw = separerRepliques(parseRaw(content))
       } catch (e) {
         if (opts.signal.aborted) throw e
         lastError = e instanceof Error ? e.message : String(e)
@@ -195,7 +226,7 @@ export async function analyzeStory(opts: {
     if (raw && oubliees.length > 0) {
       try {
         const content = await chatJson(opts.model, system, user + '\n\nN oublie pas ces repliques : ' + oubliees.join(' | '), opts.signal, 0, () => {})
-        const essai = parseRaw(content)
+        const essai = separerRepliques(parseRaw(content))
         if (essai && repliquesManquantes(chunks[i] ?? '', essai).length < oubliees.length) raw = essai
       } catch (e) {
         if (opts.signal.aborted) throw e
@@ -210,6 +241,8 @@ export async function analyzeStory(opts: {
       })
       raw = quickAnalyze(chunks[i], names.map((n) => ({ name: n })))
     }
+
+    completerRecit(chunks[i] ?? '', raw, names)
 
     for (const p of raw.panels) {
       const recit = (p.dialogues ?? []).filter((d) => d.kind === 'caption').map((d) => d.text ?? '').join(' ')

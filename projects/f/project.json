@@ -2537,7 +2537,548 @@
           ]
         }
       ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Tu pars vraiment ?",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Oui, je dois partir. Adieu.",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "plain",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Le chauffeur m'emmenait, je regardais par le rétroviseur en pensant à Mia, le cœur triste.",
+              "kind": "caption"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "wide",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "lie_down",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Le soir, Léo s'est endormi dans son lit.",
+              "kind": "caption"
+            },
+            {
+              "who": "leo",
+              "text": "Je revois son sourire.",
+              "kind": "thought"
+            }
+          ],
+          "props": [
+            "bed"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "strips3",
+      "panels": [
+        {
+          "shot": "wide",
+          "background": "bathroom",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Le matin, Léo prend sa douche et chante joyeux.",
+              "kind": "caption"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis revenue !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "bathroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Quelle joie !",
+              "kind": "speech"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "bathroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "neutral",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia s'embrassent sur le quai de la gare.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "grid2x2",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "sit",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Tu pars vraiment ? Mia : Oui, je dois partir. Adieu.",
+              "kind": "speech"
+            },
+            {
+              "text": "Le soir, Léo s'est endormi dans son lit.",
+              "kind": "caption"
+            }
+          ],
+          "props": [
+            "bed"
+          ]
+        },
+        {
+          "shot": "close",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "lie_down",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Je revois son sourire.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "bathroom",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "hopeful",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Le matin, Léo prend sa douche et chante joyeux.",
+              "kind": "caption"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis revenue ! Léo : Quelle joie !",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis revenue ! Léo : Quelle joie !",
+              "kind": "speech"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "bathroom",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "hopeful",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia s'embrassent sur le quai de la gare.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "grid2x2",
+      "panels": [
+        {
+          "shot": "medium",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "sit",
+              "expression": "disappointed",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Tu pars vraiment ?",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Oui, je dois partir. Adieu.",
+              "kind": "speech"
+            },
+            {
+              "text": "Le soir, Léo s'est endormi dans son lit.",
+              "kind": "caption"
+            }
+          ],
+          "props": [
+            "bed"
+          ]
+        },
+        {
+          "shot": "close",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "leo",
+              "pose": "lie_down",
+              "expression": "sad",
+              "outfit": "default",
+              "x": 0.5,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "who": "leo",
+              "text": "Je revois son sourire.",
+              "kind": "thought"
+            }
+          ],
+          "props": []
+        },
+        {
+          "shot": "medium",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Le matin, Léo prend sa douche et chante joyeux.",
+              "kind": "speech"
+            },
+            {
+              "who": "mia",
+              "text": "Je suis revenue !",
+              "kind": "speech"
+            },
+            {
+              "who": "leo",
+              "text": "Quelle joie!",
+              "kind": "speech"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        },
+        {
+          "shot": "medium",
+          "background": "bedroom",
+          "characters": [
+            {
+              "id": "mia",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.3,
+              "flip": false,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            },
+            {
+              "id": "leo",
+              "pose": "stand",
+              "expression": "joy",
+              "outfit": "default",
+              "x": 0.7,
+              "flip": true,
+              "scale": 1,
+              "rotation": 0,
+              "zIndex": 0
+            }
+          ],
+          "dialogues": [
+            {
+              "text": "Léo et Mia s'embrassent sur le quai de la gare.",
+              "kind": "caption"
+            }
+          ],
+          "interaction": "kiss",
+          "props": [
+            "station"
+          ]
+        }
+      ]
     }
   ],
-  "script": "Léo : Bonjour, je crois que c'est le coup de foudre.\nMia : Moi aussi, je suis amoureuse !\nLéo : J'ai une bague pour toi.\nMia : Elle est magnifique !\nMia : Je suis déçue, j'ai vu la photo.\nLéo pense : Je suis triste.\nIl pleut dans la rue.\nMia : Adieu, Léo.\nLéo et Mia se tiennent la main au coucher de soleil.\nLéo et Mia s'embrassent sur le quai de la gare."
+  "script": "Léo : Tu pars vraiment ?\nMia : Oui, je dois partir. Adieu.\nLe chauffeur m'emmenait, je regardais par le rétroviseur en pensant à Mia, le cœur triste.\nLe soir, Léo s'est endormi dans son lit.\nLéo pense : Je revois son sourire.\nLe matin, Léo prend sa douche et chante joyeux.\nMia : Je suis revenue !\nLéo : Quelle joie !\nLéo et Mia s'embrassent sur le quai de la gare."
 }

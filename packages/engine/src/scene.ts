@@ -110,7 +110,7 @@ export function renderSceneBack(panel: Panel, w: number, h: number, feetY: numbe
     out.push(r(0, sol, w, h - sol, '#C9C5BC'), l(`M0 ${sol + 8 * s} H${w}`, '#FFD23F', 5))
     out.push(r(0, h * 0.14, w, h * 0.06, '#8B5A3C'), r(w * 0.06, h * 0.2, w * 0.02, sol - h * 0.2, '#55555F'))
     out.push(o(w * 0.86, h * 0.31, h * 0.08, '#FFFFFF'), l(`M${w * 0.86} ${h * 0.26} V${h * 0.31} H${w * 0.86 + h * 0.04}`, '#222222'))
-    out.push(r(w * 0.11, h * 0.24, w * 0.17, h * 0.12, '#1F3A68'), `<text x="${w * 0.195}" y="${h * 0.33}" text-anchor="middle" font-family="sans-serif" font-size="${h * 0.08}" fill="${c('#FFFFFF')}">GARE</text>`)
+    out.push(r(w * 0.11, h * 0.24, w * 0.17, h * 0.12, '#1F3A68'), `<text x="${w * 0.195}" y="${h * 0.33}" text-anchor="middle" font-family="sans-serif" font-size="${Math.min(h * 0.08, w * 0.055)}" fill="${c('#FFFFFF')}">GARE</text>`)
   }
   if (props.includes('candles')) at(w * 0.5, r(-60, -55, 120, 12, '#8B1E3F') + [-30, 30].map((x) => r(x - 4, -90, 8, 35, '#FFF3E0') + o(x, -100, 7, '#FFB627')).join(''))
   if (props.includes('shops')) {

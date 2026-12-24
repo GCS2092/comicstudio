@@ -36,7 +36,7 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     if (reve && /revoi|reve|pense a/.test(t)) {
       const cx = w * 0.77
       const cy = h * 0.66
-      const r = h * 0.23
+      const r = Math.min(h * 0.23, w * 0.17)
       out += rond(cx - r * 1.5, cy + r * 0.6, r * 0.12, '#FFFFFF') + rond(cx - r * 1.2, cy + r * 0.35, r * 0.18, '#FFFFFF') + rond(cx, cy, r, '#FFFFFF')
       out += `<svg x="${cx - r * 0.75}" y="${cy - r * 0.75}" width="${r * 1.5}" height="${r * 1.5}" viewBox="-60 -230 120 120">${renderCharacter(reve, { pose: 'stand', expression: 'joy', outfit: Object.keys(reve.outfits)[0]! }, mode)}</svg>`
     }
@@ -76,7 +76,7 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
   const nu = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const absent = characters.find((p) => p.id !== ch.id && new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
   if (absent && !auLit(panel)) {
-    const r = h * 0.18
+    const r = Math.min(h * 0.18, w * 0.15)
     const cx = w * 0.17
     const cy = h * 0.42
     out += rond(cx + r * 1.45, cy - r * 0.1, r * 0.1, '#FFFFFF') + rond(cx + r * 1.15, cy, r * 0.15, '#FFFFFF') + rond(cx, cy, r, '#FFFFFF')
