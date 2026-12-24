@@ -32,7 +32,7 @@ export function buildSystemPrompt(names: string[], lastBackground: string): stri
     '- Maximum 2 personnages par case (3 seulement si indispensable).',
     "- name = le prenom exact du personnage tel qu'il est ecrit dans le texte. Reutilise les noms connus. Si le narrateur parle de lui a la premiere personne (je), utilise le premier nom connu.",
     '- Les repliques sont reprises MOT POUR MOT depuis le texte, sans guillemets, avec kind = speech (cri : shout, pensee : thought).',
-    '- Le texte narratif devient un cartouche : kind = caption, who = chaine vide, 100 caracteres maximum, reformule si besoin.',
+    '- Le texte narratif devient un cartouche : kind = caption, who = chaine vide, 100 caracteres maximum, garde les mots importants du texte (lieux, objets, actions, prenoms).',
     '- who = nom du personnage qui parle, ou chaine vide pour un cartouche.',
     '- shot : wide pour presenter un lieu ou une scene, medium par defaut, close pour une emotion forte d un seul personnage.',
     '- background : choisis le lieu le plus proche parmi les valeurs du schema (salon = living, cuisine = kitchen, plage = beach, parc = park). plain si aucun ne convient.',
@@ -130,6 +130,28 @@ export function repliquesManquantes(extrait: string, raw: RawAnalysis): string[]
     .filter((t) => nu(t) !== '' && !rendu.includes(nu(t)))
 }
 
+export function completerRepliques(extrait: string, raw: RawAnalysis): number {
+  const nu = (s: string) => fold(s).replace(/[^\p{L}\p{N}]/gu, '')
+  const manquantes = new Set(repliquesManquantes(extrait, raw))
+  let dernier = 0
+  let ajoutees = 0
+  for (const ligne of extrait.split(/\r?\n/)) {
+    const m = /^(\p{Lu}[\p{L}'-]*)( pense)?\s*:\s*(.+)$/u.exec(ligne.trim())
+    if (!m) continue
+    const texte = m[3] ?? ''
+    if (manquantes.has(texte)) {
+      const panel = raw.panels[dernier]
+      if (!panel) continue
+      panel.dialogues = [...(panel.dialogues ?? []), { who: m[1], text: texte, kind: m[2] ? 'thought' : 'speech' }]
+      ajoutees++
+    } else {
+      const k = raw.panels.findIndex((p) => (p.dialogues ?? []).some((d) => nu(d.text ?? '').includes(nu(texte))))
+      if (k >= 0) dernier = k
+    }
+  }
+  return ajoutees
+}
+
 export async function analyzeStory(opts: {
   text: string
   known: { id: string; name: string }[]
@@ -170,9 +192,16 @@ export async function analyzeStory(opts: {
       }
     }
     const oubliees = raw ? repliquesManquantes(chunks[i] ?? '', raw) : []
-    if (oubliees.length > 0) {
-      lastError = 'replique oubliee : ' + oubliees[0]
-      raw = null
+    if (raw && oubliees.length > 0) {
+      try {
+        const content = await chatJson(opts.model, system, user + '\n\nN oublie pas ces repliques : ' + oubliees.join(' | '), opts.signal, 0, () => {})
+        const essai = parseRaw(content)
+        if (essai && repliquesManquantes(chunks[i] ?? '', essai).length < oubliees.length) raw = essai
+      } catch (e) {
+        if (opts.signal.aborted) throw e
+      }
+      const ajoutees = completerRepliques(chunks[i] ?? '', raw)
+      if (ajoutees > 0) opts.emit({ type: 'warning', message: 'Extrait ' + (i + 1) + ' : ' + ajoutees + ' replique(s) oubliee(s) par l IA, ajoutee(s) automatiquement.' })
     }
     if (raw === null) {
       opts.emit({
