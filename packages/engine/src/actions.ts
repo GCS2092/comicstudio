@@ -53,6 +53,26 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
   if (/\bchant(e|es|ent)\b|la la/.test(t)) {
     out += ici([[-80, -200, '&#9834;'], [75, -215, '&#9835;'], [95, -150, '&#9834;']].map(([nx, ny, note]) => `<text x="${nx}" y="${ny}" font-size="46" text-anchor="middle" fill="${c('#7B61C9')}">${note}</text>`).join(''))
   }
+  if (enVoiture(t)) {
+    out += '<ellipse cx="' + x + '" cy="' + h * 1.02 + '" rx="' + h * 0.42 + '" ry="' + h * 0.16 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="14"/>'
+    if (/retroviseur/.test(t)) {
+      out += box(w * 0.68, h * 0.22, w * 0.27, h * 0.19, '#22222A')
+      out += '<svg x="' + w * 0.69 + '" y="' + h * 0.23 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-40 -192 80 46" preserveAspectRatio="xMidYMid slice">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
+    }
+  }
+  if (/musique|radio|chanson/.test(t)) {
+    out += box(w * 0.74, h * 0.76, w * 0.2, h * 0.14, '#33333B') + rond(w * 0.78, h * 0.83, h * 0.035, '#8C8C94')
+    out += [[0.66, 0.66], [0.8, 0.62], [0.9, 0.7]].map(([a, b]) => '<text x="' + w * a + '" y="' + h * b + '" font-size="' + h * 0.13 + '" fill="' + c('#7B61C9') + '">&#9835;</text>').join('')
+  }
+  const nu = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const absent = characters.find((p) => p.id !== ch.id && new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
+  if (absent && !auLit(panel)) {
+    const r = h * 0.2
+    const cx = w * 0.17
+    const cy = h * 0.5
+    out += rond(cx + r * 1.45, cy - r * 0.1, r * 0.1, '#FFFFFF') + rond(cx + r * 1.15, cy, r * 0.15, '#FFFFFF') + rond(cx, cy, r, '#FFFFFF')
+    out += '<svg x="' + (cx - r * 0.75) + '" y="' + (cy - r * 0.75) + '" width="' + r * 1.5 + '" height="' + r * 1.5 + '" viewBox="-60 -230 120 120">' + renderCharacter(absent, { pose: 'stand', expression: 'joy', outfit: Object.keys(absent.outfits)[0]! }, mode) + '</svg>'
+  }
   return out
 }
 
@@ -61,7 +81,7 @@ const reveil = (p: Panel) => p.background === 'bedroom' && !auLit(p) && /reveil|
 
 export function planAction(p: Panel) {
   if (/\bdouche\b/.test(texte(p)) || reveil(p)) return 'wide' as const
-  return brosse(texte(p)) ? ('medium' as const) : undefined
+  return brosse(texte(p)) || enVoiture(texte(p)) ? ('medium' as const) : undefined
 }
 
 export function brasAction(p: Panel) {
@@ -71,9 +91,12 @@ export function brasAction(p: Panel) {
 
 export function renderFond(p: Panel, w: number, h: number, mode: RenderMode): string {
   const c = (col: string) => tone(col, mode)
+  if (enVoiture(texte(p))) return '<rect width="' + w + '" height="' + h + '" fill="' + c('#55607A') + '"/><rect x="' + w * 0.03 + '" y="' + h * 0.06 + '" width="' + w * 0.94 + '" height="' + h * 0.62 + '" rx="30" fill="' + c('#BFD8F0') + '" stroke="' + c(INK) + '" stroke-width="4"/>'
   if (reveil(p)) return '<circle cx="' + w * 0.43 + '" cy="' + h * 0.3 + '" r="' + h * 0.08 + '" fill="' + c('#FFD23F') + '"/>'
   if (!/\bdouche\b/.test(texte(p))) return ''
   let s = '<rect width="' + w + '" height="' + h + '" fill="' + c('#C4E3E9') + '"/>'
   for (let i = 1; i < 10; i++) s += '<path d="M' + (w * i) / 10 + ' 0 V' + h + ' M0 ' + (h * i) / 7 + ' H' + w + '" stroke="' + c('#FFFFFF') + '" stroke-width="2"/>'
   return s
 }
+
+const enVoiture = (t: string) => /retroviseur|au volant|dans (la|ma|sa) voiture/.test(t)

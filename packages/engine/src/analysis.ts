@@ -213,6 +213,7 @@ const POSE_RULES: { pose: Pose; re: RegExp }[] = [
 ]
 
 const BG_RULES: { bg: Background; re: RegExp }[] = [
+  { bg: 'taxi', re: /retroviseur|au volant/ },
   { bg: 'bathroom', re: /salle de bains?|\bdouche\b|brosse\w* (les |ses )?dents|baignoire|lavabo/ },
   { bg: 'forest_night', re: /foret.*\bnuit\b|\bnuit\b.*foret/ },
   { bg: 'street_night', re: /\brue\b.*\bnuit\b|\bnuit\b.*\brue\b/ },
@@ -389,8 +390,10 @@ export function quickAnalyze(text: string, known: { name: string }[]): RawAnalys
     }
     for (const piece of splitText(line, 110)) {
       const pf = fold(piece)
-      const here = mentioned(pf)
-      const chars = here.length > 0 ? here : lastChars
+      const pense = /(?:pens|revoi|rev)\w* (?:a |de )?(\p{L}+)/u.exec(pf)?.[1] ?? ''
+      const here = mentioned(pf).filter((n) => fold(n) !== pense)
+      const moi = /(^|\W)(je |j['\u2019])/.test(pf) ? lastChars.filter((n) => fold(n) !== pense).slice(0, 1) : lastChars
+      const chars = here.length > 0 ? here : moi
       const p = start(chars, expressionFor(pf), poseFor(pf), detectBackground(pf) ?? bg)
       p.dialogues.push({ who: '', text: piece, kind: 'caption' })
       cur = p
