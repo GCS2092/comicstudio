@@ -8,7 +8,7 @@ export function liens(panel: Panel, id: string, w: number, s: number) {
   const cote = i === 0 ? -1 : 1
   const ecart = { hands: 120, hug: 80, kiss: 120 }[panel.interaction]
   const angle = { hands: 30, hug: 90, kiss: 30 }[panel.interaction]
-  const expression: Expression | undefined = panel.interaction === 'kiss' ? 'joy' : undefined
+  const expression: Expression | undefined = panel.interaction === 'kiss' || panel.interaction === 'hands' ? 'relieved' : undefined
   return {
     cx: w / 2 + (cote * ecart * s) / 2,
     rotation: panel.interaction === 'kiss' ? -cote * 7 : 0,
