@@ -98,9 +98,20 @@ export function renderSceneBack(panel: Panel, w: number, h: number, feetY: numbe
   if (props.includes('traffic_light')) at(w * 0.09, r(-4, -130, 8, 130, '#55555F') + r(-20, -240, 40, 110, '#2F2F36') + o(0, -218, 12, '#E5484D') + o(0, -185, 12, '#F5A524') + o(0, -152, 12, '#46A758'))
 
   if (props.includes('sunset') && dehors) {
-    out.push(`<rect width="${w}" height="${feetY}" fill="${c('#FF8C42')}" opacity="0.45"/>`, o(w * 0.5, h * 0.45, Math.min(w, h) * 0.14, '#FFD23F'))
+    const sol = feetY - 25 * s
+    out.push(`<rect width="${w}" height="${h}" fill="${c('#FF9E5E')}"/><rect y="${h * 0.4}" width="${w}" height="${h * 0.6}" fill="${c('#FFC97A')}"/>`)
+    out.push(o(w * 0.8, sol - h * 0.3, Math.min(w, h) * 0.17, '#FFD23F'))
+    out.push(p(`M0 ${sol} Q${w * 0.2} ${sol - h * 0.22} ${w * 0.45} ${sol} Q${w * 0.75} ${sol - h * 0.18} ${w} ${sol - h * 0.06} L${w} ${h} L0 ${h} Z`, '#8A5A76'))
   }
-  if (props.includes('station')) at(w * 0.5, r(-200, -210, 400, 150, '#7C8DA6') + [-170, -95, -20, 55, 130].map((x) => r(x, -185, 50, 55, '#BFE3F5')).join('') + r(-220, -20, 440, 20, '#B0AFA8') + l('M-220 -26 H220', '#FFD23F', 6))
+  if (props.includes('station')) {
+    const sol = feetY - 25 * s
+    out.push(`<rect width="${w}" height="${h}" fill="${c(props.includes('sunset') ? '#FFC97A' : '#BFD9EE')}"/>`)
+    at(w * 0.5, r(-600, -185, 1200, 150, '#3B7DD8') + [-5, -4, -3, -2, -1, 0, 1, 2, 3, 4].map((i) => r(i * 90 + 15, -165, 60, 55, '#E8F4FF')).join('') + l('M-600 -80 H600', '#FFD23F', 8))
+    out.push(r(0, sol, w, h - sol, '#C9C5BC'), l(`M0 ${sol + 8 * s} H${w}`, '#FFD23F', 5))
+    out.push(r(0, h * 0.14, w, h * 0.06, '#8B5A3C'), r(w * 0.06, h * 0.2, w * 0.02, sol - h * 0.2, '#55555F'))
+    out.push(o(w * 0.86, h * 0.31, h * 0.08, '#FFFFFF'), l(`M${w * 0.86} ${h * 0.26} V${h * 0.31} H${w * 0.86 + h * 0.04}`, '#222222'))
+    out.push(r(w * 0.11, h * 0.24, w * 0.17, h * 0.12, '#1F3A68'), `<text x="${w * 0.195}" y="${h * 0.33}" text-anchor="middle" font-family="sans-serif" font-size="${h * 0.08}" fill="${c('#FFFFFF')}">GARE</text>`)
+  }
   if (props.includes('candles')) at(w * 0.5, r(-60, -55, 120, 12, '#8B1E3F') + [-30, 30].map((x) => r(x - 4, -90, 8, 35, '#FFF3E0') + o(x, -100, 7, '#FFB627')).join(''))
   if (props.includes('shops')) {
     for (const [x, col] of [[0.22, '#3FA796'], [0.78, '#E86A4A']] as const) at(w * x, r(-70, -150, 140, 150, '#F5E6CC') + r(-78, -165, 156, 30, col) + r(-55, -110, 60, 70, '#BFE3F5') + r(18, -95, 36, 95, '#8B5A3C'))
