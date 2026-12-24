@@ -213,7 +213,7 @@ const POSE_RULES: { pose: Pose; re: RegExp }[] = [
 ]
 
 const BG_RULES: { bg: Background; re: RegExp }[] = [
-  { bg: 'taxi', re: /retroviseur|au volant/ },
+  { bg: 'taxi', re: /retroviseur|au volant|chauffeur|m.emmen|je conduis/ },
   { bg: 'bathroom', re: /salle de bains?|\bdouche\b|brosse\w* (les |ses )?dents|baignoire|lavabo/ },
   { bg: 'forest_night', re: /foret.*\bnuit\b|\bnuit\b.*foret/ },
   { bg: 'street_night', re: /\brue\b.*\bnuit\b|\bnuit\b.*\brue\b/ },

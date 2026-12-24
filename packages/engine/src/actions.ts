@@ -54,7 +54,14 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     out += ici([[-80, -200, '&#9834;'], [75, -215, '&#9835;'], [95, -150, '&#9834;']].map(([nx, ny, note]) => `<text x="${nx}" y="${ny}" font-size="46" text-anchor="middle" fill="${c('#7B61C9')}">${note}</text>`).join(''))
   }
   if (enVoiture(t)) {
-    out += '<ellipse cx="' + x + '" cy="' + h * 1.02 + '" rx="' + h * 0.42 + '" ry="' + h * 0.16 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="14"/>'
+    if (/au volant|je conduis|ma voiture/.test(t)) {
+      out += '<ellipse cx="' + x + '" cy="' + h * 1.02 + '" rx="' + h * 0.42 + '" ry="' + h * 0.16 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="14"/>'
+    } else {
+      const k = w * 0.14
+      out += '<ellipse cx="' + k + '" cy="' + h * 0.87 + '" rx="' + h * 0.2 + '" ry="' + h * 0.06 + '" fill="none" stroke="' + c('#22222A') + '" stroke-width="10"/>'
+      out += box(k - h * 0.17, h * 0.9, h * 0.34, h * 0.2, '#2F3B4C') + rond(k - h * 0.09, h * 0.85, h * 0.025, '#E0AC82') + rond(k + h * 0.09, h * 0.85, h * 0.025, '#E0AC82')
+      out += rond(k, h * 0.83, h * 0.09, '#3B2A20') + box(k - h * 0.1, h * 0.73, h * 0.2, h * 0.06, '#22335A')
+    }
     if (/retroviseur/.test(t)) {
       out += box(w * 0.68, h * 0.22, w * 0.27, h * 0.19, '#22222A')
       out += '<svg x="' + w * 0.69 + '" y="' + h * 0.23 + '" width="' + w * 0.25 + '" height="' + h * 0.17 + '" viewBox="-40 -192 80 46" preserveAspectRatio="xMidYMid slice">' + renderCharacter(ch, { pose: 'stand', expression: premier.expression, outfit: premier.outfit }, mode) + '</svg>'
@@ -99,4 +106,4 @@ export function renderFond(p: Panel, w: number, h: number, mode: RenderMode): st
   return s
 }
 
-const enVoiture = (t: string) => /retroviseur|au volant|dans (la|ma|sa) voiture/.test(t)
+const enVoiture = (t: string) => /retroviseur|au volant|chauffeur|m.emmen|je conduis|dans (la|ma|sa) voiture/.test(t)
