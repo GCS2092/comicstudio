@@ -1,3 +1,4 @@
+import { sceneRecit } from './scenes-recit'
 import type { Character, Panel, RenderMode, Shot } from './schema'
 import { clamp, n, r3 } from './color'
 import { renderBackground } from './background'
@@ -52,6 +53,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
     })
     .sort((a, b) => a.zIndex - b.zIndex)
 
+  const speciale = sceneRecit(panel, characters, w, h, mode)
   const boxes: Box[] = []
   const bubbles = panel.dialogues.filter((d) => d.text.trim() !== '').map((d) => {
     const isCap = d.kind === 'caption'
@@ -67,15 +69,15 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
       y = hit.y + hit.h + 8
     }
     boxes.push({ x, y, w: m.w, h: m.h })
-    const tail = spk && !isCap ? { x: spk.cx, y: Math.max(feetY - 222 * s - 2, y + m.h + 8) } : null
+    const tail = spk && !isCap && !speciale ? { x: spk.cx, y: Math.max(feetY - 222 * s - 2, y + m.h + 8) } : null
     return drawBubble({ x, y, w: m.w, h: m.h }, m, d.kind, tail, mode)
   })
 
   return (
     `<clipPath id="${id}"><rect width="${n(w)}" height="${n(h)}"/></clipPath>` +
     `<g clip-path="url(#${id})">` +
-    renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
-    renderFond(panel, w, h, mode) + (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode) +
+    (speciale ?? (renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
+    renderFond(panel, w, h, mode) + (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode))) +
     bubbles.join('') +
     '</g>'
   )
