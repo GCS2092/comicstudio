@@ -371,7 +371,7 @@ export function quickAnalyze(text: string, known: { name: string }[]): RawAnalys
       if (cur === null || cur.dialogues.length >= 2 || (!present && (cur.characters.length >= 2 || cur.dialogues.some((x) => x.kind === 'caption')))) {
         const dit = fold(m[2])
         const appele = mentioned(dit).filter((n) => !sameName(n, who) && new RegExp('(^|,\\s*)' + escapeRe(fold(n)) + '\\s*([,!?.]|$)').test(dit))
-        cur = start([who, ...appele, ...lastChars.filter((n) => !sameName(n, who))], 'neutral', 'stand', bg)
+        cur = start([who, ...appele, ...lastChars.filter((n) => !sameName(n, who))], 'neutral', 'stand', bg === 'bathroom' ? 'plain' : bg)
       } else if (!present) {
         cur.characters.push({ name: who, pose: 'stand', expression: expr })
       }

@@ -193,6 +193,14 @@ function separerRecit(p: RawPanel): RawPanel[] {
   ]
 }
 
+function rejoindreReve(avant: RawPanel | undefined, p: RawPanel): boolean {
+  const d = p.dialogues ?? []
+  const texte = fold((avant?.dialogues ?? []).map((x) => x.text ?? '').join(' '))
+  if (!avant || d.length === 0 || !d.every((x) => x.kind === 'thought') || !/endormi|s.endort|dans (son|mon) lit/.test(texte)) return false
+  avant.dialogues = [...(avant.dialogues ?? []), ...d]
+  return true
+}
+
 export async function analyzeStory(opts: {
   text: string
   known: { id: string; name: string }[]
@@ -260,6 +268,8 @@ export async function analyzeStory(opts: {
       const recit = (p.dialogues ?? []).filter((d) => d.kind === 'caption').map((d) => d.text ?? '').join(' ')
       const lieu = recit ? quickAnalyze(recit, []).panels[0]?.background : undefined
       if (!p.background || p.background === 'plain') p.background = lieu && lieu !== 'plain' ? lieu : lastBg
+      if (!recit && p.background === 'bathroom') p.background = 'plain'
+      if (rejoindreReve(panels.at(-1), p)) continue
       panels.push(p)
       for (const c of p.characters ?? []) {
         const nm = c?.name
