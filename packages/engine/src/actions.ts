@@ -88,6 +88,18 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
 const brosse = (t: string) => /brosse\w* (les |ses )?dents/.test(t)
 const reveil = (p: Panel) => p.background === 'bedroom' && !auLit(p) && /reveil|se leve\b/.test(texte(p))
 
+export function sansPense(panel: Panel, characters: Character[]): Panel {
+  const t = texte(panel)
+  if (!enVoiture(t)) return panel
+  const nu = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
+  const pense = characters.find((p) => new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
+  const autre = characters.find((p) => p.id !== pense?.id)
+  const premier = panel.characters[0]
+  if (!pense || !autre || !premier) return panel
+  const passager = panel.characters.find((p) => p.id !== pense.id) ?? { ...premier, id: autre.id, outfit: Object.keys(autre.outfits)[0]! }
+  return { ...panel, interaction: undefined, characters: [{ ...passager, x: 0.5, flip: false }] }
+}
+
 export function planAction(p: Panel) {
   if (/\bdouche\b/.test(texte(p)) || reveil(p)) return 'wide' as const
   return brosse(texte(p)) || enVoiture(texte(p)) ? ('medium' as const) : undefined

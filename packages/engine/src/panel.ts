@@ -5,7 +5,7 @@ import { renderCharacter } from './character'
 import { drawBubble, measureBubble } from './bubble'
 import { liens, coeurBaiser } from './interactions'
 import { renderSceneBack, renderSceneFront } from './scene'
-import { auLit, brasAction, planAction, renderActions, renderFond } from './actions'
+import { auLit, brasAction, planAction, renderActions, renderFond, sansPense } from './actions'
 
 const CAM: Record<Shot, { bottomLocal: number; bf: number; tf: number }> = {
   wide: { bottomLocal: 0, bf: 0.93, tf: 0.34 },
@@ -29,6 +29,7 @@ interface Box {
 
 export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
   const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
+  panel = sansPense(panel, characters)
   const cam = panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[planAction(panel) ?? panel.shot]
   const hauteur = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
   const nb = panel.characters.length

@@ -183,6 +183,16 @@ function completerRecit(extrait: string, raw: RawAnalysis, names: string[]): voi
   }
 }
 
+function separerRecit(p: RawPanel): RawPanel[] {
+  const d = (p.dialogues ?? []).map((x) => (x.who ? x : { ...x, kind: 'caption' }))
+  const k = d.findIndex((x, i) => i > 0 && x.kind === 'caption' && d[i - 1]?.kind !== 'caption')
+  if (k < 0) return [{ ...p, dialogues: d }]
+  return [
+    { ...p, background: 'plain', dialogues: d.slice(0, k) },
+    ...separerRecit({ ...p, background: 'plain', dialogues: d.slice(k) }),
+  ]
+}
+
 export async function analyzeStory(opts: {
   text: string
   known: { id: string; name: string }[]
@@ -243,6 +253,8 @@ export async function analyzeStory(opts: {
     }
 
     completerRecit(chunks[i] ?? '', raw, names)
+
+    raw.panels = raw.panels.flatMap(separerRecit)
 
     for (const p of raw.panels) {
       const recit = (p.dialogues ?? []).filter((d) => d.kind === 'caption').map((d) => d.text ?? '').join(' ')
