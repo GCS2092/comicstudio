@@ -95,8 +95,8 @@ export function sansPense(panel: Panel, characters: Character[]): Panel {
   const pense = characters.find((p) => new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
   const autre = characters.find((p) => p.id !== pense?.id)
   const premier = panel.characters[0]
-  if (!pense || !autre || !premier) return panel
-  const passager = panel.characters.find((p) => p.id !== pense.id) ?? { ...premier, id: autre.id, outfit: Object.keys(autre.outfits)[0]! }
+  if (!pense || !autre) return panel
+  const passager = panel.characters.find((p) => p.id !== pense.id) ?? { pose: 'stand' as const, expression: 'sad' as const, scale: 1, rotation: 0, zIndex: 0, ...premier, id: autre.id, outfit: Object.keys(autre.outfits)[0]! }
   return { ...panel, interaction: undefined, characters: [{ ...passager, x: 0.5, flip: false }] }
 }
 

@@ -128,14 +128,14 @@ export function renderSceneBack(panel: Panel, w: number, h: number, feetY: numbe
   if (props.includes('taxi') && panel.background !== 'taxi') at(w * 0.8, voiture('#FFC93C', true))
   if (props.includes('car')) at(w * 0.2, voiture('#4C86D9', false))
 
-  if (props.includes('sofa')) at(w * 0.5, r(-110, -100, 220, 70, '#9C6ADE') + r(-125, -60, 30, 60, '#7E52BC') + r(95, -60, 30, 60, '#7E52BC') + r(-95, -45, 190, 35, '#B58BEB'))
+  if (props.includes('sofa') && panel.background !== 'living') at(w * 0.5, r(-110, -100, 220, 70, '#9C6ADE') + r(-125, -60, 30, 60, '#7E52BC') + r(95, -60, 30, 60, '#7E52BC') + r(-95, -45, 190, 35, '#B58BEB'))
   if (props.includes('bed')) at(w * 0.78, r(-80, -90, 14, 90, '#8B5A3C') + r(-66, -50, 150, 30, '#7FB2E5') + r(-62, -68, 45, 18, '#FFFFFF') + r(70, -20, 10, 20, '#8B5A3C'))
   if (props.includes('bench')) at(w * 0.8, r(-70, -55, 140, 14, '#B9784A') + r(-70, -90, 140, 14, '#B9784A') + r(-60, -41, 10, 41, '#55555F') + r(50, -41, 10, 41, '#55555F'))
   if (props.includes('table')) at(w * 0.5, r(-70, -55, 140, 12, '#B9784A') + r(-60, -43, 10, 43, '#8B5A3C') + r(50, -43, 10, 43, '#8B5A3C'))
 
   const chaise = r(-38, -105, 76, 70, '#B9784A') + r(-42, -38, 84, 10, '#8B5A3C') + r(-38, -28, 8, 28, '#8B5A3C') + r(30, -28, 8, 28, '#8B5A3C')
   const assis = panel.characters.filter((pc) => pc.pose === 'sit')
-  for (const pc of assis) at(pc.x * w, chaise)
+  if (panel.background !== 'living') for (const pc of assis) at(pc.x * w, chaise)
   if (props.includes('chair') && assis.length === 0) at(w * 0.88, chaise)
 
   return out.join('')

@@ -157,7 +157,7 @@ export function splitStory(text: string, max = 450): string[] {
 // ---------- mode rapide (sans IA) ----------
 
 const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
-  { expr: 'in_love', re: /amoureu|je t'aime|coup de foudre/ },
+  { expr: 'in_love', re: /amoureu|je t'aime|coup de foudre|tellement manque|tu m.as manque/ },
   { expr: 'jealous', re: /jalou/ },
   { expr: 'disappointed', re: /\bdecue?s?\b|c(oe|\u0153)ur brise|trahi|rupture|je te quitte/ },
   { expr: 'surprise', re: /soudain|tout a coup|surpris|incroyable|stupefait|\?!|!\?/ },
@@ -166,7 +166,7 @@ const EXPR_RULES: { expr: Expression; re: RegExp }[] = [
   { expr: 'sad', re: /triste|pleur|larme|chagrin|desole|malheureu|adieu/ },
   { expr: 'tired', re: /fatigu|sommeil|dor[tm]|endormi|baille|epuise/ },
   { expr: 'thinking', re: /pense|pensant|reflechi|idee|se demande|hmm|\.\.\./ },
-  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|enchantee?|(bague|cadeau|fleur|bouquet)s? pour toi|\bjoie\b|joyeu|magnifique|merveill|adore/ },
+  { expr: 'joy', re: /content|heureu|sourit|souri|\brit\b|rire|genial|super|enfin|merci|bravo|youpi|hourra|\bsalut\b|enchantee?|(bague|cadeau|fleur|bouquet)s? pour toi|\bjoie\b|joyeu|magnifique|merveill|adore/ },
   { expr: 'disgusted', re: /degoût|degout|beurk|dégout|ecœuré|rebut|nauseabond/ },
   { expr: 'proud', re: /fier|fierte|orgueilleux|vainqueur|triomphe/ },
   { expr: 'confused', re: /confus|perdu|comprends pas|ne comprends pas|etonnement|bizarre/ },
@@ -394,7 +394,7 @@ export function quickAnalyze(text: string, known: { name: string }[]): RawAnalys
       const here = mentioned(pf).filter((n) => fold(n) !== pense)
       const moi = /(^|\W)(je |j['\u2019])/.test(pf) ? lastChars.filter((n) => fold(n) !== pense).slice(0, 1) : lastChars
       const chars = here.length > 0 ? here : moi
-      const p = start(chars, expressionFor(pf), poseFor(pf), detectBackground(pf) ?? bg)
+      const p = start(chars, expressionFor(pf), poseFor(pf), detectBackground(pf) ?? (/coucher (de |du )?soleil/.test(pf) ? 'park' : bg))
       p.dialogues.push({ who: '', text: piece, kind: 'caption' })
       cur = p
     }

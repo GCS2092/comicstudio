@@ -13,9 +13,6 @@ export function renderExtra(id: string, w: number, h: number, mode: RenderMode):
   const windows = (sky: string) => many(4, (i) => r(0.06 + i * 0.235, 0.1, 0.18, 0.35, sky))
   const chair = (x: number) =>
     r(x, 0.48, 0.03, 0.4, '#8A5A3B') + r(x, 0.68, 0.14, 0.05, '#A8743F') + r(x + 0.11, 0.73, 0.03, 0.15, '#8A5A3B')
-  const tv = (x: number) =>
-    r(x, 0.3, 0.26, 0.24, '#22222A') + r(x + 0.02, 0.33, 0.22, 0.18, '#6FB7D6') + r(x + 0.11, 0.54, 0.04, 0.05, '#22222A') +
-    r(x - 0.01, 0.59, 0.28, 0.2, '#8A6A48')
   const stars = () => many(14, (i) => o(((i * 37) % 97) / 100, ((i * 23) % 35) / 100, 0.008, '#FFFFFF')) + o(0.85, 0.14, 0.08, '#F5EFC0')
   const nightstand = (x: number) =>
     r(x, 0.55, 0.12, 0.08, '#8A5A3B') + r(x + 0.01, 0.52, 0.04, 0.05, '#7A4A2B') + r(x + 0.02, 0.45, 0.06, 0.04, '#F5D97A')
@@ -30,16 +27,6 @@ export function renderExtra(id: string, w: number, h: number, mode: RenderMode):
       r(bx + 0.02, 0.67, 0.36, 0.08, '#A67C52')
     )
   }
-  const sofa = (x: number) =>
-    r(x, 0.45, 0.5, 0.25, '#C9635B') +
-    r(x, 0.35, 0.5, 0.12, '#B4524C') +
-    r(x + 0.05, 0.47, 0.4, 0.03, '#D97A6E') +
-    r(x + 0.42, 0.35, 0.08, 0.35, '#C9635B')
-  const coffeetable = (x: number) =>
-    r(x, 0.62, 0.25, 0.06, '#8A5A3B') + r(x + 0.02, 0.58, 0.04, 0.08, '#7A4A2B')
-  const carpet = (x: number, y: number, w: number, h: number) =>
-    r(x, y, w, h, '#A67C52')
-
   switch (id) {
     case 'bathroom':
       return room('#D6ECF0', '#B9C9CE') + many(9, (i) => r(i / 9, 0.5, 1 / 9, 0.14, i % 2 ? '#A9D3DC' : '#C4E3E9')) + r(0.06, 0.12, 0.2, 0.34, '#E8F6FF') + r(0.07, 0.64, 0.18, 0.06, '#FFFFFF') + r(0.14, 0.7, 0.04, 0.14, '#FFFFFF') + r(0.8, 0.3, 0.12, 0.26, '#E86A4A')
@@ -72,12 +59,10 @@ export function renderExtra(id: string, w: number, h: number, mode: RenderMode):
     case 'living':
       return (
         room('#E9DCCB', '#A67C52') +
-        carpet(0.1, 0.5, 0.8, 0.25) +
-        r(0.4, 0.1, 0.24, 0.2, '#9CC7E0') +
-        tv(0.03) +
-        sofa(0.1) +
-        coffeetable(0.2) +
-        r(0.28, 0.61, 0.1, 0.05, '#6FB7D6')
+        r(0.68, 0.2, 0.22, 0.26, '#BFD8F0') + r(0.785, 0.2, 0.01, 0.26, '#8A5A3B') +
+        r(0.1, 0.24, 0.16, 0.18, '#FFFFFF') + r(0.12, 0.27, 0.12, 0.12, '#E0B22E') +
+        r(0.14, 0.52, 0.72, 0.24, '#C9635B') + r(0.14, 0.72, 0.72, 0.12, '#D97A6E') +
+        r(0.08, 0.62, 0.08, 0.24, '#B4524C') + r(0.84, 0.62, 0.08, 0.24, '#B4524C')
       )
     case 'classroom':
       return (
