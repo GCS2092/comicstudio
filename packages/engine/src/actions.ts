@@ -51,7 +51,7 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
     out += ici(box(-95, -112, 190, 160, '#BFE3F5') + box(-102, -120, 204, 11, '#8C8C94'))
   }
   if (/\bchant(e|es|ent)\b|la la/.test(t)) {
-    out += ici([[-80, -200, '&#9834;'], [75, -215, '&#9835;'], [95, -150, '&#9834;']].map(([nx, ny, note]) => `<text x="${nx}" y="${ny}" font-size="46" text-anchor="middle" fill="${c('#7B61C9')}">${note}</text>`).join(''))
+    out += ici(note(-80, -200, 46, c('#7B61C9')) + note(75, -215, 46, c('#7B61C9')) + note(95, -150, 46, c('#7B61C9')))
   }
   if (enVoiture(t)) {
     out += '<path d="M' + (x - h * 0.13) + ' ' + h * 0.74 + ' L' + (x + h * 0.12) + ' ' + h + '" stroke="' + c('#22222A') + '" stroke-width="' + h * 0.035 + '"/>'
@@ -71,7 +71,7 @@ export function renderActions(panel: Panel, characters: Character[], w: number, 
   }
   if (/musique|radio|chanson/.test(t)) {
     out += box(w * 0.74, h * 0.76, w * 0.2, h * 0.14, '#33333B') + rond(w * 0.78, h * 0.83, h * 0.035, '#8C8C94')
-    out += [[0.66, 0.66], [0.8, 0.62], [0.9, 0.7]].map(([a, b]) => '<text x="' + w * a + '" y="' + h * b + '" font-size="' + h * 0.13 + '" fill="' + c('#7B61C9') + '">&#9835;</text>').join('')
+    out += [[0.66, 0.66], [0.8, 0.62], [0.9, 0.7]].map(([a, b]) => note(w * a, h * b, h * 0.13, c('#7B61C9'))).join('')
   }
   const nu = (v: string) => v.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '')
   const absent = characters.find((p) => p.id !== ch.id && new RegExp('(pens|revoi|rev)\\w* (a |de )?' + nu(p.name) + '\\b').test(t))
@@ -130,4 +130,9 @@ function paysage(w: number, h: number, c: (col: string) => string) {
   for (let i = 0; i < 6; i++) s += r(0.07 + i * 0.16, 0.625, 0.07, 0.012, '#FFFFFF')
   for (const x of [0.09, 0.29, 0.73, 0.9]) s += r(x - 0.008, 0.45, 0.016, 0.11, '#8A5A3B') + '<circle cx="' + w * x + '" cy="' + h * 0.43 + '" r="' + h * 0.065 + '" fill="' + c('#4F8A4B') + '"/>'
   return s + r(0.36, 0.56, 0.28, 0.44, '#3A4157', 30)
+}
+
+function note(x: number, y: number, k: number, col: string) {
+  return '<g transform="translate(' + x + ' ' + y + ') scale(' + k / 46 + ')" fill="' + col + '" stroke="' + col + '" stroke-width="4">' +
+    '<ellipse cx="-9" cy="0" rx="7" ry="5"/><ellipse cx="15" cy="-5" rx="7" ry="5"/><path d="M-3 0 V-30 L21 -35 V-5" fill="none"/></g>'
 }

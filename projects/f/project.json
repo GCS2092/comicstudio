@@ -31,7 +31,6 @@
       },
       "blush": true,
       "accessories": [
-        "watch",
         "boots"
       ],
       "outfits": {
@@ -284,13 +283,14 @@
             {
               "id": "leo",
               "pose": "lie_down",
-              "expression": "sad",
+              "expression": "thinking",
               "outfit": "default",
-              "x": 0.5,
+              "x": 0.19,
               "flip": false,
               "scale": 1,
               "rotation": 0,
-              "zIndex": 0
+              "zIndex": 0,
+              "accessories": []
             }
           ],
           "dialogues": [
