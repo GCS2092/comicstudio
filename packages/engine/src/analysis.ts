@@ -1,3 +1,4 @@
+import { objetsAmbiance } from './ambiances'
 import { ACCESSORIES, BACKGROUNDS, BUBBLE_KINDS, EXPRESSIONS, HAIR_STYLES, POSES, SHOTS } from './schema'
 import type { Background, BubbleKind, Character, Expression, Layout, Page, Panel, Pose, Shot } from './schema'
 
@@ -432,6 +433,22 @@ function makeCharacter(id: string, name: string, index: number): Character {
   }
 }
 
+function separerDecors(p: RawPanel): RawPanel[] {
+  const groupes: NonNullable<RawPanel['dialogues']>[] = [[]]
+  let lieu = ''
+  for (const d of p.dialogues ?? []) {
+    const recit = d.kind === 'caption'
+    const phrases = recit ? String(d.text ?? '').split(/(?<=[.!?\u2026])\s+/) : [d.text]
+    for (const text of phrases) {
+      const cle = recit ? objetsAmbiance(String(text ?? '')).sort().join() : ''
+      if (cle && lieu && cle !== lieu) groupes.push([])
+      if (cle) lieu = cle
+      groupes[groupes.length - 1]!.push({ ...d, text })
+    }
+  }
+  return groupes.length === 1 ? [p] : groupes.map((dialogues) => ({ ...p, dialogues }))
+}
+
 export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): NormalizeResult {
   const warnings: string[] = []
   const all: Character[] = [...known]
@@ -468,7 +485,7 @@ export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): Normali
   const panelAccessories: Map<string, Accessory[]> = new Map()
 
   let meteo: Weather | undefined
-  for (const rp of raw.panels ?? []) {
+  for (const rp of (raw.panels ?? []).flatMap(separerDecors)) {
     const ids: { id: string; pose: Pose; expression: Expression }[] = []
     for (const rc of rp.characters ?? []) {
       const id = resolve(String(rc?.name ?? ''))
@@ -574,12 +591,13 @@ export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): Normali
       ])].filter((a): a is Accessory => TEMPORAIRES.includes(a))
       return liste.length > 0 ? liste : undefined
     }
+    const allonge = scene.props.includes('sofa') && /\b(allonge|couche)e?s?\b/.test(fold(dialogues.map((d) => d.text).join(' ')))
     const groups: D[][] = dialogues.length > 0 ? chunkArray(dialogues, 3) : [[]]
     groups.forEach((g, gi) => {
       panels.push({
         shot: gi === 0 ? shot : 'medium',
-        background,
-        characters: characters.map((c) => ({ ...c, accessories: tenus(c.id, g) })),
+        background: allonge ? 'plain' : background,
+        characters: characters.map((c) => ({ ...c, pose: allonge && c.id === characters[0]?.id ? 'lie_down' : c.pose === 'stand' && (scene.props.includes('sofa') || scene.props.includes('chair')) ? 'sit' : c.pose, accessories: tenus(c.id, g) })),
         dialogues: g,
         weather: meteo,
         props: scene.props,
@@ -587,6 +605,17 @@ export function normalizeAnalysis(raw: RawAnalysis, known: Character[]): Normali
       })
     })
   }
+
+  const reactions: Partial<Record<Expression, Expression>> = { joy: 'joy', in_love: 'in_love', sad: 'worried', guilty: 'worried', anger: 'worried', disappointed: 'sad' }
+  panels.forEach((p, i) => {
+    if (p.characters.length !== 2 || !p.dialogues.some((d) => d.who)) return
+    p.characters.forEach((moi, k) => {
+      const autre = p.characters[1 - k]!
+      if (moi.expression !== 'neutral') return
+      const fache = panels[i - 1]?.characters.find((c) => c.id === moi.id)?.expression === 'anger'
+      moi.expression = fache ? 'disappointed' : (reactions[autre.expression] ?? 'neutral')
+    })
+  })
 
   if (panels.length === 0) warnings.push('Aucune case n\u2019a pu \u00eatre produite \u00e0 partir de ce texte.')
   return { newCharacters, panels, warnings }

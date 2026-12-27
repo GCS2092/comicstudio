@@ -7,14 +7,14 @@ import { ENGINE_VERSION, ProjectSchema, createEmptyProject } from '@comicstudio/
 import type { RenderMode } from '@comicstudio/engine'
 import { analyzeStory, listOllamaModels } from './analyze'
 import { exportProject } from './export'
-import { ensureSeed, isSlug, listProjects, readProjectText, uniqueSlug, writeProject } from './storage'
+import { ensureSeed, isSlug, listProjects, readProjectText, uniqueSlug, writeProject, listBackups, restoreBackup } from './storage'
 
 const app = new Hono()
 
 app.get('/api/health', async (c) => {
   let ollama = 'arrete'
   try {
-    const r = await fetch('http://localhost:11434', { signal: AbortSignal.timeout(1500) })
+    const r = await fetch('http://127.0.0.1:11434', { signal: AbortSignal.timeout(1500) })
     ollama = r.ok ? 'actif' : 'erreur'
   } catch {
     ollama = 'arrete'
@@ -120,6 +120,24 @@ app.delete('/api/projects/:slug', async (c) => {
   await mkdir(trash, { recursive: true })
   await rename(new URL('../../../projects/' + slug, import.meta.url), new URL(slug + '-' + Date.now(), trash))
   return c.json({ ok: true })
+})
+
+app.get('/api/projects/:slug/backups', async (c) => {
+  const slug = c.req.param('slug')
+  if (!isSlug(slug)) return c.json({ error: 'Nom invalide' }, 400)
+  return c.json(await listBackups(slug))
+})
+
+app.post('/api/projects/:slug/backups/:id/restore', async (c) => {
+  const slug = c.req.param('slug')
+  if (!isSlug(slug)) return c.json({ error: 'Nom invalide' }, 400)
+  if (!(await restoreBackup(slug, c.req.param('id')))) return c.json({ error: 'Sauvegarde introuvable ou invalide' }, 404)
+  return c.json({ ok: true })
+})
+
+app.onError((e, c) => {
+  console.error(e)
+  return c.json({ error: 'Erreur interne du serveur' }, 500)
 })
 
 serve({ fetch: app.fetch, port: 3001, hostname: '127.0.0.1' }, (info) => {

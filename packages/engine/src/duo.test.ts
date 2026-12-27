@@ -11,9 +11,9 @@ test('baiser a la gare', () => {
   if (p) expect(renderPanel(p, r.newCharacters, 400, 500, 'color', 'a')).not.toMatch(/undefined|NaN/)
 })
 
-test('seul celui qui parle prend l\u2019\u00e9motion', () => {
+test('l autre reagit a l\u2019\u00e9motion', () => {
   const persos = analyser('L\u00e9o : Je suis triste.\nMia : Ah.').panels[0]?.characters
-  expect(persos?.map((c) => c.expression)).toEqual(['sad', 'neutral'])
+  expect(persos?.map((c) => c.expression)).toEqual(['sad', 'worried'])
 })
 
 test('cadeau ne fait pas nager', () => {

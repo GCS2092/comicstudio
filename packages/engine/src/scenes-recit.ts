@@ -7,6 +7,8 @@ const FENETRE = /en bas de l.immeuble|\d+ ?(e|eme) etage|en bas de chez|sous (sa
 const PORTE = /(sonne|frappe|toque) (a (la|sa) porte|chez)|ouvre (la |sa )?porte|qui sonne/
 
 export function sceneRecit(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode): string | null {
+  if (panel.background === 'restaurant') return table(panel, characters, w, h, mode)
+  if (estDispute(panel) && characters.length > 1) return dispute(panel, characters, w, h, mode)
   const t = nu(panel.dialogues.map((d) => d.text).join(' '))
   const porte = PORTE.test(t)
   if (!porte && !FENETRE.test(t)) return null
@@ -108,4 +110,68 @@ export function sceneRecit(panel: Panel, characters: Character[], w: number, h: 
   s += r(0.675, 0.59, 0.32, 0.15, '#FFFFFF') + r(0.69, 0.6, 0.29, 0.13, '#22222A') + r(0.705, 0.615, 0.26, 0.055, '#FFFFFF')
   s += texte(0.835, 0.652, 'Je suis en bas…', 0.031, INK) + texte(0.835, 0.71, 'Envoyer ?', 0.031, '#7FB2E5')
   return '<rect width="' + w + '" height="' + (h + haut) + '" fill="' + c('#1F2A4A') + '"/><g transform="translate(0 ' + haut + ')">' + s + '</g>'
+}
+
+function table(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode): string {
+  const c = (col: string) => tone(col, mode)
+  const r = (x: number, y: number, ww: number, hh: number, col: string) =>
+    '<rect x="' + x * w + '" y="' + y * h + '" width="' + ww * w + '" height="' + hh * h + '" rx="6" fill="' + c(col) + '" stroke="' + c(INK) + '" stroke-width="3"/>'
+  const rond = (x: number, y: number, rad: number, col: string, op = 1) =>
+    '<circle cx="' + x * w + '" cy="' + y * h + '" r="' + rad * h + '" fill="' + c(col) + '" opacity="' + op + '"/>'
+  const k = Math.min((h * 0.8) / 250, w / 370)
+  let s = r(0, 0, 1, 1, '#8E4B45')
+  for (const x of [0.1, 0.5, 0.9]) s += rond(x, 0.3, 0.09, '#F5D97A', 0.25) + rond(x, 0.3, 0.04, '#F5D97A')
+  for (const x of panel.characters.length > 1 ? panel.characters.map((p) => p.x) : [0.3, 0.7]) s += r(x - 0.11, 0.55, 0.22, 0.45, '#7A4A2B')
+  for (const p of panel.characters) {
+    const ch = characters.find((x) => x.id === p.id)
+    if (!ch) continue
+    const perso = { ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(p.accessories ?? [])])] }
+    const x = panel.characters.length > 1 ? p.x : 0.3
+    s += '<g transform="translate(' + x * w + ' ' + 1.02 * h + ') scale(' + k + ')">' + renderCharacter(perso, { pose: 'stand', expression: p.expression, outfit: p.outfit }, mode) + '</g>'
+  }
+  s += r(0.08, 0.87, 0.84, 0.16, '#FFFFFF') + r(0.2, 0.89, 0.14, 0.025, '#BFE3F5') + r(0.66, 0.89, 0.14, 0.025, '#BFE3F5')
+  return s + r(0.492, 0.76, 0.016, 0.11, '#FFF3E0') + rond(0.5, 0.73, 0.07, '#FFB627', 0.3) + rond(0.5, 0.73, 0.025, '#FFB627')
+}
+
+export function estDispute(panel: Panel): boolean {
+  const t = nu(panel.dialogues.map((d) => d.text).join(' '))
+  const a = (e: Expression) => panel.characters.some((p) => p.expression === e)
+  return a('anger') || /se disputent|dispute entre/.test(t) || (a('disappointed') && /desole|pardon/.test(t))
+}
+
+function dispute(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode): string {
+  const c = (col: string) => tone(col, mode)
+  const trait = 'stroke="' + c(INK) + '" stroke-width="3"'
+  const bloc = (x: number, y: number, ww: number, hh: number, col: string) =>
+    '<rect x="' + x + '" y="' + y + '" width="' + ww + '" height="' + hh + '" rx="8" fill="' + c(col) + '" ' + trait + '/>'
+  const ici = panel.characters.flatMap((p) => {
+    const ch = characters.find((x) => x.id === p.id)
+    return ch ? [{ p, ch, x: p.x }] : []
+  })
+  if (ici.length === 1) {
+    const autre = characters.find((x) => x.id !== ici[0]!.ch.id)!
+    ici.push({ p: { ...ici[0]!.p, id: autre.id, expression: 'sad', outfit: Object.keys(autre.outfits)[0]! }, ch: autre, x: 0.85 })
+  }
+  const dos = ici.find((v) => v.p.expression === 'disappointed') ?? ici.find((v) => v.p.expression !== 'anger') ?? ici[1]!
+  const k = Math.min((h * 0.7) / 230, w / 330)
+
+  let s = bloc(0, 0, w, h, '#8F879E') + bloc(0, h * 0.8, w, h * 0.2, '#5E4A3E')
+  s += bloc(w * 0.04, h * 0.3, w * 0.16, h * 0.28, '#2C3357')
+  for (let i = 0; i < 7; i++) s += '<path d="M' + w * (0.06 + i * 0.019) + ' ' + h * (0.33 + (i % 3) * 0.06) + ' l-5 ' + h * 0.05 + '" stroke="' + c('#8FB3D9') + '" stroke-width="2"/>'
+  s += '<path d="M' + w * 0.52 + ' ' + h * 0.3 + ' l' + -w * 0.035 + ' ' + h * 0.17 + ' l' + w * 0.05 + ' ' + h * 0.1 + ' l' + -w * 0.045 + ' ' + h * 0.2 + ' l' + w * 0.03 + ' ' + h * 0.23 + '" fill="none" stroke="' + c('#3A2A40') + '" stroke-width="6" stroke-linejoin="round"/>'
+
+  for (const v of ici) {
+    const tenue = v.ch.outfits[v.p.outfit] ?? v.ch.outfits[Object.keys(v.ch.outfits)[0]!]!
+    const dessin = v === dos
+      ? bloc(-24, -62, 18, 62, tenue.bottom) + bloc(6, -62, 18, 62, tenue.bottom) + bloc(-52, -136, 18, 70, tenue.top) + bloc(34, -136, 18, 70, tenue.top) + bloc(-36, -142, 72, 88, tenue.top) +
+        '<ellipse cx="0" cy="-168" rx="38" ry="36" fill="' + c(v.ch.hair.color) + '" ' + trait + '/>' + (v.ch.hair.style === 'long' ? bloc(-40, -172, 80, 70, v.ch.hair.color) : '')
+      : renderCharacter(v.ch, { pose: v.p.expression === 'anger' ? 'cross_arms' : 'reach', expression: v.p.expression, outfit: v.p.outfit }, mode)
+    s += '<g transform="translate(' + v.x * w + ' ' + h * 0.95 + ') scale(' + k + ')">' + dessin + '</g>'
+  }
+
+  if (/ecri|message|appel|repond/.test(nu(panel.dialogues.map((d) => d.text).join(' ')))) {
+    s += bloc(w * 0.03, h * 0.66, w * 0.2, h * 0.14, '#22222A') +
+      '<text x="' + w * 0.13 + '" y="' + h * 0.745 + '" text-anchor="middle" font-family="sans-serif" font-size="' + Math.min(h * 0.045, w * 0.024) + '" fill="' + c('#FFFFFF') + '">Aucun message</text>'
+  }
+  return s
 }

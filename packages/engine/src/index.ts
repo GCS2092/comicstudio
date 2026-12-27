@@ -21,3 +21,4 @@ export {
   splitText,
 } from './analysis'
 export type { NormalizeResult, RawAnalysis, RawPanel } from './analysis'
+export * from './ambiances'

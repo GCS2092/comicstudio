@@ -17,7 +17,7 @@ export const LAYOUT_CAPACITY: Record<(typeof LAYOUTS)[number], number> = {
 }
 
 export const WEATHER = ['sunny', 'hot', 'cold', 'rain', 'snow', 'storm', 'wind'] as const
-export const PROPS = ['buildings', 'houses', 'traffic_light', 'taxi', 'car', 'streetlight', 'tree', 'bench', 'chair', 'table', 'bed', 'sofa', 'crosswalk', 'shops', 'sign', 'bus', 'sunset', 'candles', 'station'] as const
+export const PROPS = ['buildings', 'houses', 'traffic_light', 'taxi', 'car', 'streetlight', 'tree', 'bench', 'chair', 'table', 'bed', 'sofa', 'crosswalk', 'shops', 'sign', 'bus', 'sunset', 'candles', 'station', 'lamp', 'tv', 'plant', 'bookshelf', 'clock'] as const
 export type Weather = (typeof WEATHER)[number]
 export type Prop = (typeof PROPS)[number]
 

@@ -1,4 +1,6 @@
-import { sceneRecit } from './scenes-recit'
+import { renderPosture } from './postures'
+import { renderAllonge } from './allonge'
+import { estDispute, sceneRecit } from './scenes-recit'
 import type { Character, Panel, RenderMode, Shot } from './schema'
 import { clamp, n, r3 } from './color'
 import { renderBackground } from './background'
@@ -31,10 +33,11 @@ interface Box {
 export function renderPanel(panel: Panel, characters: Character[], w: number, h: number, mode: RenderMode, id: string): string {
   const tient = panel.characters.some((pc) => (pc.accessories?.length ?? 0) > 0)
   panel = sansPense(panel, characters)
-  const cam = panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[planAction(panel) ?? panel.shot]
+  const canape = panel.background === 'plain' && panel.characters.length === 1 && panel.characters[0]?.pose === 'lie_down' && (panel.props?.includes('sofa') ?? false)
+  const cam = canape ? CAM.wide : panel.interaction && panel.characters.length > 1 ? CAM.wide : tient && panel.shot === 'medium' ? { ...CAM.medium, bottomLocal: -30 } : CAM[planAction(panel) ?? panel.shot]
   const hauteur = ((cam.bf - cam.tf) * h) / (cam.bottomLocal + 220)
   const nb = panel.characters.length
-  const s = nb > 1 ? Math.min(hauteur, w / (nb * 185)) : hauteur
+  const s = cam === CAM.wide && panel.props?.length ? Math.min(hauteur, w / Math.max(nb * 185, 500)) : nb > 1 ? Math.min(hauteur, w / (nb * 185)) : hauteur
   const feetY = s < hauteur ? h * 0.93 : cam.bf * h - cam.bottomLocal * s
 
   const placed = panel.characters
@@ -46,14 +49,14 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
       const scale = (pc.scale ?? 1) * s
       const rotation = lien?.rotation ?? pc.rotation ?? 0
       const svg =
-        `<g transform="translate(${n(cx)} ${n(feetY)}) rotate(${rotation}) scale(${r3(!lien && pc.flip ? -scale : scale)} ${r3(scale)})">` +
-        renderCharacter({ ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(pc.accessories ?? [])])] }, { pose: pc.pose, expression: lien?.expression ?? pc.expression, outfit: pc.outfit, bras: lien?.bras ?? brasAction(panel) }, mode) +
+        `<g transform="translate(${n(canape ? cx + 111 * scale : cx)} ${n(canape ? feetY - 92 * s : feetY)}) rotate(${canape ? -90 : rotation}) scale(${r3(!lien && pc.flip ? -scale : scale)} ${r3(scale)})">` +
+        renderCharacter({ ...ch, accessories: [...new Set([...(ch.accessories ?? []), ...(pc.accessories ?? [])])] }, { pose: canape ? 'stand' : pc.pose, expression: lien?.expression ?? pc.expression, outfit: pc.outfit, bras: lien?.bras ?? brasAction(panel) }, mode) +
         '</g>'
-      return { id: pc.id, cx, svg, zIndex: pc.zIndex ?? 0 }
+      return { id: pc.id, cx, svg: canape ? renderAllonge(panel, ch, pc, w, feetY, s, mode) : svg, zIndex: pc.zIndex ?? 0 }
     })
     .sort((a, b) => a.zIndex - b.zIndex)
 
-  const speciale = sceneRecit(panel, characters, w, h, mode)
+  const speciale = renderPosture(panel, characters, w, h, mode) ?? (canape ? null : sceneRecit(panel, characters, w, h, mode))
   const boxes: Box[] = []
   const bubbles = panel.dialogues.filter((d) => d.text.trim() !== '').map((d) => {
     const isCap = d.kind === 'caption'
@@ -69,7 +72,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
       y = hit.y + hit.h + 8
     }
     boxes.push({ x, y, w: m.w, h: m.h })
-    const tail = spk && !isCap && !speciale ? { x: spk.cx, y: Math.max(feetY - 222 * s - 2, y + m.h + 8) } : null
+    const tail = spk && !isCap && (!speciale || panel.background === 'restaurant' || estDispute(panel)) ? { x: spk.cx, y: Math.max(feetY - 222 * s - 2, y + m.h + 8) } : null
     return drawBubble({ x, y, w: m.w, h: m.h }, m, d.kind, tail, mode)
   })
 
@@ -77,7 +80,7 @@ export function renderPanel(panel: Panel, characters: Character[], w: number, h:
     `<clipPath id="${id}"><rect width="${n(w)}" height="${n(h)}"/></clipPath>` +
     `<g clip-path="url(#${id})">` +
     (speciale ?? (renderBackground(panel.background, w, h, mode) + renderSceneBack(panel, w, h, feetY, s, mode) +
-    renderFond(panel, w, h, mode) + (auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + renderActions(panel, characters, w, h, feetY, s, mode) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode))) +
+    renderFond(panel, w, h, mode) + (!canape && auLit(panel) ? '' : placed.map((p) => p.svg).join('')) + (canape ? '' : renderActions(panel, characters, w, h, feetY, s, mode)) + renderSceneFront(panel, w, h, feetY, s, mode) + coeurBaiser(panel, w, feetY, s, mode))) +
     bubbles.join('') +
     '</g>'
   )

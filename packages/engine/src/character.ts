@@ -270,11 +270,11 @@ export function renderCharacter(ch: Character, st: CharacterState, mode: RenderM
   } else if (ch.hair.style === 'pigtails') {
     out.push(`<ellipse cx="-48" cy="-140" rx="15" ry="30" fill="${hair}" ${sw}/><ellipse cx="48" cy="-140" rx="15" ry="30" fill="${hair}" ${sw}/>`)
   } else if (ch.hair.style === 'bun') {
-    out.push(`<circle cx="0" cy="-210" rx="18" fill="${hair}" ${sw}/>`)
+    out.push(`<circle cx="0" cy="-222" r="18" fill="${hair}" ${sw}/>`)
   } else if (ch.hair.style === 'mohawk') {
     out.push(`<path d="M-8 -200 L-12 -160 L8 -160 L12 -200 Z" fill="${hair}" ${sw}/>`)
   } else if (ch.hair.style === 'afro') {
-    out.push(`<circle cx="0" cy="-175" rx="50" ry="45" fill="${hair}" ${sw}/>`)
+    out.push(`<ellipse cx="0" cy="-180" rx="62" ry="56" fill="${hair}" ${sw}/>`)
   } else if (ch.hair.style === 'spiky') {
     out.push(`<path d="M-30 -200 L-20 -160 L-10 -195 L0 -160 L10 -195 L20 -160 L30 -200" fill="${hair}" ${sw} stroke-linejoin="round"/>`)
   } else if (ch.hair.style === 'braids') {

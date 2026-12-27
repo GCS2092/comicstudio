@@ -1,7 +1,8 @@
 import { copyFile, mkdir, readdir, readFile, rename, stat, unlink, writeFile } from 'node:fs/promises'
 import { dirname, join, resolve } from 'node:path'
+import { randomUUID } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
-import { SAMPLE_PROJECT } from '@comicstudio/engine'
+import { ProjectSchema, SAMPLE_PROJECT } from '@comicstudio/engine'
 import type { Project } from '@comicstudio/engine'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../../..')
@@ -65,7 +66,7 @@ export async function writeProject(slug: string, project: Project): Promise<void
     exists = false
   }
   if (exists) await backup(dir, target)
-  const tmp = target + '.tmp'
+  const tmp = target + '.' + randomUUID() + '.tmp'
   await writeFile(tmp, JSON.stringify(project, null, 2), 'utf8')
   await rename(tmp, target)
 }
@@ -89,4 +90,32 @@ export async function uniqueSlug(title: string): Promise<string> {
 export async function ensureSeed(): Promise<void> {
   const list = await listProjects()
   if (list.length === 0) await writeProject('exemple', SAMPLE_PROJECT)
+}
+export async function listBackups(slug: string): Promise<{ id: string; date: string }[]> {
+  try {
+    const names = await readdir(join(projectsDir, slug, 'backups'))
+    return names
+      .filter((f) => /^\d+\.json$/.test(f))
+      .sort()
+      .reverse()
+      .map((f) => ({ id: f.slice(0, -5), date: new Date(Number(f.slice(0, -5))).toISOString() }))
+  } catch {
+    return []
+  }
+}
+
+export async function restoreBackup(slug: string, id: string): Promise<boolean> {
+  if (!/^\d+$/.test(id)) return false
+  const bdir = join(projectsDir, slug, 'backups')
+  let project: Project
+  try {
+    const parsed = ProjectSchema.safeParse(JSON.parse(await readFile(join(bdir, id + '.json'), 'utf8')))
+    if (!parsed.success) return false
+    project = parsed.data
+  } catch {
+    return false
+  }
+  await copyFile(projectFile(slug), join(bdir, Date.now() + '.json'))
+  await writeProject(slug, project)
+  return true
 }

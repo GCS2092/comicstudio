@@ -96,7 +96,7 @@ export function sansPense(panel: Panel, characters: Character[]): Panel {
   const autre = characters.find((p) => p.id !== pense?.id)
   const premier = panel.characters[0]
   if (!pense || !autre) return panel
-  const passager = panel.characters.find((p) => p.id !== pense.id) ?? { pose: 'stand' as const, expression: 'sad' as const, scale: 1, rotation: 0, zIndex: 0, ...premier, id: autre.id, outfit: Object.keys(autre.outfits)[0]! }
+  const passager = panel.characters.find((p) => p.id !== pense.id) ?? { pose: 'stand' as const, expression: 'sad' as const, scale: 1, rotation: 0, zIndex: 0, ...(premier as Partial<typeof premier> | undefined), id: autre.id, outfit: Object.keys(autre.outfits)[0]! }
   return { ...panel, interaction: undefined, characters: [{ ...passager, x: 0.5, flip: false }] }
 }
 

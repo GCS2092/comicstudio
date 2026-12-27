@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
-import { normalizeAnalysis, paginate, quickAnalyze, renderPage } from '@comicstudio/engine'
+import { normalizeAnalysis, paginate, quickAnalyze, renderPage, completer, AMBIANCES } from '@comicstudio/engine'
 import type { RawAnalysis } from '@comicstudio/engine'
 import { analyzeStream, listModels } from '../api'
 import type { OllamaModel } from '../api'
@@ -100,6 +100,11 @@ export function WriteView() {
   }, [])
 
   if (!project) return null
+  const suggestions = completer(project.script)
+  const ecrire = (texte: string) =>
+    commit('script', (d) => {
+      d.script = texte
+    })
   const extracts = Math.max(1, Math.ceil(project.script.length / 450))
 
   const run = async () => {
@@ -140,7 +145,7 @@ export function WriteView() {
         raw = out.raw
       }
       const res = normalizeAnalysis(raw, p.characters)
-      const pages = paginate(res.panels)
+      const pages = paginate(res.panels.map((c) => ({ ...c, shot: 'wide' as const })))
       if (pages.length === 0) throw new Error("Rien n'a pu être généré à partir de ce texte.")
       const start = applyGenerated(res.newCharacters, pages, replace)
       setWarnings((w) => [...w, ...res.warnings])
@@ -167,12 +172,33 @@ export function WriteView() {
           className={input + ' min-h-0 flex-1 resize-none p-3 text-base leading-relaxed'}
           placeholder={PLACEHOLDER}
           value={project.script}
+          onKeyDown={(e) => {
+            const premiere = suggestions[0]
+            if (e.key === 'Tab' && !e.shiftKey && premiere && e.currentTarget.selectionStart === project.script.length) {
+              e.preventDefault()
+              ecrire(premiere.texte)
+            }
+          }}
           onChange={(e) =>
             commit('script', (d) => {
               d.script = e.target.value
             })
           }
         />
+        <div className="mt-2 flex flex-wrap items-center gap-2 text-sm">
+          {suggestions.map((s, i) => (
+            <button key={s.phrase} className={btn} onClick={() => ecrire(s.texte)}>
+              {s.phrase}
+              {i === 0 ? ' (Tab)' : ''}
+            </button>
+          ))}
+          <select className={input + ' w-auto'} value="" onChange={(e) => ecrire((project.script.trimEnd() + '\n' + e.target.value).trimStart())}>
+            <option value="">Idées de scènes...</option>
+            {AMBIANCES.map((a) => (
+              <option key={a.phrase} value={a.phrase}>{a.phrase}</option>
+            ))}
+          </select>
+        </div>
         <p className="mt-2 text-xs text-gray-500">{project.script.length} caractères, enregistrés automatiquement.</p>
       </main>
 
