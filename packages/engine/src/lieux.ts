@@ -1,7 +1,7 @@
 import { INK, tone } from './color'
 import type { RenderMode } from './schema'
 
-export type Lieu = 'chambre' | 'cuisine' | 'salon' | 'bureau' | 'terrasse' | 'parc'
+export type Lieu = 'chambre' | 'cuisine' | 'salon' | 'bureau' | 'terrasse' | 'parc' | 'rue' | 'plage' | 'foret'
 export type Moment = 'matin' | 'jour' | 'nuit'
 
 export function choisirLieu(t: string, decor: string, action: string): Lieu {
@@ -10,8 +10,11 @@ export function choisirLieu(t: string, decor: string, action: string): Lieu {
   if (/\bsalon\b/.test(t)) return 'salon'
   if (/\bbureau\b|\bclasse\b|bibliotheque/.test(t)) return 'bureau'
   if (/terrasse|au cafe\b/.test(t)) return 'terrasse'
-  if (/\bparc\b|jardin|dehors|\brue\b|plage|foret/.test(t)) return 'parc'
-  const connus: Record<string, Lieu> = { kitchen: 'cuisine', bedroom: 'chambre', living: 'salon', office: 'bureau', classroom: 'bureau', park: 'parc' }
+  if (/\bplage\b|bord de mer|a la mer/.test(t)) return 'plage'
+  if (/\bforet\b|les bois/.test(t)) return 'foret'
+  if (/\brue\b|trottoir|en ville/.test(t)) return 'rue'
+  if (/\bparc\b|jardin|dehors/.test(t)) return 'parc'
+  const connus: Record<string, Lieu> = { kitchen: 'cuisine', bedroom: 'chambre', living: 'salon', office: 'bureau', classroom: 'bureau', park: 'parc', street: 'rue', street_night: 'rue', beach: 'plage', forest: 'foret', forest_night: 'foret' }
   const parAction: Record<string, Lieu> = { lit: 'chambre', pleurer: 'chambre', devoirs: 'bureau', manger: 'cuisine', courir: 'parc' }
   return connus[decor] ?? parAction[action] ?? 'salon'
 }
@@ -45,7 +48,27 @@ export function renderLieu(lieu: Lieu, moment: Moment, w: number, h: number, fee
   const interieur = (mur: string, plancher: string) => plat(0, 0, w, h, mur) + r(0, sol, w, h - sol, plancher) + r(0, sol - 10 * s, w, 10 * s, '#F5F0E6')
 
   let fond = ''
-  if (lieu === 'parc') {
+  if (lieu === 'rue') {
+    fond = plat(0, 0, w, h, ciel)
+    const couleurs = ['#C9BBA8', '#A9B8C9', '#D9A58A', '#B7C4A8', '#C2B2CF']
+    couleurs.forEach((col, i) => {
+      const lw = w / 5
+      const haut = (200 + (i % 3) * 40) * s
+      fond += r(i * lw, sol - haut, lw, haut, col)
+      for (let k = 0; k < 3; k++) for (const dx of [0.18, 0.6]) fond += r(i * lw + lw * dx, sol - haut + (22 + k * 52) * s, lw * 0.22, 28 * s, nuit ? '#FFE27A' : '#BFE3F5')
+    })
+    fond += r(0, sol, w, h - sol, '#B9B2A8') + plat(0, sol + 26 * s, w, h, '#6B6B73') + groupe(astre(120, -292) + r(-182, -230, 8, 210, '#55555F') + o(-178, -236, 14, '#FFE27A'))
+  } else if (lieu === 'plage') {
+    fond = plat(0, 0, w, h, ciel) + plat(0, sol - 70 * s, w, 70 * s, '#4C9BD9') + r(0, sol, w, h - sol, '#F2D79B')
+    for (let i = 0; i < 6; i++) fond += `<path d="M${(w * i) / 6 + 10} ${sol - (i % 2 ? 48 : 24) * s} q12 -8 24 0 t24 0" fill="none" stroke="${c('#FFFFFF')}" stroke-width="3"/>`
+    fond += groupe(astre(110, -270) + r(-176, -170, 7, 150, '#8B5A3C') + p('M-222 -160 Q-172 -222 -122 -160 Z', '#E86A4A') + o(172, -30, 16, '#F08A2A'))
+  } else if (lieu === 'foret') {
+    fond = plat(0, 0, w, h, ciel) + r(0, sol, w, h - sol, '#6E9A55')
+    const sapin = (x: number, k: number, col: string) => plat(x - 6 * k, sol - 30 * k, 12 * k, 34 * k, '#6E4630') + p(`M${x} ${sol - 200 * k} L${x + 46 * k} ${sol - 110 * k} L${x + 24 * k} ${sol - 110 * k} L${x + 56 * k} ${sol - 28 * k} L${x - 56 * k} ${sol - 28 * k} L${x - 24 * k} ${sol - 110 * k} L${x - 46 * k} ${sol - 110 * k} Z`, col)
+    for (let i = 0; i <= 8; i++) fond += sapin((w * i) / 8, s * 0.8, '#7FAE7A')
+    for (const x of [0.04, 0.16, 0.86, 0.97]) fond += sapin(w * x, s * 1.15, '#3F7A45')
+    fond += groupe(astre(100, -290))
+  } else if (lieu === 'parc') {
     fond = plat(0, 0, w, h, ciel) + p(`M0 ${sol} Q${w * 0.25} ${sol - 80 * s} ${w * 0.55} ${sol} Q${w * 0.8} ${sol - 60 * s} ${w} ${sol} Z`, '#A8CF8E') + r(0, sol, w, h - sol, '#8CBF6B')
     const arbre = (x: number) => r(x - 7, -110, 14, 90, '#8B5A3C') + o(x - 22, -122, 28, '#4F8A4B') + o(x + 22, -124, 28, '#4F8A4B') + o(x, -150, 36, '#5E9E5A')
     fond += groupe(arbre(-170) + arbre(175) + astre(110, -270))

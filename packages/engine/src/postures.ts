@@ -148,8 +148,26 @@ export function renderPosture(panel: Panel, characters: Character[], w: number, 
     if (av('scarf')) tronc += membre([[ex - 12, ey - 2], [ex + 14, ey - 2]], '#E5484D', 10) + membre([[ex + dx, ey], [ex + dx + 4, ey + 30]], '#E5484D', 8)
     if (av('bowtie')) tronc += p(`M${ex + dx} ${ey + 4} l-13 -8 v16 Z M${ex + dx} ${ey + 4} l13 -8 v16 Z`, '#C9302C')
     const montre = av('watch') ? o(pres[1][0] - (pres[1][0] - pres[0][0]) * 0.2, pres[1][1] - (pres[1][1] - pres[0][1]) * 0.2, 5, '#E8C34A') : ''
-    if (q.devant) return q.jambes.map(jambe).join('') + tronc + haut + bras(loin) + bras(pres) + montre
-    return jambe(q.jambes[0]!) + bras(loin) + jambe(q.jambes[1]!) + tronc + haut + bras(pres) + montre
+    const tenu = (liste: string[]) => liste.find((x) => av(x) && !(action === 'lire' && x === 'book') && !(action === 'manger' && x === 'cup'))
+    const objet = (nom: string | undefined, [x, y]: Pt) => {
+      if (nom === 'phone') return r(x - 5, y - 20, 13, 24, '#22222A') + r(x - 2, y - 16, 7, 14, '#8FB3D9')
+      if (nom === 'umbrella') return membre([[x, y], [x, y - 120]], '#55555F', 3) + p(`M${x - 62} ${y - 106} Q${x} ${y - 180} ${x + 62} ${y - 106} Z`, '#D9577A')
+      if (nom === 'cup') return r(x - 4, y - 16, 15, 17, '#FFFFFF')
+      if (nom === 'ring') return o(x + 3, y - 12, 6, '#E8C34A') + o(x + 3, y - 19, 3, '#BFE3F5')
+      if (nom === 'tissue') return p(`M${x - 8} ${y - 2} L${x + 14} ${y - 8} L${x + 18} ${y + 14} L${x + 2} ${y + 8} Z`, '#FFFFFF')
+      if (nom === 'photo' || nom === 'torn_photo') return r(x - 6, y - 26, 24, 28, '#FFFFFF') + r(x - 2, y - 22, 16, 16, '#BFE3F5') + (nom === 'torn_photo' ? trait(`M${x + 6} ${y - 26} l-4 9 l7 8 l-5 11`) : '')
+      if (nom === 'letter') return r(x - 14, y - 12, 30, 20, '#FFFFFF') + trait(`M${x - 14} ${y - 12} l15 11 l15 -11`)
+      if (nom === 'gift') return r(x - 13, y - 22, 28, 26, '#7B61C9') + r(x - 2, y - 22, 6, 26, '#FFD23F')
+      if (nom === 'flower') return trait(`M${x} ${y} l10 -30`) + o(x + 11, y - 34, 9, '#E86AA0') + o(x + 11, y - 34, 3, '#FFD23F')
+      if (nom === 'suitcase') return r(x - 18, y + 8, 38, 30, '#3B7DD8') + trait(`M${x - 8} ${y + 8} q8 -16 18 0`)
+      if (nom === 'handbag') return r(x - 13, y + 10, 28, 22, '#8B5A3C') + trait(`M${x - 8} ${y + 10} q8 -18 18 0`)
+      if (nom === 'book') return r(x - 12, y - 18, 24, 22, '#8B3A62')
+      return ''
+    }
+    const objets = objet(tenu(['ring', 'torn_photo', 'photo', 'tissue', 'umbrella', 'cup', 'phone']), pres[1]) + objet(tenu(['letter', 'gift', 'flower', 'suitcase', 'handbag', 'book']), loin[1])
+      + (av('camera') ? r(ex - 4, ey + 16, 26, 18, '#44444F') + o(ex + 10, ey + 25, 6, '#BFE3F5') : '') + (av('ball') ? o(q.hanche[0] + 76, -14, 14, '#F08A2A') : '')
+    if (q.devant) return q.jambes.map(jambe).join('') + tronc + haut + bras(loin) + bras(pres) + montre + objets
+    return jambe(q.jambes[0]!) + bras(loin) + jambe(q.jambes[1]!) + tronc + haut + bras(pres) + montre + objets
   }
 
   const nuage = (x: number, y: number) => {
@@ -223,7 +241,9 @@ export function renderPosture(panel: Panel, characters: Character[], w: number, 
       const dos = membre([[-34, -20], [-22, -80]], a.tenue.top, 36)
       const visage = tete(a.ch, 0, -112, 28, false)
       const bras = membre([[-20, -80], [20, -72], [20, -104]], a.tenue.top, 13) + o(20, -106, 10, a.ch.skin)
-      return dos + jambes + visage + bras + p('M34 -98 q-9 14 0 18 q9 -4 0 -18 Z', '#5BB8F0') + p('M52 -70 q-9 14 0 18 q9 -4 0 -18 Z', '#5BB8F0')
+      const porte: string[] = a.ch.accessories
+      const auSol = (porte.includes('torn_photo') || porte.includes('photo') ? r(74, -30, 28, 30, '#FFFFFF') + r(78, -26, 20, 18, '#BFE3F5') + (porte.includes('torn_photo') ? trait('M88 -30 l-5 10 l8 8 l-5 12') : '') : '') + (porte.includes('tissue') ? p('M-72 -16 L-52 -22 L-46 -4 L-66 0 Z', '#FFFFFF') : '')
+      return auSol + dos + jambes + visage + bras + p('M34 -98 q-9 14 0 18 q9 -4 0 -18 Z', '#5BB8F0') + p('M52 -70 q-9 14 0 18 q9 -4 0 -18 Z', '#5BB8F0')
     }
     scene = a1 ? place(-92, false, dessiner(a0)) + place(92, true, dessiner(a1)) : dessiner(a0)
   }
