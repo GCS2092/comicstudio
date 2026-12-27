@@ -1,5 +1,6 @@
 import type { Character, Panel, RenderMode } from './schema'
 import { INK, tone } from './color'
+import { choisirLieu, choisirMoment, renderLieu } from './lieux'
 
 type Pt = [number, number]
 type Action = 'canape' | 'lit' | 'devoirs' | 'film' | 'manger' | 'lire' | 'courir' | 'danser' | 'pleurer'
@@ -230,12 +231,9 @@ export function renderPosture(panel: Panel, characters: Character[], w: number, 
   const nx = action === 'lit' ? (a1 ? 10 : -20) : action === 'canape' ? -20 : action === 'film' ? 20 : a1 && action !== 'courir' && action !== 'danser' && action !== 'pleurer' ? 0 : 66
   const ny = action === 'lit' ? (a1 ? -250 : -200) : action === 'canape' ? -200 : action === 'pleurer' ? -205 : -262
 
-  const dehors = /\bparc\b|jardin|\brue\b|dehors|plage|foret/.test(t)
   const s = Math.min(w / 400, (h * 0.8) / 320)
   const feetY = h * 0.92
-  const sol = feetY - 22 * s
-  let fond = `<rect width="${w}" height="${h}" fill="${c(dehors ? '#BFE3F5' : '#DCE8E4')}"/>` + r(0, sol, w, h - sol, dehors ? '#8CBF6B' : '#C99A6B')
-  if (!dehors) fond += r(0, sol - 10 * s, w, 10 * s, '#F5F0E6') + r(w * 0.07, h * 0.3, 70 * s, 55 * s, '#8B5A3C') + r(w * 0.07 + 7 * s, h * 0.3 + 7 * s, 56 * s, 41 * s, '#BFE3F5')
+  const fond = renderLieu(choisirLieu(t, panel.background, action), choisirMoment(t, action), w, h, feetY, s, mode)
 
   return fond + `<g transform="translate(${w / 2} ${feetY}) scale(${s})">` + `<ellipse cx="0" cy="0" rx="150" ry="12" fill="${ink}" opacity="0.15"/>` + scene + nuage(nx, ny) + '</g>'
 }
